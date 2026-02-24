@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills Frontend — Cross-Level View</title>
+<link rel="stylesheet" href="../../profiles/components/design-tokens.css">
+<style>
+  .cross-level {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-2xl) 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .cross-level__label {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: var(--text-label);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-accent-teal);
+    line-height: 18.72px;
+    margin-bottom: 8px;
+  }
+  .cross-level__heading {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-h2);
+    line-height: 72px;
+    color: var(--color-text-primary);
+  }
+  .cross-level__desc {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    font-size: var(--text-body);
+    line-height: 30.24px;
+    color: var(--color-text-secondary);
+    max-width: 698px;
+  }
+
+  /* Toggle Tabs */
+  .cross-level__tabs {
+    display: flex;
+  }
+  .cross-level__tab {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 10.88px;
+    line-height: 19.584px;
+    padding: 8px 16px;
+    border: 0.8px solid var(--color-border);
+    color: var(--color-text-secondary);
+    background: transparent;
+    cursor: pointer;
+  }
+  .cross-level__tab--active {
+    background: var(--color-accent-teal);
+    border-color: var(--color-accent-teal);
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* Matrix Table */
+  .matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow: hidden;
+  }
+  .matrix-table th {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 9.92px;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 17.856px;
+    padding: 10px 12.8px;
+    border-bottom: 1.6px solid var(--color-border);
+    text-align: center;
+  }
+  .matrix-table th:first-child {
+    text-align: left;
+    width: 41%;
+  }
+  .matrix-table td {
+    padding: 10px 12.8px;
+    border-bottom: 0.8px solid var(--color-border);
+    text-align: center;
+    height: 43.3px;
+  }
+  .matrix-table td:first-child {
+    text-align: left;
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 14.08px;
+    line-height: 25.344px;
+    color: var(--color-text-primary);
+  }
+  .matrix-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Prevalence Rectangles */
+  .band {
+    display: inline-block;
+    width: 28px;
+    height: 14px;
+    border-radius: 2px;
+    vertical-align: middle;
+  }
+  .band--very-high { background: #1a6b6b; }
+  .band--high { background: #4a6741; }
+  .band--mid { background: #c9a961; }
+  .band--low { background: #b5654a; }
+  .band--very-low { background: #d4c4a8; opacity: 0.5; }
+  .band--absent { background: #f8f6f0; border: 0.8px solid #d4c4a8; }
+
+  /* Legend */
+  .matrix-legend {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .matrix-legend__item {
+    display: flex;
+    align-items: center;
+    gap: 5.6px;
+  }
+  .matrix-legend__rect {
+    width: 14px;
+    height: 10px;
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+  .matrix-legend__label {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 9.6px;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.5px;
+    line-height: 17.28px;
+  }
+</style>
+</head>
+<body>
+  <section class="cross-level" data-node-id="0:535">
+    <div>
+      <div class="cross-level__label" data-node-id="0:537">Cross-Level View</div>
+      <h2 class="cross-level__heading" data-node-id="0:540">Category Prevalence Across Seniority</h2>
+      <p class="cross-level__desc" data-node-id="0:543">The highest prevalence band each category reaches at each seniority level. Colour-coded from Very High to Very Low.</p>
+    </div>
+
+    <div>
+      <div class="cross-level__tabs" data-node-id="0:546">
+        <button class="cross-level__tab cross-level__tab--active" data-node-id="0:547">Skill Categories</button>
+        <button class="cross-level__tab" data-node-id="0:550">Knowledge Categories</button>
+      </div>
+    </div>
+
+    <div>
+      <table class="matrix-table" data-node-id="0:553">
+        <thead data-node-id="0:554">
+          <tr data-node-id="0:555">
+            <th data-node-id="0:557">Category</th>
+            <th data-node-id="0:560">Entry</th>
+            <th data-node-id="0:563">Junior</th>
+            <th data-node-id="0:566">Mid</th>
+            <th data-node-id="0:569">Senior</th>
+            <th data-node-id="0:572">Staff</th>
+          </tr>
+        </thead>
+        <tbody data-node-id="0:574">
+          <tr data-node-id="0:575">
+            <td data-node-id="0:577">Programming Languages</td>
+            <td><span class="band band--high"></span></td>
+            <td><span class="band band--very-high"></span></td>
+            <td><span class="band band--very-high"></span></td>
+            <td><span class="band band--very-high"></span></td>
+            <td><span class="band band--very-high"></span></td>
+          </tr>
+          <tr data-node-id="0:589">
+            <td data-node-id="0:591">React Ecosystem</td>
+            <td><span class="band band--mid"></span></td>
+            <td><span class="band band--mid"></span></td>
+            <td><span class="band band--mid"></span></td>
+            <td><span class="band band--mid"></span></td>
+            <td><span class="band band--low"></span></td>
+          </tr>
+          <tr data-node-id="0:603">
+            <td data-node-id="0:605">Frontend Frameworks &amp; Libraries</td>
+            <td><span class="band band--high"></span></td>
+            <td><span class="band band--very-high"></span></td>
+            <td><span class="band band--very-high"></span></td>
+            <td><span class="band band--very-high"></span></td>
+            <td><span class="band band--very-high"></span></td>
+          </tr>
+          <tr data-node-id="0:617">
+            <td data-node-id="0:619">JavaScript &amp; Node.js Ecosystem</td>
+            <td><span class="band band--high"></span></td>
+            <td><span class="band band--mid"></span></td>
+            <td><span class="band band--high"></span></td>
+            <td><span class="band band--high"></span></td>
+            <td><span class="band band--high"></span></td>
+          </tr>
+          <tr data-node-id="0:631">
+            <td data-node-id="0:633">Project Management &amp; Collaboration</td>
+            <td><span class="band band--mid"></span></td>
+            <td><span class="band band--low"></span></td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--absent"></span></td>
+          </tr>
+          <tr data-node-id="0:645">
+            <td data-node-id="0:647">Databases</td>
+            <td><span class="band band--mid"></span></td>
+            <td><span class="band band--low"></span></td>
+            <td><span class="band band--low"></span></td>
+            <td><span class="band band--low"></span></td>
+            <td><span class="band band--low"></span></td>
+          </tr>
+          <tr data-node-id="0:659">
+            <td data-node-id="0:661">Version Control</td>
+            <td><span class="band band--mid"></span></td>
+            <td><span class="band band--high"></span></td>
+            <td><span class="band band--high"></span></td>
+            <td><span class="band band--high"></span></td>
+            <td><span class="band band--mid"></span></td>
+          </tr>
+          <tr data-node-id="0:673">
+            <td data-node-id="0:675">Testing Frameworks &amp; Tools</td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--mid"></span></td>
+            <td><span class="band band--mid"></span></td>
+            <td><span class="band band--mid"></span></td>
+            <td><span class="band band--absent"></span></td>
+          </tr>
+          <tr data-node-id="0:687">
+            <td data-node-id="0:689">Cloud Platforms</td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--low"></span></td>
+            <td><span class="band band--low"></span></td>
+            <td><span class="band band--low"></span></td>
+            <td><span class="band band--low"></span></td>
+          </tr>
+          <tr data-node-id="0:701">
+            <td data-node-id="0:703">Mobile Development</td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--low"></span></td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--absent"></span></td>
+          </tr>
+          <tr data-node-id="0:715">
+            <td data-node-id="0:717">Angular Ecosystem</td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--low"></span></td>
+            <td><span class="band band--low"></span></td>
+            <td><span class="band band--mid"></span></td>
+          </tr>
+          <tr data-node-id="0:729">
+            <td data-node-id="0:731">CI/CD</td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--mid"></span></td>
+            <td><span class="band band--mid"></span></td>
+            <td><span class="band band--mid"></span></td>
+          </tr>
+          <tr data-node-id="0:743">
+            <td data-node-id="0:745">Vue Ecosystem</td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--very-low"></span></td>
+            <td><span class="band band--low"></span></td>
+            <td><span class="band band--absent"></span></td>
+          </tr>
+          <tr data-node-id="0:757">
+            <td data-node-id="0:759">Containerization &amp; Orchestration</td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--low"></span></td>
+            <td><span class="band band--mid"></span></td>
+            <td><span class="band band--mid"></span></td>
+          </tr>
+          <tr data-node-id="0:771">
+            <td data-node-id="0:773">Project Management</td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--low"></span></td>
+            <td><span class="band band--low"></span></td>
+            <td><span class="band band--absent"></span></td>
+          </tr>
+          <tr data-node-id="0:785">
+            <td data-node-id="0:787">LLM &amp; AI Development</td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--absent"></span></td>
+            <td><span class="band band--low"></span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="matrix-legend" data-node-id="0:799">
+        <div class="matrix-legend__item" data-node-id="0:800">
+          <div class="matrix-legend__rect band--very-high" style="width:14px;height:10px;border-radius:1px;background:#1a6b6b"></div>
+          <span class="matrix-legend__label">Very High</span>
+        </div>
+        <div class="matrix-legend__item" data-node-id="0:804">
+          <div class="matrix-legend__rect" style="width:14px;height:10px;border-radius:1px;background:#4a6741"></div>
+          <span class="matrix-legend__label">High</span>
+        </div>
+        <div class="matrix-legend__item" data-node-id="0:808">
+          <div class="matrix-legend__rect" style="width:14px;height:10px;border-radius:1px;background:#c9a961"></div>
+          <span class="matrix-legend__label">Mid</span>
+        </div>
+        <div class="matrix-legend__item" data-node-id="0:812">
+          <div class="matrix-legend__rect" style="width:14px;height:10px;border-radius:1px;background:#b5654a"></div>
+          <span class="matrix-legend__label">Low</span>
+        </div>
+        <div class="matrix-legend__item" data-node-id="0:816">
+          <div class="matrix-legend__rect" style="width:14px;height:10px;border-radius:1px;background:#d4c4a8;opacity:0.5"></div>
+          <span class="matrix-legend__label">Very Low</span>
+        </div>
+        <div class="matrix-legend__item" data-node-id="0:820">
+          <div class="matrix-legend__rect" style="width:14px;height:10px;border-radius:1px;background:#f8f6f0;border:0.8px solid #d4c4a8"></div>
+          <span class="matrix-legend__label">Absent</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

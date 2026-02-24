@@ -1,0 +1,157 @@
+/* === SALARY SECTION === */
+
+.salary-note {
+  font-weight: 300;
+  font-size: 0.92rem;
+  color: var(--ink-light);
+  max-width: 720px;
+  margin-bottom: var(--space-xl);
+  line-height: 1.7;
+}
+
+.salary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-md);
+}
+
+.salary-card {
+  padding: var(--space-lg);
+}
+
+.salary-card.primary-city {
+  border-width: 2px;
+}
+
+.salary-city-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-sm);
+}
+
+.salary-city-name {
+  font-family: var(--font-prose);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+.salary-posting-share {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  color: var(--ink-light);
+  background: var(--signal-light);
+  padding: 0.2rem 0.6rem;
+  border: 1px solid rgba(26, 107, 107, 0.12);
+}
+
+.salary-median-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  margin-bottom: 0.2rem;
+}
+
+.salary-median-value {
+  font-family: var(--font-prose);
+  font-weight: 700;
+  font-size: 2.2rem;
+  color: var(--signal);
+  line-height: 1.1;
+}
+
+.salary-median-unit {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--ink-light);
+  letter-spacing: 1px;
+}
+
+.salary-range {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--ink-light);
+  margin-bottom: var(--space-sm);
+}
+
+/* Salary range bar */
+.salary-range-bar {
+  height: 6px;
+  background: var(--sepia);
+  position: relative;
+  margin-bottom: var(--space-sm);
+  overflow: hidden;
+}
+
+.salary-range-fill {
+  position: absolute;
+  height: 100%;
+  background: linear-gradient(to right, var(--signal), var(--gold));
+}
+
+.salary-range-median-marker {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 12px;
+  background: var(--signal);
+}
+
+.salary-description {
+  font-weight: 300;
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+
+/* No data state */
+.salary-no-data {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ink-light);
+  letter-spacing: 1px;
+  padding: var(--space-sm) 0;
+}
+
+/* Comparison callout */
+.salary-comparison {
+  margin-top: var(--space-xl);
+  border-left: 3px solid var(--signal);
+  padding-left: var(--space-md);
+  max-width: 720px;
+}
+
+.salary-comparison-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--signal);
+  margin-bottom: var(--space-xs);
+}
+
+.salary-comparison-text {
+  font-weight: 300;
+  font-size: 0.95rem;
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+/* === RESPONSIVE === */
+
+@media (max-width: 599px) {
+  .salary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .salary-median-value {
+    font-size: 1.8rem;
+  }
+}

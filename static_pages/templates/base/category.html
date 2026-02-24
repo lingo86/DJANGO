@@ -1,0 +1,33 @@
+{% extends "base/base.html" %}
+
+{% block title %}{{ category.name }}{% endblock %}
+{% block meta_description %}{{ category.description }}{% endblock %}
+
+{% block breadcrumb %}
+<a href="/">Home</a> &rsaquo; <span>{{ category.name }}</span>
+{% endblock %}
+
+{% block content %}
+<div class="category-container">
+    <h1>{{ category.name }}</h1>
+    <p>{{ category.description }}</p>
+
+    <div class="page-grid">
+        {% for page in pages %}
+        <a href="/{{ category_slug }}/{{ page.slug }}/" class="page-card">
+            <h3>{{ page.title }}</h3>
+            <p>{{ page.description }}</p>
+            {% if page.tags %}
+            <div class="page-tags">
+                {% for tag in page.tags %}
+                <span class="tag">{{ tag }}</span>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </a>
+        {% empty %}
+        <p>No pages in this category yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+/* === POSITIONING SECTION === */
+
+.positioning-section {
+  max-width: 800px;
+}
+
+.positioning-body {
+  margin-top: var(--space-md);
+}
+
+.positioning-body p {
+  margin-bottom: var(--space-md);
+  color: var(--ink);
+  font-weight: 300;
+}
+
+.positioning-body p:last-child {
+  margin-bottom: 0;
+}
+
+.positioning-callout {
+  border-left: 3px solid var(--signal);
+  padding-left: var(--space-md);
+  margin: var(--space-lg) 0;
+  font-style: italic;
+  color: var(--ink-light);
+}

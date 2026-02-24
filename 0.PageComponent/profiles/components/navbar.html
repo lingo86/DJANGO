@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar Component — Ingrid.fyi Design System</title>
+  <link rel="stylesheet" href="design-tokens.css">
+  <style>
+    /* ============================================
+       NAVBAR COMPONENT
+       Ingrid.fyi — standalone reusable header
+       ============================================ */
+
+    /* --- Component Reset (safe when embedded) --- */
+    .site-header *,
+    .site-header *::before,
+    .site-header *::after {
+      box-sizing: border-box;
+    }
+
+    /* --- Site Header --- */
+    .site-header {
+      background: var(--color-bg);
+      border-bottom: 0.8px solid var(--color-border);
+      padding: 0 var(--content-padding);    /* 48px horizontal */
+      height: 70px;                         /* accounts for border + content area */
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: padding 0.3s ease, box-shadow 0.3s ease, height 0.3s ease;
+      /* Prevent layout collapse in standalone preview */
+      width: 100%;
+    }
+
+    /* Scroll-shrink state — applied via JS */
+    .site-header.scrolled {
+      height: 54px;
+      box-shadow: 0 2px 20px rgba(42, 36, 25, 0.07);
+    }
+
+    /* --- Logo Mark --- */
+    .site-title {
+      font-family: var(--font-heading);   /* Crimson Pro */
+      font-weight: 700;
+      font-size: 25.6px;
+      letter-spacing: -0.5px;
+      color: var(--color-text-primary);   /* #2a2419 */
+      line-height: 1;
+      user-select: none;
+      /* Prevent text decoration when used inside an anchor-free parent */
+      text-decoration: none;
+    }
+
+    /* The teal dot between "ingrid" and "fyi" */
+    .site-title__dot {
+      color: var(--color-accent-teal);    /* #1a6b6b */
+    }
+
+    /* "fyi" inherits ink color — kept explicit for clarity */
+    .site-title__tld {
+      color: var(--color-text-primary);
+    }
+
+    /* --- Breadcrumb --- */
+    .site-breadcrumb {
+      font-family: var(--font-mono);      /* IBM Plex Mono */
+      font-weight: 300;
+      font-size: var(--text-caption);     /* 12px */
+      color: var(--color-text-secondary); /* #5a524a */
+      letter-spacing: 1px;
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 50%;
+    }
+
+    /* The separator between breadcrumb segments */
+    .site-breadcrumb__sep {
+      margin: 0 0.4em;
+      opacity: 0.55;
+    }
+
+    /* --- Responsive --- */
+
+    /* Tablet: reduce horizontal padding, allow breadcrumb to wrap */
+    @media (max-width: 899px) {
+      .site-header {
+        padding: 0 var(--space-lg);       /* 32px */
+        height: 62px;
+      }
+      .site-header.scrolled {
+        height: 50px;
+      }
+      .site-breadcrumb {
+        max-width: 55%;
+      }
+    }
+
+    /* Mobile: tighten further, hide breadcrumb ancestor segment */
+    @media (max-width: 599px) {
+      .site-header {
+        padding: 0 var(--space-sm);       /* 16px */
+        height: 56px;
+      }
+      .site-header.scrolled {
+        height: 46px;
+      }
+      .site-title {
+        font-size: 21px;
+      }
+      /* Hide the parent segment ("Profiles /") to save space */
+      .site-breadcrumb__parent,
+      .site-breadcrumb__sep {
+        display: none;
+      }
+      .site-breadcrumb {
+        font-size: 10.4px;
+        letter-spacing: 0.6px;
+        max-width: 45%;
+      }
+    }
+
+    /* --- Reduced Motion --- */
+    @media (prefers-reduced-motion: reduce) {
+      .site-header {
+        transition: none;
+      }
+    }
+
+
+    /* ============================================
+       PREVIEW SCAFFOLD
+       Everything below is for standalone browser
+       preview only — not part of the component.
+       ============================================ */
+    .preview-body {
+      font-family: var(--font-heading);
+      background: var(--color-bg);
+      color: var(--color-text-primary);
+      min-height: 200vh;             /* allow scroll-shrink demo */
+    }
+
+    .preview-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-xl) var(--content-padding);
+    }
+
+    .preview-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: var(--space-sm);
+    }
+
+    .preview-heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h3);
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .preview-note {
+      font-family: var(--font-mono);
+      font-size: var(--text-caption);
+      color: var(--color-text-secondary);
+      letter-spacing: 0.5px;
+      line-height: 1.8;
+      border-left: 2px solid var(--color-border);
+      padding-left: var(--space-sm);
+      max-width: 560px;
+    }
+  </style>
+</head>
+<body class="preview-body">
+
+  <!--
+    ============================================================
+    NAVBAR COMPONENT — begin copy from here
+    ============================================================
+    Usage: copy the <header> element and its classes into any
+    Ingrid page. The component depends on design-tokens.css and
+    the JS scroll handler at the bottom of this file.
+
+    Customise the breadcrumb text for each page:
+      .site-breadcrumb__parent — parent section (e.g. "Profiles")
+      .site-breadcrumb__sep    — separator character " / "
+      .site-breadcrumb__page   — current page title
+    ============================================================
+  -->
+  <header class="site-header" id="siteHeader" role="banner">
+
+    <!-- Logo -->
+    <span class="site-title" aria-label="Ingrid dot fyi">
+      ingrid<span class="site-title__dot" aria-hidden="true">.</span><span class="site-title__tld">fyi</span>
+    </span>
+
+    <!-- Breadcrumb navigation -->
+    <nav class="site-breadcrumb" aria-label="Breadcrumb">
+      <span class="site-breadcrumb__parent">Profiles</span><span class="site-breadcrumb__sep" aria-hidden="true"> / </span><span class="site-breadcrumb__page">Frontend Development</span>
+    </nav>
+
+  </header>
+  <!-- ============================================================
+    NAVBAR COMPONENT — end copy
+    ============================================================ -->
+
+
+  <!-- Preview scaffold — not part of the component -->
+  <main class="preview-content" aria-label="Component preview">
+    <p class="preview-label">Design System · Component</p>
+    <h1 class="preview-heading">Navbar — Ingrid.fyi</h1>
+    <p class="preview-note">
+      This is a standalone preview of the <code>navbar.html</code> component.<br>
+      Scroll down to see the header shrink behaviour.<br><br>
+      Copy the <code>&lt;header&gt;</code> block and the JS scroll handler into any Ingrid page.
+      The component links to <code>design-tokens.css</code> for all tokens.
+    </p>
+  </main>
+
+  <script>
+    /* --- Header scroll-shrink handler ---
+       Copies the behaviour defined in CLAUDE.md §Required Header Shrink JS.
+       In deployment this is replaced by nav.js. */
+    (function () {
+      var header = document.getElementById('siteHeader');
+      if (!header) return;
+
+      window.addEventListener('scroll', function () {
+        header.classList.toggle('scrolled', window.scrollY > 50);
+      }, { passive: true });
+    }());
+  </script>
+
+</body>
+</html>

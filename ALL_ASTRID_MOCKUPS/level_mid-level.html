@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mid-Level Software Engineer — Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* BASE STYLES */
+    :root {
+      --parchment: #f8f6f0;
+      --ink: #2a2419;
+      --ink-light: #5a524a;
+      --sepia: #d4c4a8;
+      --signal: #1a6b6b;
+      --signal-light: rgba(26, 107, 107, 0.08);
+      --signal-glow: rgba(26, 107, 107, 0.25);
+      --moss: #4a6741;
+      --sage: #8a9a7e;
+      --rust: #b5654a;
+      --gold: #c9a961;
+      --white: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Pro', serif;
+      background: var(--parchment);
+      color: var(--ink);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* --- HEADER --- */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 3rem;
+      background: var(--parchment);
+      border-bottom: 1px solid transparent;
+      transition: padding 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .site-header.scrolled {
+      padding: 0.8rem 3rem;
+      border-bottom: 1px solid var(--sepia);
+      box-shadow: 0 2px 12px rgba(42, 36, 25, 0.06);
+    }
+    .site-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+    .site-title .dot {
+      color: var(--signal);
+    }
+    .breadcrumb {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* --- PAGE-SPECIFIC STYLES --- */
+
+    /* Hero */
+    .hero {
+      padding: 10rem 3rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      margin-bottom: 1.2rem;
+    }
+    .hero-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+    .hero-subtitle {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 300;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      color: var(--ink-light);
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+    }
+    .hero-body {
+      max-width: 780px;
+      color: var(--ink-light);
+      font-size: 1.08rem;
+    }
+
+    /* Deco line */
+    .deco-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--signal), transparent);
+      margin: 4rem auto;
+    }
+
+    /* Section containers */
+    .page-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem 5rem;
+    }
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      margin-bottom: 0.8rem;
+    }
+    .section-heading {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--ink);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .section-intro {
+      max-width: 780px;
+      color: var(--ink-light);
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* Role landscape — editorial prose */
+    .role-landscape-content {
+      max-width: 780px;
+    }
+    .role-landscape-content p {
+      color: var(--ink-light);
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+    .role-landscape-content p strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Employer cards — vertical stack */
+    .employer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .employer-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      border-radius: 2px;
+      padding: 2rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .employer-card:hover {
+      box-shadow: 0 12px 30px rgba(42, 36, 25, 0.08);
+      border-color: var(--signal);
+    }
+    .employer-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--signal), var(--moss));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .employer-card:hover::before {
+      transform: scaleX(1);
+    }
+    .employer-card-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .employer-card-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--ink);
+    }
+    .employer-card-share {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--signal);
+    }
+    .employer-card-examples {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--ink-light);
+      font-weight: 300;
+      margin-bottom: 0.8rem;
+    }
+    .employer-card-signal {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .signal-up { color: var(--moss); }
+    .signal-down { color: var(--rust); }
+    .signal-neutral { color: var(--ink-light); }
+    .employer-card-roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .role-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--signal-light);
+      border: 1px solid rgba(26, 107, 107, 0.2);
+      color: var(--signal);
+      padding: 0.4rem 0.85rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 400;
+      border-radius: 2px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: default;
+    }
+    .role-tag:hover {
+      background: var(--signal);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .role-tag-pct {
+      font-weight: 600;
+    }
+    .employer-card-insight {
+      color: var(--ink-light);
+      font-size: 1rem;
+      border-top: 1px solid var(--sepia);
+      padding-top: 1rem;
+    }
+    .employer-card-insight strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .employer-card-dual-header {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-light);
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Matchmaking section */
+    .matchmaking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 2rem;
+    }
+    .matchmaking-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      border-radius: 2px;
+      padding: 2rem;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .matchmaking-card:hover {
+      box-shadow: 0 12px 30px rgba(42, 36, 25, 0.08);
+      border-color: var(--signal);
+    }
+    .matchmaking-card-role {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+    .matchmaking-card-share {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 1rem;
+    }
+    .matchmaking-row {
+      margin-bottom: 0.8rem;
+    }
+    .matchmaking-row-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--moss);
+      margin-bottom: 0.3rem;
+    }
+    .matchmaking-row-weak-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--rust);
+      margin-bottom: 0.3rem;
+    }
+    .matchmaking-row-text {
+      color: var(--ink-light);
+      font-size: 0.95rem;
+    }
+    .matchmaking-row-text strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .matchmaking-card-note {
+      color: var(--ink-light);
+      font-size: 0.92rem;
+      border-top: 1px solid var(--sepia);
+      padding-top: 0.8rem;
+      margin-top: 0.8rem;
+      font-style: italic;
+    }
+
+    /* Crossroads section */
+    .crossroads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 2rem;
+    }
+    .crossroads-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      border-radius: 2px;
+      padding: 2.5rem;
+      position: relative;
+    }
+    .crossroads-numeral {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--sepia);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+    .crossroads-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+    .crossroads-body {
+      color: var(--ink-light);
+      font-size: 1rem;
+    }
+    .crossroads-body strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .crossroads-highlight {
+      background: var(--signal-light);
+      border: 1px solid rgba(26, 107, 107, 0.15);
+      padding: 1rem 1.2rem;
+      margin-top: 1.2rem;
+      border-radius: 2px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--signal);
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    /* Transition section */
+    .transition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .transition-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      border-radius: 2px;
+      padding: 2rem;
+    }
+    .transition-card-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--signal);
+      margin-bottom: 0.6rem;
+    }
+    .transition-card-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+    .transition-item {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--sepia);
+      color: var(--ink-light);
+      font-size: 0.95rem;
+    }
+    .transition-item:last-child {
+      border-bottom: none;
+    }
+    .transition-item strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --- FOOTER --- */
+    .site-footer {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 3rem 3rem 4rem;
+      text-align: center;
+      color: var(--ink-light);
+      font-size: 0.9rem;
+    }
+    .site-footer p {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--ink-light);
+      letter-spacing: 0.5px;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 899px) {
+      .site-header { padding: 1.2rem 2rem; }
+      .site-header.scrolled { padding: 0.7rem 2rem; }
+      .hero { padding: 8rem 2rem 3rem; }
+      .page-section { padding: 0 2rem 4rem; }
+      .crossroads-grid { grid-template-columns: 1fr; }
+      .matchmaking-grid { grid-template-columns: 1fr; }
+      .employer-card { padding: 1.5rem 1.8rem; }
+      .site-footer { padding: 3rem 2rem; }
+    }
+    @media (max-width: 599px) {
+      .site-header { padding: 1rem 1.2rem; }
+      .site-header.scrolled { padding: 0.6rem 1.2rem; }
+      .breadcrumb { display: none; }
+      .hero { padding: 7rem 1.2rem 2.5rem; }
+      .page-section { padding: 0 1.2rem 3rem; }
+      .crossroads-grid,
+      .matchmaking-grid,
+      .transition-grid { grid-template-columns: 1fr; }
+      .employer-card { padding: 1.2rem 1.4rem; }
+      .employer-card-name { font-size: 1.2rem; }
+      .site-footer { padding: 2rem 1.2rem 3rem; }
+    }
+
+    /* --- REDUCED MOTION --- */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb">Levels / Mid-Level Software Engineer</span>
+</header>
+
+<!-- SECTION 1: HERO -->
+<section class="hero">
+  <div class="reveal">
+    <div class="hero-label">Level Classification · 3–5 Years Experience</div>
+    <h1 class="hero-title">Mid-Level Software Engineer</h1>
+    <p class="hero-subtitle">The market's center of gravity — and your window of maximum optionality.</p>
+  </div>
+  <div class="reveal">
+    <p class="hero-body">At mid-level, you own features end-to-end, mentor juniors, and make scoped technical decisions independently. Roughly half of all software engineering postings target this level — more jobs here than at any other stage. That means real negotiating leverage. But the market has shifted: specialization is expected. You're no longer treated as fungible. Pick a lane, and the market opens up.</p>
+  </div>
+</section>
+
+<div class="deco-line reveal"></div>
+
+<!-- SECTION 2: ROLE LANDSCAPE -->
+<section class="page-section" id="roleLandscape">
+  <div class="reveal">
+    <div class="section-label">Section II — Role Taxonomy</div>
+    <h2 class="section-heading">Role Landscape at Mid-Level</h2>
+  </div>
+  <div class="role-landscape-content reveal" id="roleLandscapeContent"></div>
+</section>
+
+<div class="deco-line reveal"></div>
+
+<!-- SECTION 3: EMPLOYER LANDSCAPE -->
+<section class="page-section" id="employerLandscape">
+  <div class="reveal">
+    <div class="section-label">Section III — Employer Taxonomy</div>
+    <h2 class="section-heading">Employer Landscape</h2>
+    <p class="section-intro">Who hires mid-level engineers, what they hire for, and where your specialization has the most leverage.</p>
+  </div>
+  <div class="employer-stack" id="employerStack"></div>
+</section>
+
+<div class="deco-line reveal"></div>
+
+<!-- SECTION 4: INDUSTRY × ROLE MATCHMAKING -->
+<section class="page-section" id="matchmaking">
+  <div class="reveal">
+    <div class="section-label">Section IV — Industry × Role Matchmaking</div>
+    <h2 class="section-heading">Which Industries Want Your Profile</h2>
+    <p class="section-intro">Not a market share table — a matchmaking guide. Find your role below to see which industries concentrate demand for your specialization at mid-level.</p>
+  </div>
+  <div class="matchmaking-grid" id="matchmakingGrid"></div>
+</section>
+
+<div class="deco-line reveal"></div>
+
+<!-- SECTION 5: THE MID-LEVEL CROSSROADS -->
+<section class="page-section" id="crossroads">
+  <div class="reveal">
+    <div class="section-label">Section V — Strategic Analysis</div>
+    <h2 class="section-heading">The Mid-Level Crossroads</h2>
+    <p class="section-intro">Mid-level is where career trajectories diverge. The decisions you make here — what to specialize in, where to work, what to build toward — compound over the next decade.</p>
+  </div>
+  <div class="crossroads-grid" id="crossroadsGrid"></div>
+</section>
+
+<div class="deco-line reveal"></div>
+
+<!-- SECTION 6: TRANSITION GUIDE -->
+<section class="page-section" id="transitionGuide">
+  <div class="reveal">
+    <div class="section-label">Section VI — Transition Cartography</div>
+    <h2 class="section-heading">Mid → Senior: The Transition Guide</h2>
+    <p class="section-intro">What changes when you cross from mid (3–5 years) to senior (6–10 years), and how to prepare for the shift.</p>
+  </div>
+  <div class="transition-grid" id="transitionGrid"></div>
+</section>
+
+<footer class="site-footer">
+  <div class="deco-line" style="margin-bottom:2rem"></div>
+  <p>Data derived from 20,000+ postings · Last updated February 2026</p>
+  <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+</footer>
+
+<script>
+/* ===== DATA ===== */
+
+const ROLE_LANDSCAPE_HTML = `
+<p><strong>Backend and Fullstack together account for roughly 1 in 3 mid-level jobs</strong> — the safest bets, but also the most crowded lanes.</p>
+
+<p><strong>Enterprise Platforms peaks at mid-level,</strong> driven by MNC Non-Tech and IT consulting demand for SAP/Salesforce/ServiceNow implementers. If you're on this track, 3–5 years is your structural sweet spot.</p>
+
+<p><strong>Systems &amp; Embedded, DevOps, and Security Engineering are all under-represented at mid</strong> — these roles demand deeper experience and open up meaningfully at senior level. If you're mid-level in any of these, you're competing in a smaller pool, which is an advantage.</p>
+
+<p><strong>Data Science &amp; ML barely registers (&lt;2%).</strong> At mid-level, the market frames this work as "AI &amp; LLM Applications" instead — applied, not research.</p>
+
+<p><strong>Generalist Software Engineer: ~3%.</strong> The market doesn't reward staying generalist past junior. Specialize.</p>
+`;
+
+const EMPLOYERS = [
+  {
+    name: "MNC Non-Tech",
+    share: "~22% of mid-level market (vs ~19% overall)",
+    examples: "Goldman Sachs, JP Morgan, Deloitte, Barclays etc.",
+    signal: "▲ Peaks at mid-level — this is where they build tech teams.",
+    signalDir: "up",
+    roles: [
+      { n: "Enterprise Platforms", p: "~28%" },
+      { n: "Fullstack", p: "~17%" },
+      { n: "Backend", p: "~15%" }
+    ],
+    insight: "Over a quarter of their mid-level hiring is Enterprise Platforms. If you're on the SAP/Salesforce/ServiceNow track, these are your highest-volume employers. Fullstack and Backend fill in the rest for internal product and platform teams."
+  },
+  {
+    name: "MNC Tech (Legacy)",
+    share: "~22% of mid-level market (vs ~25% overall)",
+    examples: "IBM, Cisco, Oracle, SAP, Qualcomm, VMware etc.",
+    signal: "▼ Slightly under-indexed — these companies prefer senior hires.",
+    signalDir: "down",
+    roles: [
+      { n: "Backend", p: "~16%" },
+      { n: "Enterprise Platforms", p: "~15%" },
+      { n: "Systems & Embedded", p: "~15%" },
+      { n: "Fullstack", p: "~12%" },
+      { n: "DevOps", p: "~11%" }
+    ],
+    insight: "<strong>Broadest role distribution of any company class.</strong> Strong in Systems & Embedded and DevOps — roles that are thin elsewhere at mid-level. If you're mid-level in either of these, legacy MNCs are disproportionately hiring you."
+  },
+  {
+    name: "Established SME",
+    share: "~20% of mid-level market",
+    examples: "Scaled, profitable companies — often ones you haven't heard of.",
+    signal: "In line — the unsung employer.",
+    signalDir: "neutral",
+    roles: [
+      { n: "Backend", p: "~22%" },
+      { n: "Fullstack", p: "~18%" },
+      { n: "QA", p: "~14%" }
+    ],
+    insight: "Nearly 1 in 5 mid-level jobs. Bread-and-butter product dev roles. <strong>Don't overlook these:</strong> stable revenue, real ownership, and they often pay competitively without the brand-name interview gauntlet."
+  },
+  {
+    name: "WITCH",
+    share: "~9% of mid-level market",
+    examples: "TCS, Infosys, Wipro, HCL, Cognizant etc.",
+    signal: "Structurally declining at mid-level — many engineers leave after 2–3 years.",
+    signalDir: "down",
+    roles: [
+      { n: "QA", p: "~19%" },
+      { n: "Generalist", p: "~15%" },
+      { n: "DevOps", p: "~14%" },
+      { n: "Backend", p: "~9%" }
+    ],
+    insight: "Still heavily operational even at 3–5 years. If you're at a WITCH company and want to grow into Backend/Fullstack product roles, the data suggests the path forward is outward — to SMEs, funded startups, or GCCs."
+  },
+  {
+    name: "Soonicorn",
+    share: "~8% of mid-level market",
+    examples: "Late-stage startups approaching unicorn status (Series C+)",
+    signal: "In line.",
+    signalDir: "neutral",
+    roles: [
+      { n: "Backend", p: "~20%" },
+      { n: "AI/LLM", p: "~19%" },
+      { n: "Fullstack", p: "~16%" }
+    ],
+    insight: "<strong>Highest AI/LLM concentration of any company class at mid-level.</strong> If you want to work on AI at 3–5 years experience, soonicorns are your best bet — not MAANG."
+  },
+  {
+    name: "MAANG",
+    share: "~7% of mid-level market (vs ~5% overall)",
+    examples: "Google, Meta, Apple, Amazon, Microsoft, Netflix",
+    signal: "▲ Over-indexed — mid-level is the MAANG hiring sweet spot.",
+    signalDir: "up",
+    roles: [
+      { n: "Backend", p: "~22%" },
+      { n: "Systems & Embedded", p: "~14%" },
+      { n: "AI/LLM", p: "~12%" }
+    ],
+    insight: "Highly specialized hiring. Almost no QA (<1%), minimal Enterprise Platforms (~2%). <strong>MAANG doesn't take mid-level generalists.</strong> If you're going to make the jump, this is the realistic window — they hire proportionally more at mid than at any other stage."
+  },
+  {
+    name: "GCC",
+    share: "~3% of mid-level market",
+    examples: "Walmart Labs, Target India, Goldman GCC etc.",
+    signal: "Slightly under.",
+    signalDir: "neutral",
+    roles: [
+      { n: "Backend", p: "~29%" },
+      { n: "Fullstack", p: "~18%" },
+      { n: "Data Engineering", p: "~12%" }
+    ],
+    insight: "Data Engineering at ~12% vs ~5% market average — <strong>GCCs love mid-level data engineers.</strong> Underrated move: good salary, global exposure, solid work-life balance."
+  },
+  {
+    name: "Indian Product (Large)",
+    share: "~2% of mid-level market",
+    examples: "Flipkart, Razorpay, Swiggy, PhonePe, Zerodha etc.",
+    signal: "In line.",
+    signalDir: "neutral",
+    roles: [
+      { n: "Backend", p: "~37%" },
+      { n: "QA", p: "~15%" },
+      { n: "Mobile", p: "~11%" },
+      { n: "Frontend", p: "~10%" }
+    ],
+    insight: "Extreme backend concentration. <strong>If you're not a backend or mobile developer, your odds at these companies are slim at mid-level.</strong> But if you are — this is where Indian product engineering lives."
+  },
+  {
+    name: "Funded Startups & Early Startups",
+    share: "~4% combined",
+    examples: "",
+    signal: "",
+    signalDir: "neutral",
+    roles: [],
+    isCombined: true,
+    subgroups: [
+      { label: "Funded", roles: [{ n: "Backend", p: "~23%" }, { n: "Fullstack", p: "~19%" }, { n: "QA", p: "~13%" }] },
+      { label: "Early", roles: [{ n: "Backend", p: "~25%" }, { n: "AI/LLM", p: "~15%" }, { n: "Fullstack", p: "~14%" }] }
+    ],
+    insight: "Funded startups want builders — balanced Backend/Fullstack mix. <strong>Early startups lean harder into AI/LLM (~15%),</strong> second only to soonicorns. If you want to be early on AI at a small company, this is the pocket."
+  },
+  {
+    name: "Unicorn & T1 Global",
+    share: "Unicorn ~1% · T1 Global <1%",
+    examples: "",
+    signal: "",
+    signalDir: "neutral",
+    roles: [],
+    isCombined: true,
+    subgroups: [],
+    insight: "Small share at mid-level. Unicorns have the broadest role spread (no single role above 20%). T1 Global (Uber, Stripe etc.) is mostly Data Engineering and DevOps at mid. <strong>Both are real options but volume is low — treat as opportunistic targets, not a primary strategy.</strong>"
+  }
+];
+
+const MATCHMAKING = [
+  {
+    role: "Backend Developer",
+    share: "~18% of mid-level market",
+    strong: "Fintech (~29%), e-commerce (~27%), travel/hospitality (~37%), social media (~40%), gaming (~29%), retail (~27%)",
+    strongHighlight: "Fintech wants you most — the highest backend concentration of any major industry.",
+    weak: "Hardware/semi (<8%), pharma (<9%), industrial manufacturing (<9%)",
+    note: ""
+  },
+  {
+    role: "Fullstack Developer",
+    share: "~14% of mid-level market",
+    strong: "Real estate/proptech (~46%), ERP/business process (~35%), edtech (~31%), logistics (~29%), healthtech (~23%), SaaS (~22%)",
+    strongHighlight: "",
+    weak: "Hardware/semi (~7%), social media (~6%)",
+    note: ""
+  },
+  {
+    role: "Enterprise Platforms",
+    share: "~13% of mid-level market",
+    strong: "Energy/oil & gas (~36%), IT consulting (~23%), ERP software (~18%), pharma (~12%), industrial manufacturing (~11%)",
+    strongHighlight: "IT consulting is your dominant employer — nearly a quarter of their mid-level roles are EP.",
+    weak: "",
+    note: "Industries with complex legacy systems that need engineers who know SAP, Salesforce, ServiceNow inside out."
+  },
+  {
+    role: "QA & Testing",
+    share: "~10% of mid-level market",
+    strong: "Legaltech (~21%), healthtech (~18%), pharma (~18%), logistics (~14%), digital agencies (~14%)",
+    strongHighlight: "",
+    weak: "E-commerce (<3%), retail (~5%)",
+    note: "QA at mid is real demand, but concentrated in industries with compliance requirements and complex workflows."
+  },
+  {
+    role: "Systems & Embedded",
+    share: "~8% of mid-level market",
+    strong: "Hardware/semiconductors (~51%), network security infra (~32%), industrial manufacturing (~29%), automotive/mobility (~28%), telecom (~22%)",
+    strongHighlight: "Hardware/semi: over half of their postings are Systems & Embedded. This industry IS your industry.",
+    weak: "Fintech (~1%), healthtech (~5%)",
+    note: ""
+  },
+  {
+    role: "DevOps & Platform Eng",
+    share: "~7% of mid-level market",
+    strong: "Social media (~15%), cloud infrastructure (~14%), cybersecurity (~12%), developer tools (~12%)",
+    strongHighlight: "",
+    weak: "",
+    note: "Broad but shallow demand across most industries — DevOps is needed everywhere but rarely the dominant hire."
+  },
+  {
+    role: "AI & LLM Applications",
+    share: "~6% of mid-level market",
+    strong: "AI/ML platforms (~21%), e-commerce (~10%), HR tech (~10%)",
+    strongHighlight: "",
+    weak: "",
+    note: "Concentrated in growth-stage companies, not evenly spread. ~6% of overall mid-level market."
+  },
+  {
+    role: "Data Engineering",
+    share: "~5% of mid-level market",
+    strong: "Food delivery (~15%), retail (~14%), data analytics platforms (~10%), banking (~9%)",
+    strongHighlight: "GCCs over-index on mid-level data engineers (~12% of GCC hiring). T1 Global companies — nearly 1 in 4 of their mid-level hires are data engineers.",
+    weak: "",
+    note: ""
+  },
+  {
+    role: "Mobile Development",
+    share: "~3% of mid-level market",
+    strong: "Food delivery (~28%), gaming (~7%), automotive (~6%), e-commerce (~6%)",
+    strongHighlight: "Food delivery at ~28% — the most mobile-concentrated industry by a wide margin.",
+    weak: "",
+    note: "Niche, but the demand pockets are very specific."
+  },
+  {
+    role: "Frontend Development",
+    share: "~5% of mid-level market",
+    strong: "Travel/hospitality (~13%), edtech (~12%), media (~12%)",
+    strongHighlight: "",
+    weak: "",
+    note: "Frontend-specific roles are thinner than you'd expect — many companies absorb frontend into fullstack at this level."
+  },
+  {
+    role: "Domain-Specific Dev",
+    share: "~5% of mid-level market",
+    strong: "Insurance (~17%), fintech (~12%), e-commerce (~11%), banking (~11%)",
+    strongHighlight: "",
+    weak: "",
+    note: "Industries with complex business logic that need engineers who understand the domain, not just the stack."
+  },
+  {
+    role: "Data Science & ML",
+    share: "~1% of mid-level market",
+    strong: "",
+    strongHighlight: "",
+    weak: "",
+    note: "Barely registers. This is fundamentally a senior-level role. At mid, the market calls it \"AI & LLM Applications\" instead."
+  },
+  {
+    role: "Security Engineering",
+    share: "<1% of mid-level market",
+    strong: "Cybersecurity industry (~10% of their postings)",
+    strongHighlight: "",
+    weak: "",
+    note: "This is a senior role. Build the foundation now, harvest the demand at 6+ years."
+  }
+];
+
+const CROSSROADS = [
+  {
+    numeral: "I",
+    title: "The Specialization Question",
+    body: "Generalist Software Engineer accounts for ~3% of mid-level jobs. The market has spoken. But \"specialize\" doesn't mean \"narrow.\" The top 3 roles — Backend, Fullstack, Enterprise Platforms — account for ~45% of mid-level demand. Safe, but crowded. The sweet spot is deep expertise in one role with working fluency in adjacent areas. Low-competition niches exist: Security Engineering (<1%) and Data Analytics (<1%) have far fewer postings but also far fewer qualified candidates. If you're building toward these, the payoff comes at senior level.",
+    highlight: "Deep in one role, conversant in adjacent ones."
+  },
+  {
+    numeral: "II",
+    title: "The Company Class Migration",
+    body: "WITCH's structural decline at mid-level tells a clear story: this is when engineers move on. The data shows natural destinations — <strong>Established SMEs (~20%)</strong> offer real ownership and competitive pay. <strong>GCCs</strong> bring global exposure, work-life balance, and over-hire data engineers at mid. <strong>Funded startups</strong> offer smaller but builder-oriented roles. And <strong>MAANG at ~7% (vs ~5% overall)</strong> means mid-level is the realistic window. If it's going to happen, it's now.",
+    highlight: "MAANG hires proportionally more mid-level engineers than at any other stage."
+  },
+  {
+    numeral: "III",
+    title: "The AI Question",
+    body: "AI/LLM is ~6% of the mid-level market. Present but not dominant. It's concentrated in soonicorns (~19% of their hiring) and early startups (~15%). MAANG AI hiring at mid is ~12% — meaningful but selective. An all-in pivot away from a strong Backend/Fullstack base is premature at 3–5 years. The engineers who will benefit most from the AI wave are the ones who can build production systems around it — and that's a backend skill.",
+    highlight: "Build AI-adjacent skills (LLM APIs, RAG pipelines, prompt engineering) alongside your core foundation. Don't abandon a strong base for an all-in pivot."
+  }
+];
+
+const TRANSITION_CARDS = [
+  {
+    label: "Scope Shift",
+    title: "What Changes at Senior",
+    items: [
+      "Ownership scope expands from <strong>feature</strong> to <strong>system or service</strong>",
+      "Expected to <strong>drive</strong> technical decisions, not just execute them",
+      "Cross-team influence and stakeholder management become hiring signals",
+      "Mentoring track record matters — even informal mentoring counts",
+      "\"Senior\" at a 30-person startup ≠ \"Senior\" at MAANG — calibrate"
+    ]
+  },
+  {
+    label: "Skill Building",
+    title: "What to Develop Now",
+    items: [
+      "<strong>System design and architecture thinking</strong> — the most consistent senior interview signal",
+      "<strong>Cross-functional communication</strong> with product, design, and business stakeholders",
+      "<strong>Technical leadership signals:</strong> design docs, code reviews, onboarding new engineers",
+      "<strong>Deep expertise in one domain</strong> plus working breadth in adjacent areas"
+    ]
+  },
+  {
+    label: "Role Shifts",
+    title: "Common Transitions at This Stage",
+    items: [
+      "Fullstack engineers often <strong>specialize into Backend</strong> — the market rewards depth over breadth at 6+ years",
+      "QA engineers need to move toward <strong>SDET, platform QA, or test infrastructure</strong> — generic manual QA thins out dramatically",
+      "Enterprise Platforms engineers either <strong>go deep</strong> (architect-level SAP/Salesforce) or <strong>pivot</strong> toward Backend/DevOps",
+      "DevOps at senior starts looking like <strong>Platform Engineering or SRE</strong> — the title and scope shift upward"
+    ]
+  },
+  {
+    label: "Company Dynamics",
+    title: "How the Landscape Shifts at Senior",
+    items: [
+      "<strong>MNC Tech's share grows at senior</strong> — they prefer experienced hires",
+      "<strong>MAANG's window narrows</strong> — senior hiring is more selective and often referral-driven",
+      "Startups may promote you to \"senior\" faster, but <strong>the title may not transfer</strong> to larger companies. Calibrate for where you want to be in 5 years, not just the next title bump."
+    ]
+  }
+];
+
+
+/* ===== RENDERERS ===== */
+
+function renderRoleLandscape() {
+  document.getElementById('roleLandscapeContent').innerHTML = ROLE_LANDSCAPE_HTML;
+}
+
+function renderEmployers() {
+  const stack = document.getElementById('employerStack');
+  stack.innerHTML = EMPLOYERS.map((e, i) => {
+    let rolesHTML = '';
+    if (e.isCombined && e.subgroups && e.subgroups.length > 0) {
+      rolesHTML = e.subgroups.map(sg => `
+        <div style="margin-bottom:0.6rem">
+          <div class="employer-card-dual-header">${sg.label}:</div>
+          <div class="employer-card-roles">
+            ${sg.roles.map(r => `<span class="role-tag"><span>${r.n}</span> <span class="role-tag-pct">${r.p}</span></span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    } else if (e.roles.length > 0) {
+      rolesHTML = `<div class="employer-card-roles">
+        ${e.roles.map(r => `<span class="role-tag"><span>${r.n}</span> <span class="role-tag-pct">${r.p}</span></span>`).join('')}
+      </div>`;
+    }
+
+    return `
+    <div class="employer-card reveal" style="transition-delay: ${i * 60}ms">
+      <div class="employer-card-header">
+        <span class="employer-card-name">${e.name}</span>
+        <span class="employer-card-share">${e.share}</span>
+      </div>
+      ${e.examples ? `<div class="employer-card-examples">${e.examples}</div>` : ''}
+      ${e.signal ? `<div class="employer-card-signal signal-${e.signalDir}">${e.signal}</div>` : ''}
+      ${rolesHTML}
+      <div class="employer-card-insight">${e.insight}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderMatchmaking() {
+  const grid = document.getElementById('matchmakingGrid');
+  grid.innerHTML = MATCHMAKING.map((m, i) => {
+    let rows = '';
+    if (m.strong) {
+      rows += `<div class="matchmaking-row">
+        <div class="matchmaking-row-label">Strong fit</div>
+        <div class="matchmaking-row-text">${m.strong}</div>
+        ${m.strongHighlight ? `<div class="matchmaking-row-text" style="margin-top:0.4rem"><strong>${m.strongHighlight}</strong></div>` : ''}
+      </div>`;
+    }
+    if (m.weak) {
+      rows += `<div class="matchmaking-row">
+        <div class="matchmaking-row-weak-label">Weakest fit</div>
+        <div class="matchmaking-row-text">${m.weak}</div>
+      </div>`;
+    }
+    if (m.note) {
+      rows += `<div class="matchmaking-card-note">${m.note}</div>`;
+    }
+    return `
+    <div class="matchmaking-card reveal" style="transition-delay: ${i * 50}ms">
+      <div class="matchmaking-card-role">${m.role}</div>
+      <div class="matchmaking-card-share">${m.share}</div>
+      ${rows}
+    </div>`;
+  }).join('');
+}
+
+function renderCrossroads() {
+  const grid = document.getElementById('crossroadsGrid');
+  grid.innerHTML = CROSSROADS.map((c, i) => `
+    <div class="crossroads-card reveal" style="transition-delay: ${i * 100}ms">
+      <div class="crossroads-numeral">${c.numeral}</div>
+      <div class="crossroads-title">${c.title}</div>
+      <div class="crossroads-body">${c.body}</div>
+      <div class="crossroads-highlight">${c.highlight}</div>
+    </div>
+  `).join('');
+}
+
+function renderTransitionGuide() {
+  const grid = document.getElementById('transitionGrid');
+  grid.innerHTML = TRANSITION_CARDS.map((card, i) => `
+    <div class="transition-card reveal" style="transition-delay: ${i * 80}ms">
+      <div class="transition-card-label">${card.label}</div>
+      <div class="transition-card-title">${card.title}</div>
+      ${card.items.map(item => `<div class="transition-item">${item}</div>`).join('')}
+    </div>
+  `).join('');
+}
+
+
+/* ===== SCROLL REVEAL ===== */
+
+function initScrollReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+
+/* ===== HEADER SHRINK ===== */
+
+window.addEventListener('scroll', () => {
+  document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+
+/* ===== INITIAL RENDER ===== */
+
+renderRoleLandscape();
+renderEmployers();
+renderMatchmaking();
+renderCrossroads();
+renderTransitionGuide();
+initScrollReveal();
+</script>
+</body>
+</html>

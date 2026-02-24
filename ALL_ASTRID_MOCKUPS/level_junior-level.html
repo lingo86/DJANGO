@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Junior-Level Software Engineer — Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* BASE STYLES — jnr namespace */
+    :root {
+      --jnr-parchment: #f8f6f0;
+      --jnr-ink: #2a2419;
+      --jnr-ink-light: #5a524a;
+      --jnr-sepia: #d4c4a8;
+      --jnr-signal: #1a6b6b;
+      --jnr-signal-light: rgba(26, 107, 107, 0.08);
+      --jnr-signal-glow: rgba(26, 107, 107, 0.25);
+      --jnr-moss: #4a6741;
+      --jnr-sage: #8a9a7e;
+      --jnr-rust: #b5654a;
+      --jnr-gold: #c9a961;
+      --jnr-white: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Pro', serif;
+      background: var(--jnr-parchment);
+      color: var(--jnr-ink);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* --- HEADER --- */
+    .jnr-site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 3rem;
+      background: var(--jnr-parchment);
+      border-bottom: 1px solid transparent;
+      transition: padding 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .jnr-site-header.jnr-scrolled {
+      padding: 0.8rem 3rem;
+      border-bottom: 1px solid var(--jnr-sepia);
+      box-shadow: 0 2px 12px rgba(42, 36, 25, 0.06);
+    }
+    .jnr-site-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--jnr-ink);
+      letter-spacing: -0.5px;
+    }
+    .jnr-site-title .jnr-dot {
+      color: var(--jnr-signal);
+    }
+    .jnr-breadcrumb {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--jnr-ink-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* --- PAGE-SPECIFIC STYLES --- */
+
+    /* Hero */
+    .jnr-hero {
+      padding: 10rem 3rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .jnr-hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--jnr-signal);
+      margin-bottom: 1.2rem;
+    }
+    .jnr-hero-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+      line-height: 1.15;
+      color: var(--jnr-ink);
+      margin-bottom: 0.6rem;
+    }
+    .jnr-hero-subtitle {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 300;
+      font-size: clamp(1.1rem, 2vw, 1.45rem);
+      color: var(--jnr-ink-light);
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+    }
+    .jnr-hero-body {
+      max-width: 780px;
+      color: var(--jnr-ink-light);
+      font-size: 1.08rem;
+    }
+
+    /* Deco line */
+    .jnr-deco-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--jnr-signal), transparent);
+      margin: 4rem auto;
+    }
+
+    /* Section containers */
+    .jnr-page-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem 5rem;
+    }
+    .jnr-section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--jnr-signal);
+      margin-bottom: 0.8rem;
+    }
+    .jnr-section-heading {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--jnr-ink);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .jnr-section-intro {
+      max-width: 780px;
+      color: var(--jnr-ink-light);
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* Editorial prose sections */
+    .jnr-editorial-content {
+      max-width: 780px;
+    }
+    .jnr-editorial-content p {
+      color: var(--jnr-ink-light);
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+    .jnr-editorial-content p strong {
+      color: var(--jnr-ink);
+      font-weight: 600;
+    }
+
+    /* Employer cards — vertical stack */
+    .jnr-employer-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .jnr-employer-card {
+      background: var(--jnr-white);
+      border: 1px solid var(--jnr-sepia);
+      border-radius: 2px;
+      padding: 2rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .jnr-employer-card:hover {
+      box-shadow: 0 12px 30px rgba(42, 36, 25, 0.08);
+      border-color: var(--jnr-signal);
+    }
+    .jnr-employer-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--jnr-signal), var(--jnr-moss));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .jnr-employer-card:hover::before {
+      transform: scaleX(1);
+    }
+    .jnr-employer-card-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .jnr-employer-card-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--jnr-ink);
+    }
+    .jnr-employer-card-share {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--jnr-signal);
+    }
+    .jnr-employer-card-examples {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--jnr-ink-light);
+      font-weight: 300;
+      margin-bottom: 0.8rem;
+    }
+    .jnr-employer-card-signal {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .jnr-signal-up { color: var(--jnr-moss); }
+    .jnr-signal-down { color: var(--jnr-rust); }
+    .jnr-signal-neutral { color: var(--jnr-ink-light); }
+    .jnr-employer-card-roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .jnr-role-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--jnr-signal-light);
+      border: 1px solid rgba(26, 107, 107, 0.2);
+      color: var(--jnr-signal);
+      padding: 0.4rem 0.85rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 400;
+      border-radius: 2px;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: default;
+    }
+    .jnr-role-tag:hover {
+      background: var(--jnr-signal);
+      color: var(--jnr-white);
+      transform: translateY(-2px);
+    }
+    .jnr-role-tag-pct {
+      font-weight: 600;
+    }
+    .jnr-employer-card-insight {
+      color: var(--jnr-ink-light);
+      font-size: 1rem;
+      border-top: 1px solid var(--jnr-sepia);
+      padding-top: 1rem;
+    }
+    .jnr-employer-card-insight strong {
+      color: var(--jnr-ink);
+      font-weight: 600;
+    }
+
+    /* Matchmaking section — role-centric (mid-level pattern) */
+    .jnr-matchmaking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 2rem;
+    }
+    .jnr-matchmaking-card {
+      background: var(--jnr-white);
+      border: 1px solid var(--jnr-sepia);
+      border-radius: 2px;
+      padding: 2rem;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .jnr-matchmaking-card:hover {
+      box-shadow: 0 12px 30px rgba(42, 36, 25, 0.08);
+      border-color: var(--jnr-signal);
+    }
+    .jnr-matchmaking-card-role {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--jnr-ink);
+      margin-bottom: 0.3rem;
+    }
+    .jnr-matchmaking-card-share {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: var(--jnr-ink-light);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 1rem;
+    }
+    .jnr-matchmaking-row {
+      margin-bottom: 0.8rem;
+    }
+    .jnr-matchmaking-row-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--jnr-moss);
+      margin-bottom: 0.3rem;
+    }
+    .jnr-matchmaking-row-text {
+      color: var(--jnr-ink-light);
+      font-size: 0.95rem;
+    }
+    .jnr-matchmaking-row-text strong {
+      color: var(--jnr-ink);
+      font-weight: 600;
+    }
+    .jnr-matchmaking-card-note {
+      color: var(--jnr-ink-light);
+      font-size: 0.92rem;
+      border-top: 1px solid var(--jnr-sepia);
+      padding-top: 0.8rem;
+      margin-top: 0.8rem;
+      font-style: italic;
+    }
+
+    /* Pigeonhole / editorial cards (bonus section) */
+    .jnr-pigeonhole-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    .jnr-pigeonhole-card {
+      background: var(--jnr-white);
+      border: 1px solid var(--jnr-sepia);
+      border-radius: 2px;
+      padding: 2.5rem;
+      position: relative;
+    }
+    .jnr-pigeonhole-card-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--jnr-signal);
+      margin-bottom: 0.6rem;
+    }
+    .jnr-pigeonhole-card-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--jnr-ink);
+      margin-bottom: 1.2rem;
+    }
+    .jnr-pigeonhole-card-body {
+      color: var(--jnr-ink-light);
+      font-size: 1.02rem;
+      max-width: 780px;
+    }
+    .jnr-pigeonhole-card-body p {
+      margin-bottom: 1rem;
+    }
+    .jnr-pigeonhole-card-body p:last-child {
+      margin-bottom: 0;
+    }
+    .jnr-pigeonhole-card-body strong {
+      color: var(--jnr-ink);
+      font-weight: 600;
+    }
+    .jnr-pigeonhole-highlight {
+      background: var(--jnr-signal-light);
+      border: 1px solid rgba(26, 107, 107, 0.15);
+      padding: 1rem 1.2rem;
+      margin-top: 1.2rem;
+      border-radius: 2px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--jnr-signal);
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    /* Transition section */
+    .jnr-transition-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+    .jnr-transition-card {
+      background: var(--jnr-white);
+      border: 1px solid var(--jnr-sepia);
+      border-radius: 2px;
+      padding: 2rem;
+    }
+    .jnr-transition-card-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--jnr-signal);
+      margin-bottom: 0.6rem;
+    }
+    .jnr-transition-card-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--jnr-ink);
+      margin-bottom: 1rem;
+    }
+    .jnr-transition-item {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--jnr-sepia);
+      color: var(--jnr-ink-light);
+      font-size: 0.95rem;
+    }
+    .jnr-transition-item:last-child {
+      border-bottom: none;
+    }
+    .jnr-transition-item strong {
+      color: var(--jnr-ink);
+      font-weight: 600;
+    }
+
+    /* Scroll reveal */
+    .jnr-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .jnr-reveal.jnr-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* --- FOOTER --- */
+    .jnr-site-footer {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 3rem 3rem 4rem;
+      text-align: center;
+      color: var(--jnr-ink-light);
+      font-size: 0.9rem;
+    }
+    .jnr-site-footer p {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--jnr-ink-light);
+      letter-spacing: 0.5px;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 899px) {
+      .jnr-site-header { padding: 1.2rem 2rem; }
+      .jnr-site-header.jnr-scrolled { padding: 0.7rem 2rem; }
+      .jnr-hero { padding: 8rem 2rem 3rem; }
+      .jnr-page-section { padding: 0 2rem 4rem; }
+      .jnr-matchmaking-grid { grid-template-columns: 1fr; }
+      .jnr-employer-card { padding: 1.5rem 1.8rem; }
+      .jnr-pigeonhole-card { padding: 1.8rem; }
+      .jnr-site-footer { padding: 3rem 2rem; }
+    }
+    @media (max-width: 599px) {
+      .jnr-site-header { padding: 1rem 1.2rem; }
+      .jnr-site-header.jnr-scrolled { padding: 0.6rem 1.2rem; }
+      .jnr-breadcrumb { display: none; }
+      .jnr-hero { padding: 7rem 1.2rem 2.5rem; }
+      .jnr-page-section { padding: 0 1.2rem 3rem; }
+      .jnr-matchmaking-grid,
+      .jnr-transition-grid { grid-template-columns: 1fr; }
+      .jnr-employer-card { padding: 1.2rem 1.4rem; }
+      .jnr-employer-card-name { font-size: 1.2rem; }
+      .jnr-pigeonhole-card { padding: 1.4rem; }
+      .jnr-site-footer { padding: 2rem 1.2rem 3rem; }
+    }
+
+    /* --- REDUCED MOTION --- */
+    @media (prefers-reduced-motion: reduce) {
+      .jnr-reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="jnr-site-header" id="jnrSiteHeader">
+  <span class="jnr-site-title">ingrid<span class="jnr-dot">.</span>fyi</span>
+  <span class="jnr-breadcrumb">Levels / Junior-Level Software Engineer</span>
+</header>
+
+<!-- SECTION 1: HERO -->
+<section class="jnr-hero">
+  <div class="jnr-reveal">
+    <div class="jnr-hero-label">Level Classification · Less Than 2 Years Experience</div>
+    <h1 class="jnr-hero-title">Junior-Level Software Engineer</h1>
+    <p class="jnr-hero-subtitle">You've proven you can ship. Now the market starts paying attention.</p>
+  </div>
+  <div class="jnr-reveal">
+    <p class="jnr-hero-body">Junior-level accounts for roughly 7–8% of all software engineering postings — a meaningful step up from entry level's &lt;2%, but still a fraction of the mid-level market that awaits you. The difference is real: you have production experience, which separates you from every fresher in the country. But you're still early. The choices you make now — what to specialize in, where to work, which industry to land in — set the trajectory for your mid-level jump. This is the foundation-laying stage.</p>
+  </div>
+</section>
+
+<div class="jnr-deco-line jnr-reveal"></div>
+
+<!-- SECTION 2: ROLE LANDSCAPE -->
+<section class="jnr-page-section" id="jnrRoleLandscape">
+  <div class="jnr-reveal">
+    <div class="jnr-section-label">Section II — Role Taxonomy</div>
+    <h2 class="jnr-section-heading">Role Landscape at Junior Level</h2>
+    <p class="jnr-section-intro">The role distribution at junior shows a market in transition — specialization is emerging, but you still have flexibility to shape your trajectory.</p>
+  </div>
+  <div class="jnr-editorial-content jnr-reveal" id="jnrRoleLandscapeContent"></div>
+</section>
+
+<div class="jnr-deco-line jnr-reveal"></div>
+
+<!-- SECTION 3: EMPLOYER LANDSCAPE -->
+<section class="jnr-page-section" id="jnrEmployerLandscape">
+  <div class="jnr-reveal">
+    <div class="jnr-section-label">Section III — Employer Taxonomy</div>
+    <h2 class="jnr-section-heading">Employer Landscape</h2>
+    <p class="jnr-section-intro">The employer mix at junior shifts meaningfully from entry level. Small shops recede, MNCs and product companies step in.</p>
+  </div>
+  <div class="jnr-employer-stack" id="jnrEmployerStack"></div>
+</section>
+
+<div class="jnr-deco-line jnr-reveal"></div>
+
+<!-- SECTION 4: INDUSTRY × ROLE MATCHMAKING -->
+<section class="jnr-page-section" id="jnrMatchmaking">
+  <div class="jnr-reveal">
+    <div class="jnr-section-label">Section IV — Industry × Role Matchmaking</div>
+    <h2 class="jnr-section-heading">Which Industries Want Your Profile</h2>
+    <p class="jnr-section-intro">Junior-level volumes are moderate, so concentrations below are directional but grounded in real hiring patterns. Find your role to see where the demand clusters.</p>
+  </div>
+  <div class="jnr-matchmaking-grid" id="jnrMatchmakingGrid"></div>
+</section>
+
+<div class="jnr-deco-line jnr-reveal"></div>
+
+<!-- SECTION 5: ESCAPING THE PIGEONHOLE -->
+<section class="jnr-page-section" id="jnrPigeonhole">
+  <div class="jnr-reveal">
+    <div class="jnr-section-label">Section V — Strategic Analysis</div>
+    <h2 class="jnr-section-heading">Escaping the Pigeonhole</h2>
+    <p class="jnr-section-intro">Four patterns the data reveals — and the moves that separate engineers who build momentum from those who get stuck.</p>
+  </div>
+  <div class="jnr-pigeonhole-stack" id="jnrPigeonholeStack"></div>
+</section>
+
+<div class="jnr-deco-line jnr-reveal"></div>
+
+<!-- SECTION 6: TRANSITION GUIDE -->
+<section class="jnr-page-section" id="jnrTransitionGuide">
+  <div class="jnr-reveal">
+    <div class="jnr-section-label">Section VI — Transition Cartography</div>
+    <h2 class="jnr-section-heading">Junior → Mid: The Transition Guide</h2>
+    <p class="jnr-section-intro">What changes when you cross from junior (&lt;2 years) to mid (3–5 years), and how to prepare for the shift.</p>
+  </div>
+  <div class="jnr-transition-grid" id="jnrTransitionGrid"></div>
+</section>
+
+<footer class="jnr-site-footer">
+  <div class="jnr-deco-line" style="margin-bottom:2rem"></div>
+  <p>Data derived from 20,000+ postings · Last updated February 2026</p>
+  <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+</footer>
+
+<script>
+/* ===== DATA ===== */
+
+const JNR_ROLE_LANDSCAPE_HTML = `
+<p><strong>Backend Development (~15%) leads but by a thinner margin</strong> than at mid or senior. At junior, the market hasn't fully sorted you into a specialization yet.</p>
+
+<p><strong>QA & Testing (~15%) is the co-leader</strong> — significantly over-indexed vs the overall market (~9%). Junior is where QA demand peaks. Companies hire junior engineers into testing roles in volume, especially in IT consulting, SMEs, and digital agencies. If you're in QA and want out, the clock is ticking — this share drops as you gain experience.</p>
+
+<p><strong>AI & LLM Applications (~8%) is notably over-indexed</strong> vs overall (~6%). Companies are placing early-career engineers on applied AI work — LLM integration, chatbot development, prompt engineering. This is concentrated in soonicorns, early startups, and banking. A genuine on-ramp if you have the right skills.</p>
+
+<p><strong>Systems & Embedded (~10%) is in line with the overall market,</strong> but the composition is different — heavily driven by MNC Tech and hardware/semiconductor companies running structured junior programs.</p>
+
+<p><strong>Generalist Software Engineer (~4%) has already halved</strong> from entry level's ~13%. The market is pushing you to specialize. By mid-level, generalist drops to ~3%. The transition is happening now.</p>
+
+<p><strong>Data Science & ML (~2%) is thin and shrinking</strong> from entry level's ~7%. The trainee/research programs are over. Real DS/ML hiring happens at senior level. If you're on this path, expect a narrow market until you hit 6+ years.</p>
+
+<p><strong>Security Engineering (~1.5%) holds steady.</strong> A small but consistent pocket of demand, mostly in cybersecurity firms and conglomerates.</p>
+`;
+
+const JNR_EMPLOYERS = [
+  {
+    name: "MNC Tech (Legacy)",
+    share: "~26% of junior market (vs ~25% overall)",
+    examples: "IBM, Cisco, Oracle, Qualcomm, VMware etc.",
+    signal: "In line — and the single largest employer class at junior.",
+    signalDir: "neutral",
+    roles: [
+      { n: "Systems & Embedded", p: "~20%" },
+      { n: "Backend", p: "~14%" },
+      { n: "Fullstack", p: "~13%" },
+      { n: "Enterprise Platforms", p: "~12%" },
+      { n: "QA", p: "~9%" },
+      { n: "DevOps", p: "~9%" }
+    ],
+    insight: "Broadest role distribution at junior. Systems & Embedded is the standout — Qualcomm, Intel, VMware etc. run structured junior programs for chip and firmware work. <strong>If you're from an ECE/EE background, this is your natural employer class.</strong>"
+  },
+  {
+    name: "Established SME",
+    share: "~24% of junior market (vs ~21% overall)",
+    examples: "Scaled, profitable companies — often ones you haven't heard of.",
+    signal: "▲ Slightly over-indexed — SMEs are the junior workhorse.",
+    signalDir: "up",
+    roles: [
+      { n: "QA", p: "~23%" },
+      { n: "Fullstack", p: "~15%" },
+      { n: "Backend", p: "~12%" },
+      { n: "Systems & Embedded", p: "~9%" },
+      { n: "Enterprise Platforms", p: "~9%" }
+    ],
+    insight: "QA-heavy. Nearly 1 in 4 junior hires at SMEs go into testing. But they also offer the widest range of roles after MNC Tech. <strong>Good exposure, real code, and less red tape than MNCs. If you're looking for your second job and want breadth, SMEs deliver.</strong>"
+  },
+  {
+    name: "MNC Non-Tech",
+    share: "~15% of junior market (vs ~19% overall)",
+    examples: "Goldman Sachs, JP Morgan, Deloitte etc.",
+    signal: "▼ Under-indexed — they prefer mid-level and above.",
+    signalDir: "down",
+    roles: [
+      { n: "Enterprise Platforms", p: "~17%" },
+      { n: "AI/LLM", p: "~15%" },
+      { n: "Backend", p: "~15%" },
+      { n: "QA", p: "~12%" },
+      { n: "Fullstack", p: "~12%" }
+    ],
+    insight: "A notable shift from entry level (where MNC Non-Tech was ~55% Fullstack, ~32% QA). At junior, their hiring diversifies — <strong>AI/LLM at ~15% is striking. Banks and consulting firms are placing junior engineers on applied AI projects.</strong>"
+  },
+  {
+    name: "Small Shops (LALA)",
+    share: "~6% of junior market (vs ~4% overall)",
+    examples: "Small companies — still a real employer for early-career engineers.",
+    signal: "▲ Over-indexed but dropping fast from entry's ~19%.",
+    signalDir: "up",
+    roles: [
+      { n: "QA", p: "~21%" },
+      { n: "Backend", p: "~19%" },
+      { n: "Systems & Embedded", p: "~14%" }
+    ],
+    insight: "Still QA-heavy, still real. But the share has collapsed from entry level — <strong>the natural arc is to start at a small shop and move to an SME or funded startup by the time you're junior.</strong>"
+  },
+  {
+    name: "Soonicorn",
+    share: "~6% of junior market (vs ~8% overall)",
+    examples: "Late-stage startups approaching unicorn status (Series C+)",
+    signal: "",
+    signalDir: "neutral",
+    roles: [
+      { n: "AI/LLM", p: "~19%" },
+      { n: "Backend", p: "~18%" },
+      { n: "QA", p: "~16%" }
+    ],
+    insight: "<strong>Highest AI/LLM concentration at junior level, same as at mid.</strong> Soonicorns consistently bet on early-career AI talent. If you want applied AI work and have <2 years experience, this is your best shot."
+  },
+  {
+    name: "MAANG",
+    share: "~6% of junior market (vs ~5% overall)",
+    examples: "Google, Meta, Apple, Amazon, Microsoft, Netflix",
+    signal: "▲ Slightly over-indexed — MAANG hires juniors.",
+    signalDir: "up",
+    roles: [
+      { n: "DevOps", p: "~21%" },
+      { n: "Systems & Embedded", p: "~17%" },
+      { n: "AI/LLM", p: "~12%" },
+      { n: "Generalist", p: "~11%" },
+      { n: "Backend", p: "~11%" }
+    ],
+    insight: "Radically different from MAANG's entry-level profile (which was ~62% Backend). At junior, MAANG diversifies — DevOps and Systems & Embedded dominate. Backend drops to ~11%. <strong>If you're targeting MAANG at junior, infrastructure and platform roles are actually more accessible than backend.</strong>"
+  },
+  {
+    name: "Funded Startups",
+    share: "~5% of junior market (vs ~3% overall)",
+    examples: "Series A–C startups that need builders.",
+    signal: "▲ Over-indexed — startups value junior engineers.",
+    signalDir: "up",
+    roles: [
+      { n: "Backend", p: "~26%" },
+      { n: "DevOps", p: "~10%" },
+      { n: "Fullstack", p: "~10%" },
+      { n: "Frontend", p: "~10%" }
+    ],
+    insight: "Backend-led but broadly spread. Funded startups at junior want versatile builders who can work across the stack. <strong>The interview bar is often project-portfolio-driven rather than DSA-heavy.</strong>"
+  },
+  {
+    name: "Early Startups",
+    share: "~2% of junior market",
+    examples: "Pre-seed to Seed stage companies building AI-first products.",
+    signal: "",
+    signalDir: "neutral",
+    roles: [
+      { n: "AI/LLM", p: "~39%" },
+      { n: "Backend", p: "~17%" }
+    ],
+    insight: "<strong>The most AI-concentrated employer class at any level.</strong> Nearly 2 in 5 junior hires at early startups are AI/LLM roles. These are tiny teams building AI-first products who need people comfortable with LLM APIs and rapid experimentation. High risk, high exposure."
+  },
+  {
+    name: "WITCH",
+    share: "~3% of junior market (vs ~9% overall)",
+    examples: "TCS, Infosys, Wipro, HCL, Cognizant etc.",
+    signal: "▼ Dramatically under-indexed. Bulk hiring is at entry via campus drives.",
+    signalDir: "down",
+    roles: [
+      { n: "QA", p: "~38%" },
+      { n: "Enterprise Platforms", p: "~15%" },
+      { n: "Generalist", p: "~13%" }
+    ],
+    insight: "When WITCH does post junior roles, they're overwhelmingly QA and EP. <strong>If you're at a WITCH company at junior level and your role is QA or Generalist, this is the optimal time to plan your move out.</strong>"
+  },
+  {
+    name: "Indian Product (Large)",
+    share: "~3% of junior market",
+    examples: "Flipkart, Razorpay, Swiggy, PhonePe, Zerodha etc.",
+    signal: "",
+    signalDir: "neutral",
+    roles: [
+      { n: "Backend", p: "~36%" },
+      { n: "Mobile", p: "~23%" },
+      { n: "QA", p: "~19%" }
+    ],
+    insight: "Backend + Mobile = nearly 60% of junior hiring. These companies want engineers who can build product features. QA exists but is likely SDET-oriented. <strong>A strong path if you have backend or mobile skills and can clear the interview bar.</strong>"
+  },
+  {
+    name: "GCC",
+    share: "~3% of junior market",
+    examples: "Walmart Labs, Target India, Goldman GCC etc.",
+    signal: "",
+    signalDir: "neutral",
+    roles: [
+      { n: "Fullstack", p: "~28%" },
+      { n: "Backend", p: "~21%" },
+      { n: "Domain-Specific", p: "~12%" }
+    ],
+    insight: "GCCs at junior are Fullstack-first — building features for global products. AI/LLM also at ~9%. <strong>Smaller share than at mid, but a strong stepping stone toward GCC careers.</strong>"
+  },
+  {
+    name: "Unicorn & T1 Global",
+    share: "Unicorn ~2% · T1 Global <1%",
+    examples: "",
+    signal: "",
+    signalDir: "neutral",
+    roles: [],
+    insight: "Unicorns at junior have the broadest role spread — no single role above ~14%. EP, DevOps, Fullstack, QA all roughly even. T1 Global (Uber, Stripe etc.) is essentially closed at junior. <strong>Treat both as opportunistic, not strategic.</strong>"
+  }
+];
+
+const JNR_MATCHMAKING = [
+  {
+    role: "Backend Developer",
+    share: "~15% of junior market",
+    strong: "Travel/hospitality (~43%), food delivery (~27%), e-commerce (~24%), wealth management (~23%), HR tech (~15%)",
+    strongHighlight: "Travel/hospitality hires backend juniors at the highest rate of any industry.",
+    note: "At junior, backend is broadly in demand but not yet dominant the way it becomes at mid-level. You have flexibility."
+  },
+  {
+    role: "QA & Testing",
+    share: "~15% of junior market",
+    strong: "Media (~50%), digital agencies (~35%), pharma (~29%), logistics (~27%), healthtech (~24%), HR tech (~23%)",
+    strongHighlight: "",
+    note: "QA is the entry funnel for many industries. Highest-volume QA hiring is in IT consulting (~14% of a large base) and SaaS (~15%). If you want to escape QA, move within your first 2 years."
+  },
+  {
+    role: "Fullstack Developer",
+    share: "~10% of junior market",
+    strong: "Insurance (~39%), retail (~29%), cleantech (~28%), fintech (~21%), edtech (~20%), SaaS (~16%)",
+    strongHighlight: "",
+    note: "The balanced generalist's path — in demand across sectors without extreme concentration anywhere."
+  },
+  {
+    role: "AI & LLM Applications",
+    share: "~8% of junior market",
+    strong: "Early startups (~39%), banking/traditional finance (~28%), AI/ML platforms (~19%), soonicorns (~19%)",
+    strongHighlight: "Banking is the surprise leader — banks are placing junior engineers on AI projects at nearly 3× the market rate.",
+    note: "The fastest-growing junior role. If you have LLM/API skills, banking and growth-stage companies are hiring."
+  },
+  {
+    role: "Systems & Embedded",
+    share: "~10% of junior market",
+    strong: "Hardware/semiconductors (~56%), network security infra (~48%), automotive (~24%), industrial manufacturing (~24%)",
+    strongHighlight: "Hardware/semi: over half their postings are Systems & Embedded. This industry IS your industry.",
+    note: "If you're Systems & Embedded at junior, your industry is essentially chosen for you."
+  },
+  {
+    role: "DevOps & Platform Eng",
+    share: "~8% of junior market",
+    strong: "Developer tools (~22%), cloud infrastructure (~20%), sales/marketing tech (~13%), SaaS (~12%)",
+    strongHighlight: "",
+    note: "DevOps at junior is meaningful and concentrated in infrastructure-focused industries. Strong foundation for a platform engineering career."
+  },
+  {
+    role: "Enterprise Platforms",
+    share: "~7% of junior market",
+    strong: "ERP software (~23%), IT consulting (~20%), telecom (~15%), industrial manufacturing (~11%)",
+    strongHighlight: "IT consulting is your dominant channel, same as at mid-level.",
+    note: "EP at junior is about learning the platform (SAP, Salesforce, ServiceNow). The payoff comes at mid-level where EP demand peaks."
+  },
+  {
+    role: "Mobile Development",
+    share: "~3% of junior market",
+    strong: "Food delivery (~33%), e-commerce (~14%), Indian Product Large (~23%)",
+    strongHighlight: "Food delivery at ~33% — the most mobile-concentrated industry at junior.",
+    note: "Niche but with very specific demand pockets."
+  },
+  {
+    role: "Frontend Development",
+    share: "~5% of junior market",
+    strong: "Edtech (~15%), logistics (~12%), AI/ML platforms (~7%)",
+    strongHighlight: "",
+    note: "Thinner than you'd expect — at junior, many companies merge frontend into fullstack roles."
+  },
+  {
+    role: "Domain-Specific Dev",
+    share: "~4% of junior market",
+    strong: "Gaming/entertainment (~39%), wealth management (~13%), insurance (~8%), banking (~7%)",
+    strongHighlight: "Gaming/entertainment at ~39% — the outlier with domain-specific logic and game dev.",
+    note: "Industries with complex business rules that need engineers who understand the domain."
+  },
+  {
+    role: "Data Engineering",
+    share: "~4% of junior market",
+    strong: "Agritech (~33%), social media (~14%), e-commerce (~9%), food delivery (~6%)",
+    strongHighlight: "GCCs and T1 Global companies value junior data engineers more than most.",
+    note: "Data engineering demand grows significantly at mid-level — this is the ramp-up phase."
+  },
+  {
+    role: "Security Engineering",
+    share: "~1.5% of junior market",
+    strong: "Cybersecurity (~14%), conglomerates (~14%)",
+    strongHighlight: "",
+    note: "Consistent but small. Funded startups are also a pocket — they hired ~15% security at entry level and continue at junior."
+  }
+];
+
+const JNR_PIGEONHOLE = [
+  {
+    label: "The QA Question",
+    title: "QA Is ~15% of Junior Hiring. What Happens Next?",
+    body: `<p>QA co-leads with Backend at junior level. That's a lot of engineers entering through the testing door. The data is clear about what happens next: QA share drops to ~10% at mid-level and continues declining at senior.</p>
+<p>This doesn't mean QA is a dead end. It means <strong>manual QA is.</strong> The engineers who thrive are the ones who move toward automation (Selenium, Cypress, Playwright), SDET roles, or test infrastructure. The ones who stay in manual testing at services companies find themselves competing for a shrinking share of the market.</p>
+<p><strong>If you're in QA at junior: learn automation. Build a testing framework. Contribute to CI/CD pipelines.</strong> Make yourself an SDET in practice, even if your title doesn't change yet.</p>`,
+    highlight: "Manual QA is a shrinking market. Automation skills are your escape velocity."
+  },
+  {
+    label: "The Generalist Fade",
+    title: "The Market Is Pushing You to Specialize",
+    body: `<p>Generalist Software Engineer has already halved from ~13% at entry to ~4% at junior. By mid, it's ~3%. The market is sending a signal: pick a direction.</p>
+<p>You don't need to have it figured out perfectly. But by the end of your junior phase, you should be able to answer <strong>"I'm a [Backend/Fullstack/DevOps/etc.] engineer"</strong> — not "I do a bit of everything." Job postings at mid-level are role-specific. If you can't match one, you'll be filtered out before a human sees your resume.</p>`,
+    highlight: "By the end of junior, have a clear answer to \"What kind of engineer are you?\""
+  },
+  {
+    label: "The AI On-Ramp",
+    title: "AI/LLM at ~8% Is a Real Signal — Not Hype",
+    body: `<p>The demand is concentrated (banking ~28%, soonicorns ~19%, early startups ~39%) and the hiring bar is different from traditional SWE roles: less DSA, more practical LLM experience, API integration, and prompt engineering.</p>
+<p>If you're a junior engineer and AI interests you, <strong>this is the cheapest time to pivot.</strong> The roles exist, the bar is learnable, and early-career AI experience compounds fast.</p>`,
+    highlight: "Junior is the lowest-cost entry point for AI careers. The roles exist and the bar is practical, not academic."
+  },
+  {
+    label: "First Job vs Second Job",
+    title: "Your First Job Got You In. Your Second Job Positions You.",
+    body: `<p>The data shows clear migration patterns: small shops (~19% at entry → ~6% at junior), WITCH bulk hiring disappearing from the open market, and funded startups/product companies stepping in.</p>
+<p>What to optimize for in your second job:</p>
+<p><strong>→ A role title that matches your target specialization</strong></p>
+<p><strong>→ A company class one tier above where you are now</strong></p>
+<p><strong>→ Exposure to production systems at scale</strong> (CI/CD, monitoring, real users)</p>
+<p><strong>→ A 30–50% salary jump</strong> is common and expected</p>`,
+    highlight: "Don't optimize your first job for prestige. Optimize your second job for positioning."
+  }
+];
+
+const JNR_TRANSITION_CARDS = [
+  {
+    label: "Market Shift",
+    title: "What Changes at Mid-Level",
+    items: [
+      "The market roughly <strong>doubles in size.</strong> Mid-level is ~50% of all postings vs junior's ~8%. Your options expand dramatically.",
+      "<strong>Specialization becomes mandatory.</strong> Generalist roles drop to ~3%.",
+      "MNC Non-Tech share jumps from ~15% to ~22%. Enterprise tech teams hire heavily at mid.",
+      "<strong>MAANG's share grows</strong> from ~6% to ~7% and shifts from DevOps/Systems toward Backend and AI. The window opens wider.",
+      "QA share drops from ~15% to ~10%. If you haven't moved toward automation, the squeeze starts."
+    ]
+  },
+  {
+    label: "Skill Building",
+    title: "What to Develop Now",
+    items: [
+      "<strong>Own a feature end-to-end:</strong> design → implement → test → deploy → monitor. This is the mid-level baseline.",
+      "Learn <strong>system design basics</strong> — not for interviews, but because mid-level engineers are expected to think about how components fit together.",
+      "<strong>Write design documents.</strong> Even short ones. The ability to articulate technical decisions in writing is a mid-level signal.",
+      "Build depth in your chosen specialization. \"I know React\" is junior. <strong>\"I've built and maintained a React design system serving 20 internal teams\"</strong> is mid."
+    ]
+  },
+  {
+    label: "Company Dynamics",
+    title: "How the Landscape Shifts at Mid",
+    items: [
+      "<strong>MNC Non-Tech becomes the largest employer</strong> (~22%). Enterprise Platforms demand peaks.",
+      "<strong>MAANG over-indexes at mid.</strong> If you're planning the jump, start preparing at junior.",
+      "Established SMEs hold steady at ~20%. The reliable employer class across levels.",
+      "<strong>Soonicorns maintain ~8%</strong> with the highest AI/LLM concentration of any class. If AI is your direction, position yourself for soonicorn interviews.",
+      "WITCH drops to ~9% in the open market. Engineers who entered through campus drives have largely moved on by mid."
+    ]
+  }
+];
+
+
+/* ===== RENDERERS ===== */
+
+function jnrRenderRoleLandscape() {
+  document.getElementById('jnrRoleLandscapeContent').innerHTML = JNR_ROLE_LANDSCAPE_HTML;
+}
+
+function jnrRenderEmployers() {
+  const stack = document.getElementById('jnrEmployerStack');
+  stack.innerHTML = JNR_EMPLOYERS.map((e, i) => {
+    const rolesHTML = e.roles.length > 0
+      ? `<div class="jnr-employer-card-roles">
+          ${e.roles.map(r => `<span class="jnr-role-tag"><span>${r.n}</span> <span class="jnr-role-tag-pct">${r.p}</span></span>`).join('')}
+        </div>`
+      : '';
+
+    return `
+    <div class="jnr-employer-card jnr-reveal" style="transition-delay: ${i * 60}ms">
+      <div class="jnr-employer-card-header">
+        <span class="jnr-employer-card-name">${e.name}</span>
+        <span class="jnr-employer-card-share">${e.share}</span>
+      </div>
+      ${e.examples ? `<div class="jnr-employer-card-examples">${e.examples}</div>` : ''}
+      ${e.signal ? `<div class="jnr-employer-card-signal jnr-signal-${e.signalDir}">${e.signal}</div>` : ''}
+      ${rolesHTML}
+      <div class="jnr-employer-card-insight">${e.insight}</div>
+    </div>`;
+  }).join('');
+}
+
+function jnrRenderMatchmaking() {
+  const grid = document.getElementById('jnrMatchmakingGrid');
+  grid.innerHTML = JNR_MATCHMAKING.map((m, i) => {
+    let rows = '';
+    if (m.strong) {
+      rows += `<div class="jnr-matchmaking-row">
+        <div class="jnr-matchmaking-row-label">Strong fit</div>
+        <div class="jnr-matchmaking-row-text">${m.strong}</div>
+        ${m.strongHighlight ? `<div class="jnr-matchmaking-row-text" style="margin-top:0.4rem"><strong>${m.strongHighlight}</strong></div>` : ''}
+      </div>`;
+    }
+    if (m.note) {
+      rows += `<div class="jnr-matchmaking-card-note">${m.note}</div>`;
+    }
+    return `
+    <div class="jnr-matchmaking-card jnr-reveal" style="transition-delay: ${i * 50}ms">
+      <div class="jnr-matchmaking-card-role">${m.role}</div>
+      <div class="jnr-matchmaking-card-share">${m.share}</div>
+      ${rows}
+    </div>`;
+  }).join('');
+}
+
+function jnrRenderPigeonhole() {
+  const stack = document.getElementById('jnrPigeonholeStack');
+  stack.innerHTML = JNR_PIGEONHOLE.map((p, i) => `
+    <div class="jnr-pigeonhole-card jnr-reveal" style="transition-delay: ${i * 80}ms">
+      <div class="jnr-pigeonhole-card-label">${p.label}</div>
+      <div class="jnr-pigeonhole-card-title">${p.title}</div>
+      <div class="jnr-pigeonhole-card-body">${p.body}</div>
+      ${p.highlight ? `<div class="jnr-pigeonhole-highlight">${p.highlight}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function jnrRenderTransitionGuide() {
+  const grid = document.getElementById('jnrTransitionGrid');
+  grid.innerHTML = JNR_TRANSITION_CARDS.map((card, i) => `
+    <div class="jnr-transition-card jnr-reveal" style="transition-delay: ${i * 80}ms">
+      <div class="jnr-transition-card-label">${card.label}</div>
+      <div class="jnr-transition-card-title">${card.title}</div>
+      ${card.items.map(item => `<div class="jnr-transition-item">${item}</div>`).join('')}
+    </div>
+  `).join('');
+}
+
+
+/* ===== SCROLL REVEAL ===== */
+
+function jnrInitScrollReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('jnr-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.jnr-reveal').forEach(el => observer.observe(el));
+}
+
+
+/* ===== HEADER SHRINK ===== */
+
+window.addEventListener('scroll', () => {
+  document.getElementById('jnrSiteHeader').classList.toggle('jnr-scrolled', window.scrollY > 50);
+});
+
+
+/* ===== INITIAL RENDER ===== */
+
+jnrRenderRoleLandscape();
+jnrRenderEmployers();
+jnrRenderMatchmaking();
+jnrRenderPigeonhole();
+jnrRenderTransitionGuide();
+jnrInitScrollReveal();
+</script>
+</body>
+</html>

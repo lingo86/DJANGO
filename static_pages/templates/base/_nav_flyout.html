@@ -1,0 +1,17 @@
+{% load nav_tags %}
+<div class="dropdown-panel">
+{% for key, val in items.items %}{% if key != "selfurl" %}{% if val|is_dict %}
+    <div class="dropdown-group">
+        {% if val.selfurl %}
+        <a href="{{ val.selfurl }}" class="dropdown-parent dropdown-parent--link{% if val.selfurl == current_url %} active{% endif %}">{{ key }} <span class="caret-right">&#9656;</span></a>
+        {% else %}
+        <span class="dropdown-parent">{{ key }} <span class="caret-right">&#9656;</span></span>
+        {% endif %}
+        <div class="dropdown-flyout">
+            {% include "base/_nav_flyout.html" with items=val current_url=current_url %}
+        </div>
+    </div>
+{% else %}
+    <a href="{{ val }}" class="dropdown-link{% if val == current_url %} active{% endif %}">{{ key }}</a>
+{% endif %}{% endif %}{% endfor %}
+</div>

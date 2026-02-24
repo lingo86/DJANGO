@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pune — City Insights | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* BASE STYLES */
+    :root {
+      --parchment: #f8f6f0;
+      --ink: #2a2419;
+      --ink-light: #5a524a;
+      --sepia: #d4c4a8;
+      --signal: #1a6b6b;
+      --signal-light: rgba(26, 107, 107, 0.08);
+      --signal-glow: rgba(26, 107, 107, 0.25);
+      --moss: #4a6741;
+      --sage: #8a9a7e;
+      --rust: #b5654a;
+      --gold: #c9a961;
+      --white: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Pro', serif;
+      background: var(--parchment);
+      color: var(--ink);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* --- HEADER --- */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: var(--parchment);
+      transition: padding 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      padding: 0.8rem 3rem;
+      box-shadow: 0 2px 20px rgba(42, 36, 25, 0.08);
+    }
+
+    .site-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+
+    .site-title .dot {
+      color: var(--signal);
+    }
+
+    .breadcrumb {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* --- PAGE STYLES --- */
+
+    /* -- Hero -- */
+    .pune-hero {
+      padding: 8rem 3rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .pune-hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      margin-bottom: 1.5rem;
+    }
+
+    .pune-hero-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .pune-hero-subtitle {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 300;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--ink-light);
+      max-width: 780px;
+      line-height: 1.8;
+    }
+
+    .pune-deco-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--signal), transparent);
+      margin: 3rem 0;
+    }
+
+    /* -- Sections -- */
+    .pune-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem 4rem;
+    }
+
+    .pune-section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      margin-bottom: 0.75rem;
+    }
+
+    .pune-section-heading {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .pune-section-intro {
+      font-weight: 300;
+      color: var(--ink-light);
+      max-width: 780px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    /* -- Employer Cards -- */
+    .pune-employer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pune-employer-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .pune-employer-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .pune-employer-card:hover {
+      box-shadow: 0 12px 30px rgba(42, 36, 25, 0.1);
+      border-color: var(--signal);
+    }
+
+    .pune-employer-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .pune-employer-numeral {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .pune-employer-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .pune-employer-share {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--signal);
+      margin-bottom: 0.5rem;
+    }
+
+    .pune-employer-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .pune-employer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pune-skill-tag {
+      display: inline-block;
+      background: var(--signal-light);
+      border: 1px solid rgba(26, 107, 107, 0.2);
+      color: var(--signal);
+      padding: 0.4rem 0.8rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 400;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .pune-skill-tag:hover {
+      background: var(--signal);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .pune-skill-tag:active {
+      transform: scale(0.97);
+    }
+
+    /* -- Comparison Callout -- */
+    .pune-callout {
+      background: var(--white);
+      border-left: 4px solid var(--gold);
+      padding: 1.5rem 2rem;
+      margin: 2.5rem 0;
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.8;
+    }
+
+    .pune-callout-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    /* -- Role Bars -- */
+    .pune-role-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pune-role-item {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.25rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .pune-role-item:hover {
+      border-color: var(--signal);
+      box-shadow: 0 4px 16px rgba(42, 36, 25, 0.06);
+    }
+
+    .pune-role-pct {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--signal);
+      min-width: 65px;
+      text-align: right;
+    }
+
+    .pune-role-info {
+      flex: 1;
+    }
+
+    .pune-role-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+
+    .pune-role-detail {
+      font-weight: 300;
+      font-size: 0.92rem;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    .pune-role-bar-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: var(--sepia);
+      width: 100%;
+    }
+
+    .pune-role-bar-fill {
+      height: 100%;
+      background: var(--signal);
+      transition: width 0.6s ease;
+    }
+
+    /* -- Notable Gaps -- */
+    .pune-gaps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .pune-gap-item {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .pune-gap-pct {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--rust);
+    }
+
+    .pune-gap-name {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-light);
+      margin-top: 0.25rem;
+    }
+
+    /* -- Industry -- */
+    .pune-industry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pune-industry-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.75rem;
+      position: relative;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .pune-industry-card:hover {
+      box-shadow: 0 8px 24px rgba(42, 36, 25, 0.08);
+      border-color: var(--signal);
+    }
+
+    .pune-industry-share {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--signal);
+      margin-bottom: 0.25rem;
+    }
+
+    .pune-industry-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .pune-industry-desc {
+      font-weight: 300;
+      font-size: 0.92rem;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* -- Salary Table -- */
+    .pune-salary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .pune-salary-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pune-salary-card:hover {
+      border-color: var(--signal);
+      box-shadow: 0 8px 24px rgba(42, 36, 25, 0.08);
+    }
+
+    .pune-salary-level {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-light);
+      margin-bottom: 1rem;
+    }
+
+    .pune-salary-median {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--signal);
+      line-height: 1.1;
+    }
+
+    .pune-salary-unit {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1px;
+      margin-top: 0.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pune-salary-range {
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+    }
+
+    .pune-salary-bar-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--sepia);
+    }
+
+    .pune-salary-bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+    }
+
+    /* -- Strategy Cards -- */
+    .pune-strategy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .pune-strategy-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem 2.5rem;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .pune-strategy-card:hover {
+      box-shadow: 0 8px 24px rgba(42, 36, 25, 0.08);
+      border-color: var(--signal);
+    }
+
+    .pune-strategy-numeral {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--signal), var(--moss));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--white);
+    }
+
+    .pune-strategy-content {
+      flex: 1;
+    }
+
+    .pune-strategy-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .pune-strategy-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    /* -- Reveal Animation -- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* --- FOOTER --- */
+    .site-footer {
+      max-width: 1400px;
+      margin: 2rem auto 0;
+      padding: 2rem 3rem 3rem;
+      text-align: center;
+      color: var(--ink-light);
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
+
+    .site-footer .deco-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--signal), transparent);
+      margin: 0 auto 2rem;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 899px) {
+      .site-header { padding: 1.2rem 2rem; }
+      .site-header.scrolled { padding: 0.7rem 2rem; }
+      .pune-hero { padding: 7rem 2rem 3rem; }
+      .pune-section { padding: 0 2rem 3rem; }
+      .pune-employer-grid { grid-template-columns: 1fr; }
+      .pune-salary-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+      .pune-strategy-card { flex-direction: column; gap: 1rem; }
+      .site-footer { padding: 2rem; }
+    }
+
+    @media (max-width: 599px) {
+      .site-header { padding: 1rem 1.25rem; }
+      .site-header.scrolled { padding: 0.6rem 1.25rem; }
+      .breadcrumb { display: none; }
+      .pune-hero { padding: 6rem 1.25rem 2.5rem; }
+      .pune-section { padding: 0 1.25rem 2.5rem; }
+      .pune-employer-grid { grid-template-columns: 1fr; }
+      .pune-industry-grid { grid-template-columns: 1fr; }
+      .pune-salary-grid { grid-template-columns: 1fr; }
+      .pune-gaps-grid { grid-template-columns: repeat(2, 1fr); }
+      .pune-role-item { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .pune-role-pct { text-align: left; }
+      .pune-strategy-card { padding: 1.5rem; }
+      .pune-callout { padding: 1.25rem 1.5rem; }
+      .site-footer { padding: 1.5rem 1.25rem; }
+    }
+
+    /* --- REDUCED MOTION --- */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+    <span class="breadcrumb">Cities / Pune</span>
+  </header>
+
+  <!-- HERO -->
+  <section class="pune-hero">
+    <div class="pune-hero-label reveal">City Insights</div>
+    <h1 class="pune-hero-title reveal">Pune</h1>
+    <p class="pune-hero-subtitle reveal">
+      Enterprise engineering and embedded systems stronghold. The city's job market is shaped by large non-tech multinationals and legacy tech MNCs — together accounting for roughly two-thirds of all hiring activity, a concentration unmatched by any other Indian tech hub.
+    </p>
+    <div class="pune-deco-line reveal"></div>
+    <p class="pune-hero-subtitle reveal" style="font-size: 1rem;">
+      If you're drawn to systems programming, enterprise platforms like SAP or Salesforce, or backend development inside large, process-driven organizations, Pune offers deep and consistent demand. This is not a startup city — early-stage and funded startups together make up under 10% of employers here.
+    </p>
+  </section>
+
+  <!-- EMPLOYER LANDSCAPE -->
+  <section class="pune-section" id="puneEmployers">
+    <div class="pune-section-label reveal">II. Employer Landscape</div>
+    <h2 class="pune-section-heading reveal">Who's Hiring</h2>
+    <p class="pune-section-intro reveal">
+      Pune's employer mix is unlike most Indian tech cities. Where Bangalore is driven by a blend of startups, product companies, and MAANG offices, Pune's hiring is overwhelmingly institutional.
+    </p>
+    <div class="pune-employer-grid" id="puneEmployerGrid"></div>
+    <div class="pune-callout reveal">
+      <div class="pune-callout-label">Comparison Note</div>
+      Nationally, MNC Tech and MNC Non-Tech together account for roughly 43% of postings. In Pune, that figure is closer to 66%. Conversely, the startup ecosystem represents around 12% nationally but under 9% in Pune.
+    </div>
+  </section>
+
+  <!-- ROLE BREAKDOWN -->
+  <section class="pune-section" id="puneRoles">
+    <div class="pune-section-label reveal">III. Role Breakdown</div>
+    <h2 class="pune-section-heading reveal">What They're Hiring For</h2>
+    <div class="pune-role-list" id="puneRoleList"></div>
+
+    <div class="pune-section-label reveal" style="margin-top: 3rem;">Notable Gaps</div>
+    <h2 class="pune-section-heading reveal" style="font-size: clamp(1.25rem, 3vw, 1.8rem);">Where Pune Falls Short</h2>
+    <p class="pune-section-intro reveal">
+      If these profiles are your targets, Bangalore offers 5–10x the opportunity density.
+    </p>
+    <div class="pune-gaps-grid" id="puneGapsGrid"></div>
+  </section>
+
+  <!-- INDUSTRY IDENTITY -->
+  <section class="pune-section" id="puneIndustries">
+    <div class="pune-section-label reveal">IV. Industry Identity</div>
+    <h2 class="pune-section-heading reveal">Pune's Industry DNA</h2>
+    <p class="pune-section-intro reveal">
+      Enterprise software, deep tech, and financial services define the city's industrial character.
+    </p>
+    <div class="pune-industry-grid" id="puneIndustryGrid"></div>
+    <div class="pune-callout reveal">
+      <div class="pune-callout-label">Notably Small</div>
+      Edtech, gaming, food delivery, social media, and consumer apps are each under 1% of postings. Pune is not a consumer internet city.
+    </div>
+  </section>
+
+  <!-- SALARY LANDSCAPE -->
+  <section class="pune-section" id="puneSalary">
+    <div class="pune-section-label reveal">V. Salary Landscape</div>
+    <h2 class="pune-section-heading reveal">Compensation by Seniority</h2>
+    <p class="pune-section-intro reveal">Salaries expressed in lakhs per annum (LPA), estimated.</p>
+    <div class="pune-salary-grid" id="puneSalaryGrid"></div>
+    <div class="pune-callout reveal">
+      <div class="pune-callout-label">Comparison Note</div>
+      Pune's senior median (~₹50L) is broadly in line with the national median, but the staff-level median (~₹68L) trails the national figure (~₹75L). The gap at staff level likely reflects Pune's thinner startup and MAANG presence — the employer types that drive top-end compensation.
+    </div>
+  </section>
+
+  <!-- BREAKING IN -->
+  <section class="pune-section" id="puneStrategy">
+    <div class="pune-section-label reveal">VI. Breaking In</div>
+    <h2 class="pune-section-heading reveal">Freshers &amp; Early-Career Engineers</h2>
+    <p class="pune-section-intro reveal">
+      Established SMEs are the widest gateway — making up nearly 40% of companies hiring. At junior level, fullstack development is the most common opening (~21%), followed by enterprise platforms (~16%) and backend development (~14%). Junior median salary is around ₹18L, with realistic starting range of ₹7–15L for tier-2/3 college graduates entering through SMEs or consulting firms.
+    </p>
+    <div class="pune-section-label reveal" style="margin-top:2rem;">Strategic Advice</div>
+    <h2 class="pune-section-heading reveal" style="font-size: clamp(1.25rem, 3vw, 1.8rem);">Six Principles for Pune</h2>
+    <div class="pune-strategy-list" id="puneStrategyList"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="deco-line" style="margin-bottom:2rem"></div>
+    <p>Data derived from 20,000+ postings · Last updated February 2026</p>
+    <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+  </footer>
+
+  <script>
+    /* DATA */
+    const employers = [
+      {
+        numeral: 'I',
+        name: 'MNC Non-Tech',
+        share: '~35%',
+        desc: 'Global banks, industrial conglomerates, and insurance firms with large India engineering teams. Nearly double the national share (~19%), making Pune the most MNC-non-tech-heavy market in the country.',
+        tags: ['Enterprise Platforms', 'Fullstack', 'Backend', 'Banking', 'Insurance']
+      },
+      {
+        numeral: 'II',
+        name: 'Legacy MNC Tech',
+        share: '~31%',
+        desc: 'The IBMs, Ciscos, Qualcomms. Nearly a quarter of their roles are in systems and embedded engineering, reflecting Pune\'s deep roots in hardware, semiconductor design, and cloud infrastructure.',
+        tags: ['Systems & Embedded', 'Backend', 'Fullstack', 'Cloud Infra']
+      },
+      {
+        numeral: 'III',
+        name: 'Established SMEs',
+        share: '~18%',
+        desc: 'Mostly IT consulting shops and mid-sized SaaS companies hiring across backend, fullstack, and domain-specific roles.',
+        tags: ['Backend', 'Fullstack', 'Domain-Specific']
+      },
+      {
+        numeral: 'IV',
+        name: 'Startups & Others',
+        share: '<9%',
+        desc: 'Soonicorns ~6%, funded startups ~2%, marquee Indian product companies under 1%. MAANG presence is minimal at ~2%. GCCs under 2%.',
+        tags: ['Backend', 'Fullstack', 'AI & LLM']
+      }
+    ];
+
+    const roles = [
+      { name: 'Backend Development', pct: 20, detail: 'Spread across every employer type. High concentration among soonicorns (~33%), GCCs (~37%), and funded startups (~32%).' },
+      { name: 'Fullstack Development', pct: 17, detail: 'Dominant in ERP/business process software (>50%) and data analytics platforms (~35%). MNC Non-Tech and soonicorns lean heavily here.' },
+      { name: 'Enterprise Platforms', pct: 14, detail: 'SAP, Salesforce, ServiceNow, Oracle. Concentrated in IT consulting (~33%) and MNC Non-Tech (~28%). Pune\'s key differentiator at ~14% vs national ~11%.' },
+      { name: 'Systems & Embedded', pct: 11, detail: 'Hardware and semiconductor companies drive the bulk — over 60% of their roles. Staff-level demand remains strong at ~20% of staff roles.' },
+      { name: 'QA & Testing', pct: 7, detail: 'Concentrated in healthtech (~41%), conglomerates (~39%), and legaltech (~33%).' },
+      { name: 'DevOps & Platform', pct: 6, detail: 'Moderate presence, with concentration in SaaS (~10%) and fintech (~12%).' },
+      { name: 'AI & LLM Applications', pct: 4, detail: 'Trails national average (~6%). Concentrated in MAANG offices and established SMEs building AI consulting practices.' }
+    ];
+
+    const gaps = [
+      { name: 'Data Science & ML', pct: '0.3%' },
+      { name: 'Frontend', pct: '3.4%' },
+      { name: 'Mobile', pct: '~3%' },
+      { name: 'Data Analytics & BI', pct: '<1%' }
+    ];
+
+    const industries = [
+      { name: 'IT Consulting & Services', share: '~35%', desc: 'Enterprise platforms make up roughly a third of this segment, followed by backend and fullstack. The WITCH + SME consulting world.' },
+      { name: 'SaaS', share: '~25%', desc: 'B2B and infrastructure-oriented, unlike Bangalore\'s consumer-facing scene. Backend and fullstack dominate, with meaningful QA and DevOps demand.' },
+      { name: 'Fintech', share: '~12%', desc: 'Healthy mix of fullstack, backend, and notably strong DevOps demand (~12% of fintech roles). Banking MNC presence feeds this cluster.' },
+      { name: 'Cloud Infrastructure', share: '~11%', desc: 'Outsized share compared to most cities. Nearly half of these roles are systems and embedded engineering.' },
+      { name: 'Hardware & Semiconductors', share: '~8%', desc: 'One of the few Indian cities with real chip design, embedded firmware, and hardware tooling hiring volume. Over 60% systems and embedded.' },
+      { name: 'Banking & Trad. Finance', share: '~7%', desc: 'Driven by MNC Non-Tech presence. Unusual concentration of domain-specific development roles (~22%) — core banking, payments, financial products.' },
+      { name: 'Industrial Manufacturing', share: '~6%', desc: 'Systems and embedded demand, plus QA, fullstack, and domain-specific work. Pune\'s automotive and manufacturing corridor shows here.' },
+      { name: 'Cybersecurity', share: '~6%', desc: 'Backend development is the top profile (~49% of cybersecurity postings), followed by security engineering and systems work.' }
+    ];
+
+    const salaries = [
+      { level: 'Entry', median: '₹12–13L', range: '₹4L – ₹18L', barPct: 17 },
+      { level: 'Junior', median: '₹18L', range: '₹7L – ₹38L', barPct: 24 },
+      { level: 'Mid', median: '₹29L', range: '₹11L – ₹58L', barPct: 39 },
+      { level: 'Senior', median: '₹50L', range: '₹18L – ₹94L', barPct: 67 },
+      { level: 'Staff', median: '₹68L', range: '₹27L – ₹88L', barPct: 91 }
+    ];
+
+    const strategies = [
+      { title: 'Enterprise Platforms Is Pune\'s Career Arbitrage', desc: 'Nationally ~11% of demand, in Pune it\'s 14%, and within IT consulting a third of all roles. If you specialize in SAP/Salesforce/ServiceNow, competition is lower and demand is structural. The trade-off: limited senior/staff ceiling compared to pure backend or systems engineering.' },
+      { title: 'Systems & Embedded Is a Real Career Path Here', desc: 'If you have an ECE, EEE, or instrumentation background, Pune\'s MNC Tech companies and hardware firms actively hire for this. One of the few profiles where staff-level demand remains strong (~20% of staff roles).' },
+      { title: 'Backend + Fullstack: The Safe Generalist Bet', desc: 'In-demand across every employer class and industry. If you\'re unsure of a specialization, these give you the broadest optionality.' },
+      { title: 'Don\'t Come for DS/ML, Mobile, or Frontend', desc: 'The market is structurally thin for these profiles. If these are your targets, Bangalore offers 5–10x the opportunity density.' },
+      { title: 'Use IT Consulting as a Launchpad', desc: 'It\'s the most accessible entry point. Build 1–2 years of solid experience, develop depth in a technology stack (backend, enterprise platforms, or embedded), then target MNC Tech or soonicorn roles for the step up.' },
+      { title: 'Pune\'s Cost-of-Living Advantage Is Real', desc: 'While salaries roughly match the national median at mid-level, living costs — especially rent — are meaningfully lower than Bangalore or Mumbai. A ₹29L mid-level salary stretches further here.' }
+    ];
+
+    /* RENDERERS */
+    function renderEmployers() {
+      const grid = document.getElementById('puneEmployerGrid');
+      grid.innerHTML = employers.map(e => `
+        <div class="pune-employer-card reveal">
+          <div class="pune-employer-numeral">${e.numeral}</div>
+          <div class="pune-employer-share">${e.share}</div>
+          <div class="pune-employer-name">${e.name}</div>
+          <p class="pune-employer-desc">${e.desc}</p>
+          <div class="pune-employer-tags">
+            ${e.tags.map(t => `<span class="pune-skill-tag">${t}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRoles() {
+      const list = document.getElementById('puneRoleList');
+      list.innerHTML = roles.map(r => `
+        <div class="pune-role-item reveal">
+          <div class="pune-role-pct">~${r.pct}%</div>
+          <div class="pune-role-info">
+            <div class="pune-role-name">${r.name}</div>
+            <div class="pune-role-detail">${r.detail}</div>
+          </div>
+          <div class="pune-role-bar-track">
+            <div class="pune-role-bar-fill" style="width: ${r.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderGaps() {
+      const grid = document.getElementById('puneGapsGrid');
+      grid.innerHTML = gaps.map(g => `
+        <div class="pune-gap-item reveal">
+          <div class="pune-gap-pct">${g.pct}</div>
+          <div class="pune-gap-name">${g.name}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderIndustries() {
+      const grid = document.getElementById('puneIndustryGrid');
+      grid.innerHTML = industries.map(i => `
+        <div class="pune-industry-card reveal">
+          <div class="pune-industry-share">${i.share}</div>
+          <div class="pune-industry-name">${i.name}</div>
+          <p class="pune-industry-desc">${i.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderSalaries() {
+      const grid = document.getElementById('puneSalaryGrid');
+      grid.innerHTML = salaries.map(s => `
+        <div class="pune-salary-card reveal">
+          <div class="pune-salary-level">${s.level}</div>
+          <div class="pune-salary-median">${s.median}</div>
+          <div class="pune-salary-unit">median LPA</div>
+          <div class="pune-salary-range">Range: ${s.range}</div>
+          <div class="pune-salary-bar-track">
+            <div class="pune-salary-bar-fill" style="width: ${s.barPct}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderStrategies() {
+      const list = document.getElementById('puneStrategyList');
+      list.innerHTML = strategies.map((s, i) => `
+        <div class="pune-strategy-card reveal">
+          <div class="pune-strategy-numeral">${i + 1}</div>
+          <div class="pune-strategy-content">
+            <div class="pune-strategy-title">${s.title}</div>
+            <p class="pune-strategy-desc">${s.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* SCROLL REVEAL */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+          const idx = Array.from(siblings).indexOf(entry.target);
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, idx * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    function observeAll() {
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    /* HEADER SHRINK */
+    window.addEventListener('scroll', () => {
+      document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* INITIAL RENDER */
+    renderEmployers();
+    renderRoles();
+    renderGaps();
+    renderIndustries();
+    renderSalaries();
+    renderStrategies();
+    observeAll();
+  </script>
+
+</body>
+</html>

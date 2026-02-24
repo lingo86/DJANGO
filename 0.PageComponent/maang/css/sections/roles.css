@@ -1,0 +1,125 @@
+/* === ROLE PROFILES SECTION === */
+
+.role-card {
+  padding: var(--space-lg);
+  position: relative;
+}
+
+.role-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-sm);
+}
+
+.role-card-rank {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--ink-light);
+}
+
+.role-card-share {
+  font-family: var(--font-prose);
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: var(--signal);
+  line-height: 1;
+}
+
+.role-card-name {
+  font-family: var(--font-prose);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--ink);
+  margin-bottom: var(--space-xs);
+  line-height: 1.25;
+}
+
+.role-card-description {
+  font-weight: 300;
+  color: var(--ink-light);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: var(--space-sm);
+}
+
+.role-card-seniority {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--moss);
+  line-height: 1.6;
+  padding-top: var(--space-xs);
+  border-top: 1px solid var(--sepia);
+}
+
+/* Prevalence bar at bottom */
+.role-card-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--signal);
+  transition: width var(--ease-slow);
+}
+
+/* === ABSENCES === */
+
+.absences-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.absence-item {
+  padding: var(--space-md);
+  border-left: 2px solid var(--sepia);
+}
+
+.absence-name {
+  font-family: var(--font-prose);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+.absence-share {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--rust);
+  letter-spacing: 1px;
+  margin-bottom: var(--space-xs);
+}
+
+.absence-note {
+  font-weight: 300;
+  font-size: 0.88rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+
+.absences-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--rust);
+  margin-bottom: var(--space-md);
+}
+
+@media (max-width: 599px) {
+  .role-card-share {
+    font-size: 1.4rem;
+  }
+
+  .absences-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills Frontend — Profile Distributions</title>
+<link rel="stylesheet" href="../../profiles/components/design-tokens.css">
+<style>
+  .profile-dist {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-2xl) 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .profile-dist__header {
+    margin-bottom: 0;
+  }
+  .profile-dist__label {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: var(--text-label);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-accent-teal);
+    line-height: 18.72px;
+    margin-bottom: 8px;
+  }
+  .profile-dist__heading {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--text-h2);
+    line-height: 72px;
+    color: var(--color-text-primary);
+  }
+  .profile-dist__desc {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    font-size: var(--text-body);
+    line-height: 30.24px;
+    color: var(--color-text-secondary);
+    max-width: 672px;
+  }
+
+  /* Chart Card */
+  .chart-card {
+    background: var(--color-bg-white);
+    border: 0.8px solid var(--color-border);
+    overflow: hidden;
+    padding: 32px 40px;
+  }
+  .chart-card__title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 21.6px;
+    line-height: 38.88px;
+    color: var(--color-text-primary);
+  }
+  .chart-card__subtitle {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    font-size: 15.2px;
+    line-height: 25.84px;
+    color: var(--color-text-secondary);
+    margin-bottom: 24px;
+  }
+
+  /* Seniority Tabs */
+  .chart-tabs {
+    display: flex;
+    margin-bottom: 24px;
+  }
+  .chart-tab {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: var(--text-label);
+    line-height: 18.72px;
+    padding: 6px 12.8px;
+    border: 0.8px solid var(--color-border);
+    color: var(--color-text-secondary);
+    background: transparent;
+    cursor: pointer;
+  }
+  .chart-tab--active {
+    background: rgba(26, 107, 107, 0.08);
+    border-color: var(--color-accent-teal);
+    color: var(--color-accent-teal);
+    font-weight: 500;
+  }
+
+  /* Bar Chart */
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 9.6px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    height: 24px;
+  }
+  .bar-row__label {
+    width: 150px;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 10.88px;
+    line-height: 19.584px;
+    color: var(--color-text-primary);
+    padding-right: 12px;
+    flex-shrink: 0;
+  }
+  .bar-row__track {
+    flex: 1;
+    height: 24px;
+    background: var(--color-bg);
+    border: 0.8px solid var(--color-border);
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-row__fill {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+  }
+  .bar-row__pct-inside {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 9.6px;
+    line-height: 17.28px;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .bar-row__pct-outside {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 9.6px;
+    line-height: 17.28px;
+    color: var(--color-text-secondary);
+    margin-left: 8px;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+  <section class="profile-dist" data-node-id="0:372">
+    <div class="profile-dist__header">
+      <div class="profile-dist__label" data-node-id="0:374">Profile Distributions</div>
+      <h2 class="profile-dist__heading" data-node-id="0:377">Core Framework &amp; Auxiliary Skill Profiles</h2>
+      <p class="profile-dist__desc" data-node-id="0:380">Every frontend posting maps to a core framework profile and one or more auxiliary skill clusters. These distributions show how the market splits at each seniority level.</p>
+    </div>
+
+    <!-- Core Framework Distribution -->
+    <div class="chart-card" data-node-id="0:382">
+      <div class="chart-card__title" data-node-id="0:384">Core Framework Distribution</div>
+      <div class="chart-card__subtitle" data-node-id="0:387">Which framework ecosystem dominates the posting requirements.</div>
+      <div class="chart-tabs" data-node-id="0:389">
+        <button class="chart-tab chart-tab--active" data-node-id="0:390">All Levels</button>
+        <button class="chart-tab" data-node-id="0:393">Entry</button>
+        <button class="chart-tab" data-node-id="0:396">Junior</button>
+        <button class="chart-tab" data-node-id="0:399">Mid</button>
+        <button class="chart-tab" data-node-id="0:402">Senior</button>
+        <button class="chart-tab" data-node-id="0:405">Staff</button>
+      </div>
+      <div class="bar-chart" data-node-id="0:408">
+        <div class="bar-row" data-node-id="0:409">
+          <span class="bar-row__label" data-node-id="0:411">React</span>
+          <div class="bar-row__track" data-node-id="0:413">
+            <div class="bar-row__fill" style="width:48.3%;background:#1a6b6b" data-node-id="0:414">
+              <span class="bar-row__pct-inside" data-node-id="0:416">48.3%</span>
+            </div>
+          </div>
+        </div>
+        <div class="bar-row" data-node-id="0:418">
+          <span class="bar-row__label" data-node-id="0:420">Multi-Framework</span>
+          <div class="bar-row__track" data-node-id="0:422">
+            <div class="bar-row__fill" style="width:24.8%;background:#c9a961" data-node-id="0:423">
+              <span class="bar-row__pct-inside" data-node-id="0:425">24.8%</span>
+            </div>
+          </div>
+        </div>
+        <div class="bar-row" data-node-id="0:427">
+          <span class="bar-row__label" data-node-id="0:429">Angular</span>
+          <div class="bar-row__track" data-node-id="0:431">
+            <div class="bar-row__fill" style="width:16%;background:#b5654a" data-node-id="0:432">
+              <span class="bar-row__pct-inside" data-node-id="0:434">16%</span>
+            </div>
+          </div>
+        </div>
+        <div class="bar-row" data-node-id="0:436">
+          <span class="bar-row__label" data-node-id="0:438">Framework Agnostic</span>
+          <div class="bar-row__track" style="flex:0 0 calc(100% - 162px)" data-node-id="0:443">
+            <div class="bar-row__fill" style="width:9.4%;background:#8a9a7e" data-node-id="0:444"></div>
+          </div>
+          <span class="bar-row__pct-outside" data-node-id="0:441">9.4%</span>
+        </div>
+        <div class="bar-row" data-node-id="0:445">
+          <span class="bar-row__label" data-node-id="0:447">Vue</span>
+          <div class="bar-row__track" style="flex:0 0 calc(100% - 162px)" data-node-id="0:452">
+            <div class="bar-row__fill" style="width:1.5%;background:#4a6741" data-node-id="0:453"></div>
+          </div>
+          <span class="bar-row__pct-outside" data-node-id="0:450">1.5%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auxiliary Skill Distribution -->
+    <div class="chart-card" data-node-id="0:454">
+      <div class="chart-card__title" data-node-id="0:456">Auxiliary Skill Distribution</div>
+      <div class="chart-card__subtitle" data-node-id="0:459">Secondary skill clusters expected alongside the core framework.</div>
+      <div class="chart-tabs" data-node-id="0:461">
+        <button class="chart-tab chart-tab--active" data-node-id="0:462">All Levels</button>
+        <button class="chart-tab" data-node-id="0:465">Entry</button>
+        <button class="chart-tab" data-node-id="0:468">Junior</button>
+        <button class="chart-tab" data-node-id="0:471">Mid</button>
+        <button class="chart-tab" data-node-id="0:474">Senior</button>
+        <button class="chart-tab" data-node-id="0:477">Staff</button>
+      </div>
+      <div class="bar-chart" data-node-id="0:480">
+        <div class="bar-row" data-node-id="0:481">
+          <span class="bar-row__label" data-node-id="0:483">Testing</span>
+          <div class="bar-row__track" data-node-id="0:485">
+            <div class="bar-row__fill" style="width:49.9%;background:#1a6b6b" data-node-id="0:486">
+              <span class="bar-row__pct-inside" data-node-id="0:488">49.9%</span>
+            </div>
+          </div>
+        </div>
+        <div class="bar-row" data-node-id="0:490">
+          <span class="bar-row__label" data-node-id="0:492">CI/CD &amp; DevOps</span>
+          <div class="bar-row__track" data-node-id="0:494">
+            <div class="bar-row__fill" style="width:41.4%;background:#4a6741" data-node-id="0:495">
+              <span class="bar-row__pct-inside" data-node-id="0:497">41.4%</span>
+            </div>
+          </div>
+        </div>
+        <div class="bar-row" data-node-id="0:499">
+          <span class="bar-row__label" data-node-id="0:501">Cloud</span>
+          <div class="bar-row__track" data-node-id="0:503">
+            <div class="bar-row__fill" style="width:26%;background:#c9a961" data-node-id="0:504">
+              <span class="bar-row__pct-inside" data-node-id="0:506">26%</span>
+            </div>
+          </div>
+        </div>
+        <div class="bar-row" data-node-id="0:508">
+          <span class="bar-row__label" data-node-id="0:510">Node.js Backend</span>
+          <div class="bar-row__track" data-node-id="0:512">
+            <div class="bar-row__fill" style="width:20.2%;background:#b5654a" data-node-id="0:513">
+              <span class="bar-row__pct-inside" data-node-id="0:515">20.2%</span>
+            </div>
+          </div>
+        </div>
+        <div class="bar-row" data-node-id="0:517">
+          <span class="bar-row__label" data-node-id="0:519">Database</span>
+          <div class="bar-row__track" data-node-id="0:521">
+            <div class="bar-row__fill" style="width:18.8%;background:#8a9a7e" data-node-id="0:522">
+              <span class="bar-row__pct-inside" data-node-id="0:524">18.8%</span>
+            </div>
+          </div>
+        </div>
+        <div class="bar-row" data-node-id="0:526">
+          <span class="bar-row__label" data-node-id="0:528">Mobile</span>
+          <div class="bar-row__track" style="flex:0 0 calc(100% - 162px)" data-node-id="0:533">
+            <div class="bar-row__fill" style="width:8%;background:#d4c4a8" data-node-id="0:534"></div>
+          </div>
+          <span class="bar-row__pct-outside" data-node-id="0:531">8%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

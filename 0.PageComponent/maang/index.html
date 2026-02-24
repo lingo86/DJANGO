@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAANG — Company Class Profile | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/toc.css">
+  <link rel="stylesheet" href="css/sections/positioning.css">
+  <link rel="stylesheet" href="css/sections/roles.css">
+  <link rel="stylesheet" href="css/sections/seniority.css">
+  <link rel="stylesheet" href="css/sections/industry.css">
+  <link rel="stylesheet" href="css/sections/salary.css">
+  <link rel="stylesheet" href="css/sections/strategy.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+    <span class="breadcrumb">Companies / MAANG</span>
+  </header>
+
+  <div class="page-container">
+
+    <!-- I. HERO -->
+    <section class="hero-section" id="sectionHero">
+      <div class="hero-label">Company Class Profile</div>
+      <h1 class="hero-title">MAANG</h1>
+      <p class="hero-subtitle">Infrastructure engineering at scale — the Linnaean classification of India's most sought-after engineering employers</p>
+      <div class="hero-companies" id="heroCompanies"></div>
+      <div class="deco-line"></div>
+      <div class="hero-stats" id="heroStats"></div>
+    </section>
+
+    <!-- TABLE OF CONTENTS -->
+    <section class="toc-section">
+      <div class="toc-grid">
+        <span class="toc-item" data-target="sectionPositioning"><span class="toc-numeral">I</span> Positioning</span>
+        <span class="toc-item" data-target="sectionRoles"><span class="toc-numeral">II</span> Role Profiles</span>
+        <span class="toc-item" data-target="sectionSeniority"><span class="toc-numeral">III</span> Seniority</span>
+        <span class="toc-item" data-target="sectionIndustry"><span class="toc-numeral">IV</span> Industry</span>
+        <span class="toc-item" data-target="sectionSalary"><span class="toc-numeral">V</span> Salary</span>
+        <span class="toc-item" data-target="sectionStrategy"><span class="toc-numeral">VI</span> Breaking In</span>
+      </div>
+    </section>
+
+    <!-- II. POSITIONING -->
+    <section class="page-section" id="sectionPositioning">
+      <div class="positioning-section">
+        <span class="section-label reveal">Kingdom: Company Classification</span>
+        <h2 class="section-heading reveal">Company Class Positioning</h2>
+        <div class="positioning-body reveal" id="positioningBody"></div>
+      </div>
+    </section>
+
+    <!-- III. ROLE PROFILES -->
+    <section class="page-section" id="sectionRoles">
+      <span class="section-label reveal">Phylum: Role Taxonomy</span>
+      <h2 class="section-heading reveal">What They Hire For</h2>
+      <p class="section-subtitle reveal" style="margin-bottom: 2.5rem">The role mix looks nothing like the broader Indian tech market. Backend, systems, AI, and DevOps account for six in ten roles.</p>
+      <div class="auto-grid" id="rolesGrid"></div>
+      <div style="margin-top: 3.5rem">
+        <div class="absences-label reveal">Notable Absences</div>
+        <div class="absences-grid" id="absencesGrid"></div>
+      </div>
+    </section>
+
+    <!-- IV. SENIORITY STRUCTURE -->
+    <section class="page-section" id="sectionSeniority">
+      <span class="section-label reveal">Order: Seniority Taxonomy</span>
+      <h2 class="section-heading reveal">The Hiring Shape</h2>
+      <p class="seniority-intro reveal">MAANG's hiring funnel is shaped like a diamond — wide in the middle, narrow everywhere else.</p>
+      <div id="seniorityDiamond" class="seniority-diamond"></div>
+      <div class="trajectory-section">
+        <div class="trajectory-label reveal">Seniority × Role Shifts</div>
+        <div class="trajectory-grid" id="trajectoryGrid"></div>
+      </div>
+    </section>
+
+    <!-- V. INDUSTRY FOOTPRINT -->
+    <section class="page-section" id="sectionIndustry">
+      <span class="section-label reveal">Class: Industry Distribution</span>
+      <h2 class="section-heading reveal">Where They Operate</h2>
+      <p class="industry-intro reveal">MAANG's industry tags tell you what kind of engineering problems you'll actually work on.</p>
+      <div class="industry-bars" id="industryBars"></div>
+      <div class="industry-absences reveal">
+        <div class="industry-absences-label">What's Absent</div>
+        <p class="industry-absences-text" id="industryAbsencesText"></p>
+      </div>
+    </section>
+
+    <!-- VI. SALARY LANDSCAPE -->
+    <section class="page-section" id="sectionSalary">
+      <span class="section-label reveal">Genus: Compensation Geography</span>
+      <h2 class="section-heading reveal">Salary Landscape</h2>
+      <p class="salary-note reveal" id="salaryNote"></p>
+      <div class="salary-grid" id="salaryGrid"></div>
+      <div class="salary-comparison reveal">
+        <div class="salary-comparison-label">Market Comparison</div>
+        <p class="salary-comparison-text" id="salaryComparisonText"></p>
+      </div>
+    </section>
+
+    <!-- VII. BREAKING IN -->
+    <section class="page-section" id="sectionStrategy">
+      <span class="section-label reveal">Species: Entry Strategy</span>
+      <h2 class="section-heading reveal">Breaking In</h2>
+      <p class="strategy-intro reveal">Fresher and early-career strategy — seven data-backed approaches to enter MAANG.</p>
+      <div class="strategy-list" id="strategyList"></div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="deco-line" style="margin-bottom: 2rem"></div>
+    <p id="footerInfo">Data derived from 20,000+ postings · Last updated February 2026</p>
+    <p style="margin-top: 0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

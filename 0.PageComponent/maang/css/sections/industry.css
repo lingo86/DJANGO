@@ -1,0 +1,112 @@
+/* === INDUSTRY SECTION === */
+
+.industry-intro {
+  font-weight: 300;
+  color: var(--ink-light);
+  max-width: 720px;
+  margin-bottom: var(--space-xl);
+}
+
+.industry-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  max-width: 800px;
+}
+
+.industry-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.industry-name-col {
+  width: 200px;
+  flex-shrink: 0;
+  padding-top: 0.3rem;
+}
+
+.industry-name {
+  font-family: var(--font-prose);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.industry-share-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--signal);
+  letter-spacing: 1px;
+}
+
+.industry-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.industry-bar-track {
+  height: 28px;
+  background: var(--signal-light);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(26, 107, 107, 0.08);
+}
+
+.industry-bar-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--signal), var(--sage));
+  transition: width 1s ease;
+}
+
+.industry-description {
+  font-weight: 300;
+  font-size: 0.85rem;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+
+/* Absences callout */
+.industry-absences {
+  margin-top: var(--space-xl);
+  border-left: 3px solid var(--sepia);
+  padding-left: var(--space-md);
+  max-width: 720px;
+}
+
+.industry-absences-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--rust);
+  margin-bottom: var(--space-xs);
+}
+
+.industry-absences-text {
+  font-weight: 300;
+  font-size: 0.92rem;
+  color: var(--ink-light);
+  line-height: 1.7;
+}
+
+/* === RESPONSIVE === */
+
+@media (max-width: 599px) {
+  .industry-row {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .industry-name-col {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+}

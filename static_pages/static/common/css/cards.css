@@ -1,0 +1,17 @@
+/* ── Shared Card Styles ── */
+/* Include in pages that use cards: <link rel="stylesheet" href="/static/common/css/cards.css"> */
+
+.ranking-card,
+.info-card {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid #0066cc;
+}
+
+.ranking-card h3,
+.info-card h3 {
+    margin-bottom: 0.5rem;
+    color: #1a1a2e;
+}

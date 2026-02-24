@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Knowledge — Practices &amp; Principles | Ingrid</title>
+  <link rel="stylesheet" href="design-tokens.css">
+  <style>
+    /* ============================================
+       PROFESSIONAL KNOWLEDGE COMPONENT
+       Section: Practices & Principles
+       ============================================ */
+
+    .pro-section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-2xl) 60px;
+    }
+
+    /* ---- Section Header ---- */
+    .pro-section__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: 20px;
+    }
+
+    .pro-section__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      line-height: 1.2;
+      color: var(--color-text-primary);
+      margin-bottom: 24px;
+      max-width: 720px;
+    }
+
+    .pro-section__description {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: 1.85;
+      color: var(--color-text-secondary);
+      max-width: 820px;
+      margin-bottom: var(--space-2xl);
+    }
+
+    /* ---- Divider ---- */
+    .pro-divider {
+      width: 100px;
+      height: 1px;
+      background: var(--color-border);
+      margin-bottom: var(--space-2xl);
+    }
+
+    /* ---- Card Grid ---- */
+    .pro-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--color-border);
+      border: 0.8px solid var(--color-border);
+      margin-bottom: var(--space-xl);
+    }
+
+    /* Individual card */
+    .pro-card {
+      background: var(--color-bg-white);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Card header block */
+    .pro-card__head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pro-card__title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h5);
+      line-height: 1.45;
+      color: var(--color-text-primary);
+    }
+
+    .pro-card__pct {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      color: var(--color-sage);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* Tag cluster inside card */
+    .pro-card__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pro-card__tags .tag {
+      font-size: 9.6px;
+      padding: 4px 9px;
+    }
+
+    /* Height rows (approximate via min-height) */
+    .pro-grid--row1 .pro-card {
+      min-height: 302px;
+    }
+
+    .pro-grid--row2 .pro-card {
+      min-height: 234px;
+    }
+
+    .pro-grid--row3 .pro-card {
+      min-height: 198px;
+    }
+
+    /* Row 4 only 2 cards — fill full cols */
+    .pro-grid--row4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .pro-grid--row4 .pro-card:last-child {
+      grid-column: 2;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 1200px) {
+      .pro-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pro-grid--row4 .pro-card:last-child {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .pro-section {
+        padding: var(--space-xl) 40px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .pro-section {
+        padding: var(--space-lg) 24px;
+      }
+
+      .pro-section__heading {
+        font-size: 30px;
+      }
+
+      .pro-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pro-grid--row1 .pro-card,
+      .pro-grid--row2 .pro-card,
+      .pro-grid--row3 .pro-card {
+        min-height: unset;
+      }
+
+      .pro-grid--row4 .pro-card:last-child {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       PROFESSIONAL KNOWLEDGE SECTION
+       ================================================ -->
+  <section class="pro-section" aria-labelledby="pro-heading">
+
+    <p class="pro-section__label">Professional Knowledge — Practices &amp; Principles</p>
+
+    <h2 class="pro-section__heading" id="pro-heading">
+      The Invisible Requirements
+    </h2>
+
+    <p class="pro-section__description">
+      Beneath every job description's skill list lies a set of working assumptions — things employers expect candidates to already know, rarely listed explicitly because they are considered baseline. Performance thinking, CS fundamentals, agile fluency, UX sensibility, testing discipline, API awareness: these are the invisible requirements that determine whether an engineer can contribute from day one. The grid below maps these tacit demands by how frequently they surface in postings, revealing which professional competencies the market has quietly made non-negotiable.
+    </p>
+
+    <div class="pro-divider" aria-hidden="true"></div>
+
+    <!-- ---- Row 1 — Taller cards (~302px) ---- -->
+    <div class="pro-grid pro-grid--row1" role="list" aria-label="Primary professional knowledge areas">
+
+      <article class="pro-card" role="listitem" aria-label="Frontend Performance and Rendering">
+        <div class="pro-card__head">
+          <h3 class="pro-card__title">Frontend Performance &amp; Rendering</h3>
+          <span class="pro-card__pct">48%</span>
+        </div>
+        <div class="pro-card__tags" role="list" aria-label="Skills">
+          <span class="tag tag--sage" role="listitem">Responsive Design</span>
+          <span class="tag tag--sage" role="listitem">State Management</span>
+          <span class="tag tag--sage" role="listitem">Frontend Performance</span>
+          <span class="tag tag--sage" role="listitem">Core Web Vitals</span>
+          <span class="tag tag--sage" role="listitem">SEO</span>
+        </div>
+      </article>
+
+      <article class="pro-card" role="listitem" aria-label="CS Fundamentals">
+        <div class="pro-card__head">
+          <h3 class="pro-card__title">CS Fundamentals</h3>
+          <span class="pro-card__pct">47%</span>
+        </div>
+        <div class="pro-card__tags" role="list" aria-label="Skills">
+          <span class="tag tag--sage" role="listitem">Problem Solving</span>
+          <span class="tag tag--sage" role="listitem">Data Structures</span>
+          <span class="tag tag--sage" role="listitem">Algorithms</span>
+          <span class="tag tag--sage" role="listitem">Complexity Analysis</span>
+        </div>
+      </article>
+
+      <article class="pro-card" role="listitem" aria-label="Agile and Process">
+        <div class="pro-card__head">
+          <h3 class="pro-card__title">Agile &amp; Process</h3>
+          <span class="pro-card__pct">39%</span>
+        </div>
+        <div class="pro-card__tags" role="list" aria-label="Skills">
+          <span class="tag tag--sage" role="listitem">Agile</span>
+          <span class="tag tag--sage" role="listitem">Scrum</span>
+          <span class="tag tag--sage" role="listitem">XP</span>
+        </div>
+      </article>
+
+      <article class="pro-card" role="listitem" aria-label="UI/UX Practices">
+        <div class="pro-card__head">
+          <h3 class="pro-card__title">UI/UX Practices</h3>
+          <span class="pro-card__pct">34%</span>
+        </div>
+        <div class="pro-card__tags" role="list" aria-label="Skills">
+          <span class="tag tag--sage" role="listitem">Component Architecture</span>
+          <span class="tag tag--sage" role="listitem">UX Design</span>
+          <span class="tag tag--sage" role="listitem">UI Design</span>
+          <span class="tag tag--sage" role="listitem">Design Systems</span>
+          <span class="tag tag--sage" role="listitem">Wireframes</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ---- Row 2 (~234px) ---- -->
+    <div class="pro-grid pro-grid--row2" role="list" aria-label="Secondary professional knowledge areas">
+
+      <article class="pro-card" role="listitem" aria-label="Development Practices">
+        <div class="pro-card__head">
+          <h3 class="pro-card__title">Development Practices</h3>
+          <span class="pro-card__pct">34%</span>
+        </div>
+        <div class="pro-card__tags" role="list" aria-label="Skills">
+          <span class="tag tag--sage" role="listitem">Code Reviews</span>
+          <span class="tag tag--sage" role="listitem">TDD</span>
+          <span class="tag tag--sage" role="listitem">Rapid Prototyping</span>
+          <span class="tag tag--sage" role="listitem">POC Development</span>
+        </div>
+      </article>
+
+      <article class="pro-card" role="listitem" aria-label="CI/CD Practices">
+        <div class="pro-card__head">
+          <h3 class="pro-card__title">CI/CD Practices</h3>
+          <span class="pro-card__pct">27%</span>
+        </div>
+        <div class="pro-card__tags" role="list" aria-label="Skills">
+          <span class="tag tag--sage" role="listitem">Continuous Integration</span>
+          <span class="tag tag--sage" role="listitem">Continuous Deployment</span>
+          <span class="tag tag--sage" role="listitem">Release Management</span>
+        </div>
+      </article>
+
+      <article class="pro-card" role="listitem" aria-label="API Knowledge">
+        <div class="pro-card__head">
+          <h3 class="pro-card__title">API Knowledge</h3>
+          <span class="pro-card__pct">25%</span>
+        </div>
+        <div class="pro-card__tags" role="list" aria-label="Skills">
+          <span class="tag tag--sage" role="listitem">REST</span>
+          <span class="tag tag--sage" role="listitem">API Integration</span>
+          <span class="tag tag--sage" role="listitem">GraphQL</span>
+          <span class="tag tag--sage" role="listitem">WebSockets</span>
+        </div>
+      </article>
+
+      <article class="pro-card" role="listitem" aria-label="Specialised Testing">
+        <div class="pro-card__head">
+          <h3 class="pro-card__title">Specialised Testing</h3>
+          <span class="pro-card__pct">21%</span>
+        </div>
+        <div class="pro-card__tags" role="list" aria-label="Skills">
+          <span class="tag tag--sage" role="listitem">Cross-Browser</span>
+          <span class="tag tag--sage" role="listitem">Accessibility Testing</span>
+          <span class="tag tag--sage" role="listitem">Cross-Device</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ---- Row 3 (~198px) ---- -->
+    <div class="pro-grid pro-grid--row3" role="list" aria-label="Tertiary professional knowledge areas">
+
+      <article class="pro-card" role="listitem" aria-label="Testing Levels">
+        <div class="pro-card__head">
+          <h3 class="pro-card__title">Testing Levels</h3>
+          <span class="pro-card__pct">16%</span>
+        </div>
+        <div class="pro-card__tags" role="list" aria-label="Skills">
+          <span class="tag tag--sage" role="listitem">Unit Testing</span>
+          <span class="tag tag--sage" role="listitem">Integration Testing</span>
+          <span class="tag tag--sage" role="listitem">E2E Testing</span>
+        </div>
+      </article>
+
+      <article class="pro-card" role="listitem" aria-label="Accessibility">
+        <div class="pro-card__head">
+          <h3 class="pro-card__title">Accessibility</h3>
+          <span class="pro-card__pct">16%</span>
+        </div>
+        <div class="pro-card__tags" role="list" aria-label="Skills">
+          <span class="tag tag--sage" role="listitem">A11y Best Practices</span>
+          <span class="tag tag--sage" role="listitem">WCAG</span>
+        </div>
+      </article>
+
+      <article class="pro-card" role="listitem" aria-label="System Design">
+        <div class="pro-card__head">
+          <h3 class="pro-card__title">System Design</h3>
+          <span class="pro-card__pct">14%</span>
+        </div>
+        <div class="pro-card__tags" role="list" aria-label="Skills">
+          <span class="tag tag--sage" role="listitem">System Design</span>
+          <span class="tag tag--sage" role="listitem">HLD</span>
+          <span class="tag tag--sage" role="listitem">LLD</span>
+          <span class="tag tag--sage" role="listitem">OOAD</span>
+        </div>
+      </article>
+
+      <article class="pro-card" role="listitem" aria-label="Frontend Architecture">
+        <div class="pro-card__head">
+          <h3 class="pro-card__title">Frontend Architecture</h3>
+          <span class="pro-card__pct">14%</span>
+        </div>
+        <div class="pro-card__tags" role="list" aria-label="Skills">
+          <span class="tag tag--sage" role="listitem">Micro Frontends</span>
+          <span class="tag tag--sage" role="listitem">SSR</span>
+          <span class="tag tag--sage" role="listitem">Redux / Flux</span>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- ---- Row 4 — 2 cards ---- -->
+    <div class="pro-grid pro-grid--row4" role="list" aria-label="Additional professional knowledge areas">
+
+      <article class="pro-card" role="listitem" aria-label="Architecture Styles">
+        <div class="pro-card__head">
+          <h3 class="pro-card__title">Architecture Styles</h3>
+          <span class="pro-card__pct">12%</span>
+        </div>
+        <div class="pro-card__tags" role="list" aria-label="Skills">
+          <span class="tag tag--sage" role="listitem">Microservices</span>
+          <span class="tag tag--sage" role="listitem">Cloud-Native</span>
+          <span class="tag tag--sage" role="listitem">SOA</span>
+        </div>
+      </article>
+
+      <article class="pro-card" role="listitem" aria-label="AI and Emerging Tech">
+        <div class="pro-card__head">
+          <h3 class="pro-card__title">AI &amp; Emerging Tech</h3>
+          <span class="pro-card__pct">9%</span>
+        </div>
+        <div class="pro-card__tags" role="list" aria-label="Skills">
+          <span class="tag tag--sage" role="listitem">AI / ML awareness</span>
+          <span class="tag tag--sage" role="listitem">AI Tools</span>
+          <span class="tag tag--sage" role="listitem">GenAI</span>
+          <span class="tag tag--sage" role="listitem">LLMs</span>
+        </div>
+      </article>
+
+      <!-- Two spacer cells so the 2 real cards land in columns 1–2 -->
+      <div class="pro-card" aria-hidden="true" style="background: var(--color-bg); border: none; padding: 0;"></div>
+      <div class="pro-card" aria-hidden="true" style="background: var(--color-bg); border: none; padding: 0;"></div>
+
+    </div>
+
+  </section>
+
+</body>
+</html>

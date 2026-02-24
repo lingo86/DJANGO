@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hyderabad — City Insights | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* BASE STYLES */
+    :root {
+      --parchment: #f8f6f0;
+      --ink: #2a2419;
+      --ink-light: #5a524a;
+      --sepia: #d4c4a8;
+      --signal: #1a6b6b;
+      --signal-light: rgba(26, 107, 107, 0.08);
+      --signal-glow: rgba(26, 107, 107, 0.25);
+      --moss: #4a6741;
+      --sage: #8a9a7e;
+      --rust: #b5654a;
+      --gold: #c9a961;
+      --white: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Pro', serif;
+      background: var(--parchment);
+      color: var(--ink);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* --- HEADER --- */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: var(--parchment);
+      transition: padding 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      padding: 0.8rem 3rem;
+      box-shadow: 0 2px 20px rgba(42, 36, 25, 0.08);
+    }
+
+    .site-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+
+    .site-title .dot {
+      color: var(--signal);
+    }
+
+    .breadcrumb {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* --- PAGE STYLES --- */
+
+    /* -- Hero -- */
+    .hyd-hero {
+      padding: 8rem 3rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .hyd-hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      margin-bottom: 1.5rem;
+    }
+
+    .hyd-hero-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .hyd-hero-subtitle {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 300;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--ink-light);
+      max-width: 780px;
+      line-height: 1.8;
+    }
+
+    .hyd-deco-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--signal), transparent);
+      margin: 3rem 0;
+    }
+
+    /* -- Sections -- */
+    .hyd-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem 4rem;
+    }
+
+    .hyd-section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      margin-bottom: 0.75rem;
+    }
+
+    .hyd-section-heading {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .hyd-section-intro {
+      font-weight: 300;
+      color: var(--ink-light);
+      max-width: 780px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    /* -- Employer Cards -- */
+    .hyd-employer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hyd-employer-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .hyd-employer-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .hyd-employer-card:hover {
+      box-shadow: 0 12px 30px rgba(42, 36, 25, 0.1);
+      border-color: var(--signal);
+    }
+
+    .hyd-employer-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .hyd-employer-numeral {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .hyd-employer-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .hyd-employer-share {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--signal);
+      margin-bottom: 0.5rem;
+    }
+
+    .hyd-employer-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .hyd-employer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .hyd-skill-tag {
+      display: inline-flex;
+      align-items: center;
+      background: var(--signal-light);
+      border: 1px solid rgba(26, 107, 107, 0.2);
+      color: var(--signal);
+      padding: 0.4rem 0.8rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 400;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .hyd-skill-tag:hover {
+      background: var(--signal);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .hyd-skill-tag:active {
+      transform: scale(0.97);
+    }
+
+    /* -- MAANG Highlight Banner -- */
+    .hyd-maang-banner {
+      background: var(--white);
+      border: 2px solid var(--signal);
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .hyd-maang-stat {
+      text-align: center;
+      min-width: 100px;
+    }
+
+    .hyd-maang-stat-value {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--signal);
+      line-height: 1.1;
+    }
+
+    .hyd-maang-stat-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-light);
+      margin-top: 0.25rem;
+    }
+
+    .hyd-maang-desc {
+      flex: 1;
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.7;
+      min-width: 250px;
+    }
+
+    /* -- Callout -- */
+    .hyd-callout {
+      background: var(--white);
+      border-left: 4px solid var(--gold);
+      padding: 1.5rem 2rem;
+      margin: 2.5rem 0;
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.8;
+    }
+
+    .hyd-callout-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    /* -- Role Bars -- */
+    .hyd-role-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hyd-role-item {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.25rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .hyd-role-item:hover {
+      border-color: var(--signal);
+      box-shadow: 0 4px 16px rgba(42, 36, 25, 0.06);
+    }
+
+    .hyd-role-pct {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--signal);
+      min-width: 65px;
+      text-align: right;
+    }
+
+    .hyd-role-info {
+      flex: 1;
+    }
+
+    .hyd-role-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+
+    .hyd-role-detail {
+      font-weight: 300;
+      font-size: 0.92rem;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    .hyd-role-bar-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      background: var(--sepia);
+      width: 100%;
+    }
+
+    .hyd-role-bar-fill {
+      height: 100%;
+      background: var(--signal);
+      transition: width 0.6s ease;
+    }
+
+    /* -- Strengths & Gaps Grids -- */
+    .hyd-highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hyd-highlight-item {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.25rem;
+      text-align: center;
+      transition: border-color 0.2s ease;
+    }
+
+    .hyd-highlight-item:hover {
+      border-color: var(--moss);
+    }
+
+    .hyd-highlight-item--gap:hover {
+      border-color: var(--rust);
+    }
+
+    .hyd-highlight-value {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--moss);
+    }
+
+    .hyd-highlight-item--gap .hyd-highlight-value {
+      color: var(--rust);
+    }
+
+    .hyd-highlight-name {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-light);
+      margin-top: 0.25rem;
+    }
+
+    .hyd-highlight-note {
+      font-weight: 300;
+      font-size: 0.85rem;
+      color: var(--ink-light);
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+
+    /* -- Industry -- */
+    .hyd-industry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hyd-industry-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.75rem;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .hyd-industry-card:hover {
+      box-shadow: 0 8px 24px rgba(42, 36, 25, 0.08);
+      border-color: var(--signal);
+    }
+
+    .hyd-industry-share {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--signal);
+      margin-bottom: 0.25rem;
+    }
+
+    .hyd-industry-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .hyd-industry-desc {
+      font-weight: 300;
+      font-size: 0.92rem;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* -- Financial Services Cluster Banner -- */
+    .hyd-finservices-banner {
+      background: var(--white);
+      border: 2px solid var(--gold);
+      padding: 2rem 2.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hyd-finservices-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .hyd-finservices-stat {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .hyd-finservices-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* -- Salary -- */
+    .hyd-salary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .hyd-salary-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hyd-salary-card:hover {
+      border-color: var(--signal);
+      box-shadow: 0 8px 24px rgba(42, 36, 25, 0.08);
+    }
+
+    .hyd-salary-level {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--ink-light);
+      margin-bottom: 1rem;
+    }
+
+    .hyd-salary-median {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--signal);
+      line-height: 1.1;
+    }
+
+    .hyd-salary-unit {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1px;
+      margin-top: 0.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hyd-salary-range {
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+    }
+
+    .hyd-salary-note {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: var(--moss);
+      margin-top: 0.5rem;
+    }
+
+    .hyd-salary-bar-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--sepia);
+    }
+
+    .hyd-salary-bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+    }
+
+    /* -- Strategy Cards -- */
+    .hyd-strategy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .hyd-strategy-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem 2.5rem;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .hyd-strategy-card:hover {
+      box-shadow: 0 8px 24px rgba(42, 36, 25, 0.08);
+      border-color: var(--signal);
+    }
+
+    .hyd-strategy-numeral {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--signal), var(--moss));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--white);
+    }
+
+    .hyd-strategy-content {
+      flex: 1;
+    }
+
+    .hyd-strategy-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .hyd-strategy-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    /* -- Reveal -- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* --- FOOTER --- */
+    .site-footer {
+      max-width: 1400px;
+      margin: 2rem auto 0;
+      padding: 2rem 3rem 3rem;
+      text-align: center;
+      color: var(--ink-light);
+      font-size: 0.9rem;
+      font-weight: 300;
+    }
+
+    .site-footer .deco-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--signal), transparent);
+      margin: 0 auto 2rem;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 899px) {
+      .site-header { padding: 1.2rem 2rem; }
+      .site-header.scrolled { padding: 0.7rem 2rem; }
+      .hyd-hero { padding: 7rem 2rem 3rem; }
+      .hyd-section { padding: 0 2rem 3rem; }
+      .hyd-employer-grid { grid-template-columns: 1fr; }
+      .hyd-salary-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+      .hyd-strategy-card { flex-direction: column; gap: 1rem; }
+      .hyd-maang-banner { flex-direction: column; text-align: center; }
+      .hyd-finservices-banner { padding: 1.5rem 2rem; }
+      .site-footer { padding: 2rem; }
+    }
+
+    @media (max-width: 599px) {
+      .site-header { padding: 1rem 1.25rem; }
+      .site-header.scrolled { padding: 0.6rem 1.25rem; }
+      .breadcrumb { display: none; }
+      .hyd-hero { padding: 6rem 1.25rem 2.5rem; }
+      .hyd-section { padding: 0 1.25rem 2.5rem; }
+      .hyd-employer-grid { grid-template-columns: 1fr; }
+      .hyd-industry-grid { grid-template-columns: 1fr; }
+      .hyd-salary-grid { grid-template-columns: 1fr; }
+      .hyd-highlight-grid { grid-template-columns: repeat(2, 1fr); }
+      .hyd-role-item { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+      .hyd-role-pct { text-align: left; }
+      .hyd-strategy-card { padding: 1.5rem; }
+      .hyd-callout { padding: 1.25rem 1.5rem; }
+      .hyd-maang-banner { padding: 1.5rem; }
+      .hyd-finservices-banner { padding: 1.25rem 1.5rem; }
+      .site-footer { padding: 1.5rem 1.25rem; }
+    }
+
+    /* --- REDUCED MOTION --- */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { transition-duration: 0s !important; animation-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="siteHeader">
+    <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+    <span class="breadcrumb">Cities / Hyderabad</span>
+  </header>
+
+  <!-- HERO -->
+  <section class="hyd-hero">
+    <div class="hyd-hero-label reveal">City Insights</div>
+    <h1 class="hyd-hero-title reveal">Hyderabad</h1>
+    <p class="hyd-hero-subtitle reveal">
+      A MAANG and MNC stronghold with an unusually top-heavy employer mix. Three employer classes — MNC Non-Tech, MNC Tech, and MAANG — together account for roughly two-thirds of all postings, the highest combined share of institutional employers in any Indian city.
+    </p>
+    <div class="hyd-deco-line reveal"></div>
+    <p class="hyd-hero-subtitle reveal" style="font-size: 1rem;">
+      MAANG alone drives about 18% of postings — a concentration rivaled only by Bangalore. The city leans toward backend, fullstack, and enterprise platforms, with a strong data engineering presence driven by banking, wealth management, and GCC employers. The startup ecosystem is thin: funded and early-stage startups together account for barely 2% of postings.
+    </p>
+  </section>
+
+  <!-- EMPLOYER LANDSCAPE -->
+  <section class="hyd-section" id="hydEmployers">
+    <div class="hyd-section-label reveal">II. Employer Landscape</div>
+    <h2 class="hyd-section-heading reveal">Who's Hiring</h2>
+    <p class="hyd-section-intro reveal">
+      Hyderabad's market is the inverse of Bangalore's. Where Bangalore distributes hiring broadly, Hyderabad concentrates it in three institutional classes totalling ~67% of postings.
+    </p>
+    <div class="hyd-employer-grid" id="hydEmployerGrid"></div>
+
+    <!-- MAANG Banner -->
+    <div class="hyd-maang-banner reveal">
+      <div class="hyd-maang-stat">
+        <div class="hyd-maang-stat-value">~18%</div>
+        <div class="hyd-maang-stat-label">MAANG Share</div>
+      </div>
+      <div class="hyd-maang-stat">
+        <div class="hyd-maang-stat-value">8</div>
+        <div class="hyd-maang-stat-label">Companies</div>
+      </div>
+      <div class="hyd-maang-stat">
+        <div class="hyd-maang-stat-value">~5x</div>
+        <div class="hyd-maang-stat-label">vs Pune</div>
+      </div>
+      <div class="hyd-maang-desc">
+        MAANG is Hyderabad's defining feature. Cloud infrastructure (75% of MAANG companies) and e-commerce (38%) drive their presence. MAANG offices here hire across seniority levels, making Hyderabad one of the few cities where a MAANG career path is structurally viable.
+      </div>
+    </div>
+
+    <div class="hyd-callout reveal">
+      <div class="hyd-callout-label">Comparison Note</div>
+      MNC Non-Tech + MNC Tech + MAANG = ~67% of Hyderabad postings. In Bangalore, the same three classes account for ~48%. The startup ecosystem (funded + early-stage) is barely 2% — the thinnest among the top three cities.
+    </div>
+  </section>
+
+  <!-- ROLE BREAKDOWN -->
+  <section class="hyd-section" id="hydRoles">
+    <div class="hyd-section-label reveal">III. Role Breakdown</div>
+    <h2 class="hyd-section-heading reveal">What They're Hiring For</h2>
+    <div class="hyd-role-list" id="hydRoleList"></div>
+
+    <div class="hyd-section-label reveal" style="margin-top: 3rem;">Notable Strengths</div>
+    <h2 class="hyd-section-heading reveal" style="font-size: clamp(1.25rem, 3vw, 1.8rem);">Where Hyderabad Leads</h2>
+    <div class="hyd-highlight-grid" id="hydStrengthsGrid"></div>
+
+    <div class="hyd-section-label reveal" style="margin-top: 2rem;">Notable Gaps</div>
+    <h2 class="hyd-section-heading reveal" style="font-size: clamp(1.25rem, 3vw, 1.8rem);">Where Hyderabad Falls Short</h2>
+    <div class="hyd-highlight-grid" id="hydGapsGrid"></div>
+  </section>
+
+  <!-- INDUSTRY IDENTITY -->
+  <section class="hyd-section" id="hydIndustries">
+    <div class="hyd-section-label reveal">IV. Industry Identity</div>
+    <h2 class="hyd-section-heading reveal">Hyderabad's Industry DNA</h2>
+    <p class="hyd-section-intro reveal">
+      Financial services tech, enterprise cloud, and B2B SaaS define the city's industrial character.
+    </p>
+    <div class="hyd-industry-grid" id="hydIndustryGrid"></div>
+
+    <!-- Financial Services Cluster -->
+    <div class="hyd-finservices-banner reveal">
+      <div class="hyd-finservices-label">Financial Services Cluster</div>
+      <div class="hyd-finservices-stat">~25%</div>
+      <div class="hyd-finservices-desc">
+        Banking, wealth management, insurance, and fintech collectively account for roughly a quarter of all postings — a concentration that rivals or exceeds Pune's. Combined with the MAANG cloud presence and strong data analytics platforms, Hyderabad's identity is financial services tech + enterprise cloud + B2B SaaS.
+      </div>
+    </div>
+
+    <div class="hyd-callout reveal">
+      <div class="hyd-callout-label">Notably Absent</div>
+      Consumer internet industries — food delivery, gaming, social media, edtech — are each under 1% of postings.
+    </div>
+  </section>
+
+  <!-- SALARY LANDSCAPE -->
+  <section class="hyd-section" id="hydSalary">
+    <div class="hyd-section-label reveal">V. Salary Landscape</div>
+    <h2 class="hyd-section-heading reveal">Compensation by Seniority</h2>
+    <p class="hyd-section-intro reveal">Salaries expressed in lakhs per annum (LPA), estimated.</p>
+    <div class="hyd-salary-grid" id="hydSalaryGrid"></div>
+    <div class="hyd-callout reveal">
+      <div class="hyd-callout-label">Salary Takeaway</div>
+      Median salaries are middle-of-pack at every level. But the MAANG concentration creates an extreme bimodal distribution at staff level: if you land a MAANG staff role, Hyderabad pays as well as Bangalore. The average staff salary (~₹93L) is the highest among all cities — pulled up by MAANG's top-of-band compensation. The gap between MAANG and non-MAANG compensation is wider here than anywhere else.
+    </div>
+  </section>
+
+  <!-- BREAKING IN -->
+  <section class="hyd-section" id="hydStrategy">
+    <div class="hyd-section-label reveal">VI. Breaking In</div>
+    <h2 class="hyd-section-heading reveal">Freshers &amp; Early-Career Engineers</h2>
+    <p class="hyd-section-intro reveal">
+      Established SMEs (~38% of companies) are the widest gateway, followed by MNC Tech (~15%) and soonicorns (~13% of companies). WITCH presence is negligible (~1%) — unlike Bangalore, Hyderabad lacks this high-volume fresher pipeline. Staffing firms are also smaller (~3% vs ~12% nationally), making the entry-level market narrower and more competitive. Junior median salary is ~₹18L, with realistic ₹7–15L starting range through SMEs.
+    </p>
+    <div class="hyd-section-label reveal" style="margin-top:2rem;">Strategic Advice</div>
+    <h2 class="hyd-section-heading reveal" style="font-size: clamp(1.25rem, 3vw, 1.8rem);">Seven Principles for Hyderabad</h2>
+    <div class="hyd-strategy-list" id="hydStrategyList"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="deco-line" style="margin-bottom:2rem"></div>
+    <p>Data derived from 20,000+ postings · Last updated February 2026</p>
+    <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+  </footer>
+
+  <script>
+    /* DATA */
+    const employers = [
+      {
+        numeral: 'I',
+        name: 'MNC Non-Tech',
+        share: '~27%',
+        desc: 'The highest share of any city, well above national average (~19%). Banking & traditional finance (31%), wealth management (28%), and pharma (16%) define this segment.',
+        tags: ['Enterprise Platforms', 'Backend', 'Fullstack', 'Data Engineering']
+      },
+      {
+        numeral: 'II',
+        name: 'MNC Tech',
+        share: '~22%',
+        desc: 'Hardware & semiconductors (22%), SaaS (29%), and IT consulting (22%) drive this segment. Less embedded-heavy than Pune, reflecting Hyderabad\'s SaaS and data analytics orientation.',
+        tags: ['Systems & Embedded', 'Backend', 'Fullstack']
+      },
+      {
+        numeral: 'III',
+        name: 'MAANG',
+        share: '~18%',
+        desc: 'From just 8 companies — nearly 5x Pune\'s share (~2%). Cloud infrastructure (75%) and e-commerce (38%) drive presence. Hires across all seniority levels.',
+        tags: ['Backend', 'DevOps', 'AI & LLM', 'Systems & Embedded']
+      },
+      {
+        numeral: 'IV',
+        name: 'Established SMEs',
+        share: '~19%',
+        desc: 'IT consulting and SaaS firms hiring backend (~25%) and fullstack (~23%) engineers. The mid-market workhorse.',
+        tags: ['Backend', 'Fullstack']
+      },
+      {
+        numeral: 'V',
+        name: 'Soonicorns',
+        share: '~6%',
+        desc: 'More enterprise-SaaS oriented than Bangalore\'s AI-native soonicorns. Backend (~26%) and fullstack (~20%) dominate; AI & LLM at just ~4% vs Bangalore\'s ~23%.',
+        tags: ['Backend', 'Fullstack', 'Enterprise SaaS']
+      },
+      {
+        numeral: 'VI',
+        name: 'GCCs & Others',
+        share: '~7%',
+        desc: 'GCCs (~5%) from healthtech, wealth management, and banking. Funded startups ~2%, early-stage under 1%. WITCH minimal at ~1%. Thinnest startup layer among top three cities.',
+        tags: ['Backend', 'Fullstack', 'Data Engineering']
+      }
+    ];
+
+    const roles = [
+      { name: 'Backend Development', pct: 21, detail: 'Above national average (~19%). Strong across every employer class — MAANG (~19%), MNC Non-Tech (~21%), banking (~32%), travel/hospitality (~41%).' },
+      { name: 'Fullstack Development', pct: 17, detail: 'On par with national average. Dominant in soonicorns (~20%), established SMEs (~23%), staffing firms (~28%), and ERP software (~29%).' },
+      { name: 'Enterprise Platforms', pct: 11, detail: 'In line with national average. IT consulting (~22%), MNC Non-Tech (~20%), ERP software (~30%). Concentrated at mid-level with steep drop-off at staff (~2%).' },
+      { name: 'Data Engineering', pct: 8, detail: 'Hyderabad\'s standout — well above national average (~5%). MNC Non-Tech (~10%), wealth management (~13%), banking (~9%), Tier-1 Global (~54%).' },
+      { name: 'DevOps & Platform', pct: 8, detail: 'Close to national average. MAANG (~14%) and cloud infrastructure (~14%) are the primary drivers.' },
+      { name: 'QA & Testing', pct: 7, detail: 'Below national average (~9%) and Bangalore (~10%). The employer mix — heavier on MAANG, lighter on WITCH and staffing — explains this.' },
+      { name: 'AI & LLM Applications', pct: 6, detail: 'Present but concentrated in few large employers — MAANG (~14%) and cloud infrastructure (~12%). Unlike Bangalore where AI demand spans many employer types.' },
+      { name: 'Systems & Embedded', pct: 6, detail: 'Below Pune (~11%) and Bangalore (~11%). Hardware companies present but fewer; market skews toward software product work.' },
+      { name: 'Domain-Specific Dev', pct: 5, detail: 'Driven by fintech and e-commerce segments.' },
+      { name: 'Frontend Development', pct: 4, detail: 'Present in modest volume.' },
+      { name: 'Generalist SWE', pct: 3, detail: 'Low because Hyderabad employers hire for specific roles — a sign of market maturity, not weakness.' }
+    ];
+
+    const strengths = [
+      { name: 'Data Engineering', value: '~8%', note: 'Strongest share among major cities' },
+      { name: 'Backend Development', value: '~21%', note: 'Deep and consistent across all employer types' },
+      { name: 'Data Analytics & BI', value: '~1.2%', note: 'Above national ~0.6%' }
+    ];
+
+    const gaps = [
+      { name: 'Mobile Development', value: '~2%', note: 'Lowest among top cities' },
+      { name: 'Data Science & ML', value: '<1%', note: 'Nearly absent' },
+      { name: 'Systems & Embedded', value: '~6%', note: 'Below Pune and Bangalore (~11%)' }
+    ];
+
+    const industries = [
+      { name: 'IT Consulting & Services', share: '~33%', desc: 'Largest segment but below Bangalore (~42%). Enterprise platforms (~22%), backend (~21%), fullstack (~17%). Data engineering unusually strong (~11%) vs Bangalore (~5%), reflecting the financial services client base.' },
+      { name: 'SaaS', share: '~32%', desc: 'Highest SaaS concentration among major cities. Fullstack (~21%), backend (~21%), DevOps (~11%). Heavily B2B and enterprise-oriented; 70% of soonicorns are SaaS.' },
+      { name: 'Cloud Infrastructure', share: '~24%', desc: 'Significantly above national average (~13%), driven by MAANG\'s heavy cloud presence. Backend (~19%), DevOps (~14%), AI (~12%).' },
+      { name: 'Data & Analytics Platforms', share: '~11%', desc: 'Well above national average (~5%). Backend, fullstack, and QA lead, with meaningful AI and data engineering demand.' },
+      { name: 'E-commerce & Marketplaces', share: '~8%', desc: 'Notable AI demand (~15%) and domain-specific development (~20%). Likely Amazon and marketplace-adjacent companies.' },
+      { name: 'Wealth Management', share: '~8%', desc: 'A Hyderabad specialization rarely seen at this scale elsewhere. Backend (~25%), fullstack (~24%), data engineering (~13%).' },
+      { name: 'Banking & Trad. Finance', share: '~7%', desc: 'Complements wealth management. Backend (~32%) and fullstack (~20%) lead.' }
+    ];
+
+    const salaries = [
+      { level: 'Entry', median: '₹14L', range: '₹4L – ₹29L', barPct: 18, note: 'Slightly above Pune/Bangalore (~₹12L); few postings' },
+      { level: 'Junior', median: '₹18L', range: '₹7L – ₹38L', barPct: 23, note: 'In line with Pune and national median' },
+      { level: 'Mid', median: '₹29L', range: '₹11L – ₹58L', barPct: 37, note: 'On par with Pune; below Bangalore (~₹32L)' },
+      { level: 'Senior', median: '₹50L', range: '₹18L – ₹94L', barPct: 64, note: 'Identical to Bangalore and national' },
+      { level: 'Staff', median: '₹68L', range: '₹27L – ₹180L', barPct: 87, note: 'Median trails Bangalore (~₹75L); ceiling up to ₹180L via MAANG' }
+    ];
+
+    const strategies = [
+      { title: 'Data Engineering Is Hyderabad\'s Underrated Path', desc: 'At ~8% of postings — highest of any major city — driven by banking, wealth management, and MNC Non-Tech employers. Structural demand that Bangalore and Pune can\'t match proportionally.' },
+      { title: 'The MAANG Opportunity Is Real but Narrow', desc: 'At ~18% of postings from just 8 companies, the odds of a MAANG role are better here than anywhere except Bangalore. But the path in is competitive and there\'s no large stepping-stone layer (soonicorns, product companies) to build through.' },
+      { title: 'Enterprise Platforms: Viable but Ceiling-Limited', desc: '~11% of postings, concentrated at mid-level. Good entry point, but plan your exit toward backend or data engineering for long-term progression.' },
+      { title: 'Financial Services Domain Knowledge Is a Multiplier', desc: 'Banking, wealth management, and insurance collectively drive ~25% of postings. Engineers who understand payment systems, regulatory compliance, and risk engines have a structural advantage.' },
+      { title: 'Don\'t Expect a Startup Path Here', desc: 'The funded startup ecosystem is too thin to be a reliable career strategy. If startup experience matters, Bangalore is the right choice. Use Hyderabad for MNC and MAANG roles.' },
+      { title: 'The WITCH Pipeline Is Not an Option', desc: 'Unlike Bangalore (~14%), Hyderabad\'s WITCH presence is negligible (~1%). Your accessible large-employer options are MNC Tech and established SMEs — prepare accordingly.' },
+      { title: 'Cost of Living Is Lower Than Bangalore', desc: 'A ₹29L mid-level salary here has roughly the same purchasing power as ₹32–34L in Bangalore. The financial advantage is real, especially in the MNC Non-Tech or MNC Tech tier.' }
+    ];
+
+    /* RENDERERS */
+    function renderEmployers() {
+      const grid = document.getElementById('hydEmployerGrid');
+      grid.innerHTML = employers.map(e => `
+        <div class="hyd-employer-card reveal">
+          <div class="hyd-employer-numeral">${e.numeral}</div>
+          <div class="hyd-employer-share">${e.share}</div>
+          <div class="hyd-employer-name">${e.name}</div>
+          <p class="hyd-employer-desc">${e.desc}</p>
+          <div class="hyd-employer-tags">
+            ${e.tags.map(t => `<span class="hyd-skill-tag">${t}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRoles() {
+      const list = document.getElementById('hydRoleList');
+      list.innerHTML = roles.map(r => `
+        <div class="hyd-role-item reveal">
+          <div class="hyd-role-pct">~${r.pct}%</div>
+          <div class="hyd-role-info">
+            <div class="hyd-role-name">${r.name}</div>
+            <div class="hyd-role-detail">${r.detail}</div>
+          </div>
+          <div class="hyd-role-bar-track">
+            <div class="hyd-role-bar-fill" style="width: ${(r.pct / 21) * 100}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderHighlights(data, containerId, isGap) {
+      const grid = document.getElementById(containerId);
+      grid.innerHTML = data.map(s => `
+        <div class="hyd-highlight-item ${isGap ? 'hyd-highlight-item--gap' : ''} reveal">
+          <div class="hyd-highlight-value">${s.value}</div>
+          <div class="hyd-highlight-name">${s.name}</div>
+          <div class="hyd-highlight-note">${s.note}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderIndustries() {
+      const grid = document.getElementById('hydIndustryGrid');
+      grid.innerHTML = industries.map(i => `
+        <div class="hyd-industry-card reveal">
+          <div class="hyd-industry-share">${i.share}</div>
+          <div class="hyd-industry-name">${i.name}</div>
+          <p class="hyd-industry-desc">${i.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderSalaries() {
+      const grid = document.getElementById('hydSalaryGrid');
+      grid.innerHTML = salaries.map(s => `
+        <div class="hyd-salary-card reveal">
+          <div class="hyd-salary-level">${s.level}</div>
+          <div class="hyd-salary-median">${s.median}</div>
+          <div class="hyd-salary-unit">median LPA</div>
+          <div class="hyd-salary-range">Range: ${s.range}</div>
+          ${s.note ? `<div class="hyd-salary-note">${s.note}</div>` : ''}
+          <div class="hyd-salary-bar-track">
+            <div class="hyd-salary-bar-fill" style="width: ${s.barPct}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderStrategies() {
+      const list = document.getElementById('hydStrategyList');
+      list.innerHTML = strategies.map((s, i) => `
+        <div class="hyd-strategy-card reveal">
+          <div class="hyd-strategy-numeral">${i + 1}</div>
+          <div class="hyd-strategy-content">
+            <div class="hyd-strategy-title">${s.title}</div>
+            <p class="hyd-strategy-desc">${s.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* SCROLL REVEAL */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+          const idx = Array.from(siblings).indexOf(entry.target);
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, idx * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    function observeAll() {
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    /* HEADER SHRINK */
+    window.addEventListener('scroll', () => {
+      document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* INITIAL RENDER */
+    renderEmployers();
+    renderRoles();
+    renderHighlights(strengths, 'hydStrengthsGrid', false);
+    renderHighlights(gaps, 'hydGapsGrid', true);
+    renderIndustries();
+    renderSalaries();
+    renderStrategies();
+    observeAll();
+  </script>
+
+</body>
+</html>

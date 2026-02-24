@@ -1,0 +1,46 @@
+{% extends "base/base.html" %}
+
+{% block title %}{{ page.title }}{% endblock %}
+{% block meta_description %}{{ page.description }}{% endblock %}
+
+{% block breadcrumb %}
+<a href="/">Home</a> &rsaquo; <a href="/{{ category_slug }}/">{{ category.name }}</a> &rsaquo; <span>{{ page.title }}</span>
+{% endblock %}
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- SHARED CSS/JS PAGE: Uses common stylesheets and scripts    -->
+<!-- Add extra common CSS files in page_css if needed           -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+{% block page_css %}
+<!-- Additional common CSS specific to this page type -->
+<link rel="stylesheet" href="/static/common/css/tables.css">
+<link rel="stylesheet" href="/static/common/css/cards.css">
+{% endblock %}
+
+{% block content %}
+<div class="content-container">
+    <h1>Frontend Framework Rankings 2025</h1>
+
+    <p>Based on analysis of job postings across the Indian software engineering market.</p>
+
+    <div class="ranking-card">
+        <h3>#1 React</h3>
+        <p>Dominant across all company sizes and industries.</p>
+    </div>
+
+    <div class="ranking-card">
+        <h3>#2 Angular</h3>
+        <p>Strong in enterprise and banking sectors.</p>
+    </div>
+
+    <div class="ranking-card">
+        <h3>#3 Vue.js</h3>
+        <p>Growing in startups and mid-size companies.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script src="/static/common/js/charts.js"></script>
+{% endblock %}

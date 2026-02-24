@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pune | India Software Engineering Job Market</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --parchment: #f8f6f0;
+            --ink: #2a2419;
+            --ink-light: #5a524a;
+            --sepia: #d4c4a8;
+            --moss: #4a6741;
+            --sage: #8a9a7e;
+            --rust: #b5654a;
+            --gold: #c9a961;
+            --signal: #1a6b6b;
+            --signal-light: rgba(26, 107, 107, 0.08);
+            --signal-glow: rgba(26, 107, 107, 0.25);
+        }
+        
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Crimson Pro', Georgia, serif;
+            background-color: var(--parchment);
+            color: var(--ink);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        header {
+            border-bottom: 1px solid var(--sepia);
+            padding: 1rem;
+            background: linear-gradient(to bottom, rgba(248, 246, 240, 0.98), rgba(248, 246, 240, 0.95));
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: padding 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        header.scrolled {
+            padding: 0.75rem 1rem;
+            box-shadow: 0 4px 20px rgba(42, 36, 25, 0.1);
+        }
+        
+        .header-content { max-width: 1400px; margin: 0 auto; }
+        
+        .site-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.25rem;
+            color: var(--ink);
+        }
+        
+        .site-subtitle {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--ink-light);
+            font-weight: 300;
+        }
+        
+        .breadcrumb {
+            margin-top: 0.75rem;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--ink-light);
+        }
+        
+        .breadcrumb a {
+            color: var(--signal);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .breadcrumb a:hover { color: var(--rust); }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .intro-section {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            text-align: center;
+        }
+        
+        .section-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--signal);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        h1 {
+            font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: var(--ink);
+        }
+        
+        h2 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--ink);
+        }
+        
+        .lead-text {
+            font-size: clamp(1rem, 2vw + 0.5rem, 1.3rem);
+            line-height: 1.8;
+            color: var(--ink-light);
+            font-weight: 300;
+        }
+        
+        .decorative-line {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--signal), transparent);
+            margin: 2rem auto;
+        }
+        
+        .city-archetype {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--signal);
+            background: var(--signal-light);
+            padding: 0.5rem 1rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: white;
+            border: 1px solid var(--sepia);
+        }
+        
+        .stat-item { text-align: center; padding: 1rem; }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--signal);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--ink-light);
+        }
+        
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .card {
+            background: white;
+            border: 1px solid var(--sepia);
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        
+        .card.visible { opacity: 1; transform: translateY(0); }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--signal), var(--moss));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        
+        .card:hover::before { transform: scaleX(1); }
+        
+        .card:hover {
+            box-shadow: 0 12px 30px rgba(42, 36, 25, 0.1);
+            border-color: var(--signal);
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-subtitle {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--ink-light);
+            margin-bottom: 1rem;
+        }
+        
+        .card-description {
+            color: var(--ink-light);
+            font-size: 1rem;
+        }
+        
+        /* Distribution Section */
+        .distribution-section {
+            margin: 3rem 0;
+            padding: 2rem 1rem;
+            background: white;
+            border: 1px solid var(--sepia);
+        }
+        
+        .distribution-title {
+            text-align: center;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+        
+        .distribution-bar { margin-bottom: 1.5rem; }
+        
+        .distribution-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+        
+        .distribution-label { font-weight: 600; color: var(--ink); }
+        
+        .distribution-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--signal);
+        }
+        
+        .distribution-track {
+            height: 8px;
+            background: var(--sepia);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .distribution-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--signal), var(--moss));
+            transition: width 0.8s ease;
+        }
+        
+        /* Skill Emphasis */
+        .emphasis-section {
+            margin: 3rem 0;
+            padding: 2rem 1rem;
+            background: linear-gradient(135deg, rgba(138, 154, 126, 0.05), rgba(26, 107, 107, 0.05));
+        }
+        
+        .emphasis-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .emphasis-column h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .emphasis-column h3 .arrow-up { color: var(--moss); }
+        .emphasis-column h3 .arrow-down { color: var(--rust); }
+        
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        
+        .skill-tag {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.5rem 0.9rem;
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            background: var(--signal-light);
+            color: var(--signal);
+            border: 1px solid rgba(26, 107, 107, 0.2);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .skill-tag:hover {
+            background: var(--signal);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .skill-tag.negative {
+            background: rgba(181, 101, 74, 0.08);
+            color: var(--rust);
+            border-color: rgba(181, 101, 74, 0.2);
+        }
+        
+        .skill-tag.negative:hover {
+            background: var(--rust);
+            color: white;
+        }
+        
+        /* Trends Section */
+        .trends-section {
+            margin: 3rem 0;
+            padding: 2rem 1rem;
+            background: white;
+            border: 1px solid var(--sepia);
+        }
+        
+        .trend-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .trend-card {
+            padding: 1.5rem;
+            border-left: 4px solid var(--signal);
+            background: var(--signal-light);
+        }
+        
+        .trend-card.growing { border-left-color: var(--moss); background: rgba(74, 103, 65, 0.05); }
+        .trend-card.stable { border-left-color: var(--gold); background: rgba(201, 169, 97, 0.05); }
+        .trend-card.declining { border-left-color: var(--rust); background: rgba(181, 101, 74, 0.05); }
+        
+        .trend-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .trend-card.growing .trend-label { color: var(--moss); }
+        .trend-card.stable .trend-label { color: var(--gold); }
+        .trend-card.declining .trend-label { color: var(--rust); }
+        
+        .trend-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.5rem;
+        }
+        
+        .trend-description {
+            color: var(--ink-light);
+            font-size: 0.95rem;
+        }
+        
+        /* Company Cards */
+        .company-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .company-card {
+            background: white;
+            border: 1px solid var(--sepia);
+            padding: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .company-card:hover {
+            border-color: var(--signal);
+            box-shadow: 0 4px 12px rgba(42, 36, 25, 0.08);
+        }
+        
+        .company-info h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.25rem;
+        }
+        
+        .company-meta {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--ink-light);
+        }
+        
+        .company-roles { text-align: right; }
+        
+        .roles-count {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--signal);
+            line-height: 1;
+        }
+        
+        .roles-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: var(--ink-light);
+        }
+        
+        /* Practical Info */
+        .practical-section {
+            margin: 3rem 0;
+            padding: 2rem 1rem;
+            background: linear-gradient(to bottom, var(--signal-light), transparent);
+        }
+        
+        .practical-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 2rem auto 0;
+        }
+        
+        .practical-card {
+            background: white;
+            padding: 1.5rem;
+            border-left: 4px solid var(--signal);
+        }
+        
+        .practical-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--signal);
+            margin-bottom: 0.75rem;
+        }
+        
+        .practical-content {
+            color: var(--ink-light);
+            font-size: 0.95rem;
+        }
+        
+        .practical-content ul {
+            margin-top: 0.5rem;
+            padding-left: 1.25rem;
+        }
+        
+        .practical-content li {
+            margin-bottom: 0.25rem;
+        }
+        
+        /* CTA */
+        .next-step-cta {
+            text-align: center;
+            padding: 2rem 1.5rem;
+            margin: 3rem 0;
+            background: linear-gradient(to bottom, var(--signal-light), transparent);
+            border-top: 2px solid var(--signal);
+        }
+        
+        .cta-label {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--signal);
+            margin-bottom: 0.75rem;
+        }
+        
+        .cta-title {
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--signal);
+            color: white;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px var(--signal-glow);
+        }
+        
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--sepia);
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .footer-content { max-width: 800px; margin: 0 auto; }
+        
+        .footer-text {
+            color: var(--ink-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: var(--signal);
+            text-decoration: none;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.8rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover { color: var(--rust); }
+        
+        /* Responsive */
+        @media (min-width: 600px) {
+            header { padding: 1.5rem; }
+            .site-title { font-size: 1.75rem; }
+            .container { padding: 3rem 1.5rem; }
+            .stats-bar { grid-template-columns: repeat(4, 1fr); padding: 2rem; }
+            .card-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+            .emphasis-grid { grid-template-columns: repeat(2, 1fr); }
+            .trend-grid { grid-template-columns: repeat(3, 1fr); }
+            .company-grid { grid-template-columns: repeat(2, 1fr); }
+            .practical-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-links { flex-direction: row; justify-content: center; gap: 1.5rem; }
+        }
+        
+        @media (min-width: 900px) {
+            header { padding: 2rem 2rem 1.5rem; }
+            .site-title { font-size: 2.25rem; }
+            .container { padding: 4rem 2rem; }
+            .card-grid { grid-template-columns: repeat(3, 1fr); }
+            .company-grid { grid-template-columns: repeat(3, 1fr); }
+            .card:hover { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="site-title">Project Astrid</div>
+            <div class="site-subtitle">India Software Engineering Job Market Intelligence</div>
+            <div class="breadcrumb">
+                <a href="#">Home</a> / <a href="#">Cities</a> / Pune
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="intro-section">
+            <div class="section-label">City Analysis</div>
+            <h1>Pune</h1>
+            <div class="city-archetype">India's Enterprise & Automotive Tech Hub</div>
+            <div class="decorative-line"></div>
+            <p class="lead-text">
+                Pune blends old-economy enterprise IT with emerging product companies. Its automotive heritage 
+                brings embedded systems expertise, while proximity to Mumbai attracts fintech spillover. 
+                Lower cost of living than Bangalore makes it attractive for mid-career professionals.
+            </p>
+        </section>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-number">18,420</div>
+                <div class="stat-label">Active Positions</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1,847</div>
+                <div class="stat-label">Companies Hiring</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">+12%</div>
+                <div class="stat-label">YoY Growth</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">₹18L</div>
+                <div class="stat-label">Median Salary</div>
+            </div>
+        </div>
+
+        <section class="card-grid">
+            <div class="card visible">
+                <div class="card-title">Market Character</div>
+                <div class="card-subtitle">What defines Pune</div>
+                <p class="card-description">
+                    Heavy presence of IT services (TCS, Infosys, Wipro), German automotive R&D centers (Mercedes, BMW, VW), 
+                    and a growing startup ecosystem around Hinjewadi and Kharadi tech parks.
+                </p>
+            </div>
+            <div class="card visible">
+                <div class="card-title">Dominant Industries</div>
+                <div class="card-subtitle">Where the jobs are</div>
+                <p class="card-description">
+                    Enterprise IT services (38%), Automotive & Manufacturing (18%), Fintech (12%), 
+                    SaaS & Product (14%), Healthcare IT (8%). Strong embedded systems niche.
+                </p>
+            </div>
+            <div class="card visible">
+                <div class="card-title">Company Mix</div>
+                <div class="card-subtitle">Who's hiring</div>
+                <p class="card-description">
+                    Service companies dominate volume (WITCH + tier-2 firms), but product companies and 
+                    GCCs offer higher salaries. Notable: Persistent Systems (homegrown), Barclays, Credit Suisse tech centers.
+                </p>
+            </div>
+        </section>
+
+        <section class="distribution-section">
+            <h2 class="distribution-title">Top Profiles in Demand</h2>
+            
+            <div class="distribution-bar">
+                <div class="distribution-header">
+                    <span class="distribution-label">Fullstack Engineer</span>
+                    <span class="distribution-value">24%</span>
+                </div>
+                <div class="distribution-track">
+                    <div class="distribution-fill" style="width: 24%;"></div>
+                </div>
+            </div>
+            
+            <div class="distribution-bar">
+                <div class="distribution-header">
+                    <span class="distribution-label">Backend Engineer</span>
+                    <span class="distribution-value">21%</span>
+                </div>
+                <div class="distribution-track">
+                    <div class="distribution-fill" style="width: 21%;"></div>
+                </div>
+            </div>
+            
+            <div class="distribution-bar">
+                <div class="distribution-header">
+                    <span class="distribution-label">QA Engineer</span>
+                    <span class="distribution-value">16%</span>
+                </div>
+                <div class="distribution-track">
+                    <div class="distribution-fill" style="width: 16%;"></div>
+                </div>
+            </div>
+            
+            <div class="distribution-bar">
+                <div class="distribution-header">
+                    <span class="distribution-label">Data Engineer</span>
+                    <span class="distribution-value">12%</span>
+                </div>
+                <div class="distribution-track">
+                    <div class="distribution-fill" style="width: 12%;"></div>
+                </div>
+            </div>
+            
+            <div class="distribution-bar">
+                <div class="distribution-header">
+                    <span class="distribution-label">DevOps / SRE</span>
+                    <span class="distribution-value">10%</span>
+                </div>
+                <div class="distribution-track">
+                    <div class="distribution-fill" style="width: 10%;"></div>
+                </div>
+            </div>
+            
+            <div class="distribution-bar">
+                <div class="distribution-header">
+                    <span class="distribution-label">Frontend & Mobile</span>
+                    <span class="distribution-value">9%</span>
+                </div>
+                <div class="distribution-track">
+                    <div class="distribution-fill" style="width: 9%;"></div>
+                </div>
+            </div>
+            
+            <div class="distribution-bar">
+                <div class="distribution-header">
+                    <span class="distribution-label">ML Engineer</span>
+                    <span class="distribution-value">5%</span>
+                </div>
+                <div class="distribution-track">
+                    <div class="distribution-fill" style="width: 5%;"></div>
+                </div>
+            </div>
+            
+            <div class="distribution-bar">
+                <div class="distribution-header">
+                    <span class="distribution-label">Embedded Systems</span>
+                    <span class="distribution-value">3%</span>
+                </div>
+                <div class="distribution-track">
+                    <div class="distribution-fill" style="width: 3%;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="emphasis-section">
+            <div class="intro-section">
+                <div class="section-label">Skill Landscape</div>
+                <h2>What Pune Over & Under-Indexes On</h2>
+                <p class="lead-text">
+                    Compared to the national average, Pune's skill demands reflect its enterprise IT 
+                    and automotive heritage.
+                </p>
+            </div>
+            
+            <div class="emphasis-grid">
+                <div class="emphasis-column">
+                    <h3><span class="arrow-up">↑</span> Over-indexes on</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">SAP</span>
+                        <span class="skill-tag">Selenium</span>
+                        <span class="skill-tag">Oracle</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Embedded C</span>
+                        <span class="skill-tag">AUTOSAR</span>
+                        <span class="skill-tag">Manual Testing</span>
+                        <span class="skill-tag">ServiceNow</span>
+                        <span class="skill-tag">.NET</span>
+                        <span class="skill-tag">Angular</span>
+                    </div>
+                </div>
+                
+                <div class="emphasis-column">
+                    <h3><span class="arrow-down">↓</span> Under-indexes on</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag negative">Kubernetes</span>
+                        <span class="skill-tag negative">Golang</span>
+                        <span class="skill-tag negative">Rust</span>
+                        <span class="skill-tag negative">ML/AI</span>
+                        <span class="skill-tag negative">React Native</span>
+                        <span class="skill-tag negative">Next.js</span>
+                        <span class="skill-tag negative">Kafka</span>
+                        <span class="skill-tag negative">Terraform</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="trends-section">
+            <div class="intro-section">
+                <div class="section-label">Market Dynamics</div>
+                <h2>What's Growing, Stable, and Declining</h2>
+            </div>
+            
+            <div class="trend-grid">
+                <div class="trend-card growing">
+                    <div class="trend-label">↑ Growing Fast (+20% YoY)</div>
+                    <div class="trend-title">Cloud & DevOps</div>
+                    <div class="trend-description">
+                        AWS, Azure certifications in high demand as enterprises migrate. 
+                        DevOps roles up 34% as service companies modernize.
+                    </div>
+                </div>
+                
+                <div class="trend-card stable">
+                    <div class="trend-label">→ Stable Demand</div>
+                    <div class="trend-title">Enterprise Java & QA</div>
+                    <div class="trend-description">
+                        Core of Pune's market. Spring Boot, microservices, Selenium 
+                        remain steady. Not exciting, but reliable employment.
+                    </div>
+                </div>
+                
+                <div class="trend-card declining">
+                    <div class="trend-label">↓ Declining (-15% YoY)</div>
+                    <div class="trend-title">Legacy Maintenance</div>
+                    <div class="trend-description">
+                        COBOL, mainframe, and older .NET Framework roles shrinking 
+                        as systems get decommissioned or cloud-migrated.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="intro-section">
+                <div class="section-label">Top Employers</div>
+                <h2>Major Companies Hiring in Pune</h2>
+            </div>
+            
+            <div class="company-grid">
+                <div class="company-card">
+                    <div class="company-info">
+                        <h4>TCS</h4>
+                        <div class="company-meta">Service • Hinjewadi</div>
+                    </div>
+                    <div class="company-roles">
+                        <div class="roles-count">892</div>
+                        <div class="roles-label">Open Roles</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-info">
+                        <h4>Infosys</h4>
+                        <div class="company-meta">Service • Hinjewadi</div>
+                    </div>
+                    <div class="company-roles">
+                        <div class="roles-count">634</div>
+                        <div class="roles-label">Open Roles</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-info">
+                        <h4>Persistent Systems</h4>
+                        <div class="company-meta">Product • Senapati Bapat Rd</div>
+                    </div>
+                    <div class="company-roles">
+                        <div class="roles-count">287</div>
+                        <div class="roles-label">Open Roles</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-info">
+                        <h4>Barclays</h4>
+                        <div class="company-meta">GCC • Kharadi</div>
+                    </div>
+                    <div class="company-roles">
+                        <div class="roles-count">156</div>
+                        <div class="roles-label">Open Roles</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-info">
+                        <h4>Mercedes-Benz R&D</h4>
+                        <div class="company-meta">GCC • Kharadi</div>
+                    </div>
+                    <div class="company-roles">
+                        <div class="roles-count">98</div>
+                        <div class="roles-label">Open Roles</div>
+                    </div>
+                </div>
+                
+                <div class="company-card">
+                    <div class="company-info">
+                        <h4>Pubmatic</h4>
+                        <div class="company-meta">Product • Kalyani Nagar</div>
+                    </div>
+                    <div class="company-roles">
+                        <div class="roles-count">67</div>
+                        <div class="roles-label">Open Roles</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="practical-section">
+            <div class="intro-section">
+                <div class="section-label">Living & Working</div>
+                <h2>Practical Information</h2>
+            </div>
+            
+            <div class="practical-grid">
+                <div class="practical-card">
+                    <div class="practical-title">Tech Hubs & Clusters</div>
+                    <div class="practical-content">
+                        <ul>
+                            <li><strong>Hinjewadi:</strong> Largest IT park, dominated by service companies</li>
+                            <li><strong>Kharadi:</strong> GCCs, fintech, newer office spaces</li>
+                            <li><strong>Magarpatta:</strong> Mixed enterprise and product companies</li>
+                            <li><strong>Baner-Balewadi:</strong> Startup-friendly, coworking spaces</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="practical-card">
+                    <div class="practical-title">Cost of Living Comparison</div>
+                    <div class="practical-content">
+                        <ul>
+                            <li><strong>vs Bangalore:</strong> 20-25% lower rent, similar food costs</li>
+                            <li><strong>vs Mumbai:</strong> 35-40% lower overall</li>
+                            <li><strong>vs Hyderabad:</strong> Comparable, slightly higher rent</li>
+                            <li><strong>1BHK near Hinjewadi:</strong> ₹15-22K/month</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="next-step-cta">
+            <p class="cta-label">Explore further</p>
+            <h3 class="cta-title">Compare Pune with other tech cities or dive into specific profiles.</h3>
+            <a href="#" class="cta-button">Compare with Bangalore →</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">
+                City data updated monthly from job postings across major platforms. 
+                Salary figures represent median for mid-level roles; actual compensation varies by profile and company type.
+            </p>
+            <div class="decorative-line"></div>
+            <div class="footer-links">
+                <a href="#">Bangalore</a>
+                <a href="#">Hyderabad</a>
+                <a href="#">Mumbai</a>
+                <a href="#">Chennai</a>
+                <a href="#">All Cities</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => { entry.target.classList.add('visible'); }, index * 100);
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.card').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>

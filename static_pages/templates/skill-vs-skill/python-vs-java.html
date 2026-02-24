@@ -1,0 +1,97 @@
+{% extends "base/base.html" %}
+
+{% block title %}{{ page.title }}{% endblock %}
+{% block meta_description %}{{ page.description }}{% endblock %}
+
+{% block breadcrumb %}
+<a href="/">Home</a> &rsaquo; <a href="/{{ category_slug }}/">{{ category.name }}</a> &rsaquo; <span>{{ page.title }}</span>
+{% endblock %}
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- STANDALONE PAGE: All CSS is inline, no external deps       -->
+<!-- Paste your LLM-generated content inside the blocks below   -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+
+{% block page_css %}
+<style>
+    /* ── This page's styles - fully self-contained ── */
+    .pvj-container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+    }
+    .pvj-container h1 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+    }
+    .pvj-comparison-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.5rem 0;
+    }
+    .pvj-comparison-table th,
+    .pvj-comparison-table td {
+        padding: 0.75rem;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+    .pvj-comparison-table th {
+        background: #f5f5f5;
+    }
+    .pvj-highlight {
+        background: #e8f5e9;
+        padding: 1rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- ── Page content starts here ── -->
+<div class="pvj-container">
+    <h1>Python vs Java: Which to Learn in 2025?</h1>
+
+    <p>A data-driven comparison based on 20,000+ job postings in the Indian software engineering market.</p>
+
+    <div class="pvj-highlight">
+        <strong>TL;DR:</strong> Python leads in Data/ML roles. Java dominates enterprise backend. Both are essential — your choice depends on target profile.
+    </div>
+
+    <table class="pvj-comparison-table">
+        <thead>
+            <tr>
+                <th>Metric</th>
+                <th>Python</th>
+                <th>Java</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Job postings (India)</td>
+                <td>8,200+</td>
+                <td>9,500+</td>
+            </tr>
+            <tr>
+                <td>Avg. salary (entry level)</td>
+                <td>₹6.5 LPA</td>
+                <td>₹7.2 LPA</td>
+            </tr>
+            <tr>
+                <td>Top industries</td>
+                <td>Fintech, AI/ML, Startups</td>
+                <td>Banking, Enterprise, E-commerce</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>This is an example standalone page. Replace this entire content block with your LLM-generated HTML.</p>
+</div>
+{% endblock %}
+
+{% block page_js %}
+<script>
+    // ── This page's JS - fully self-contained ──
+    console.log('Python vs Java page loaded');
+</script>
+{% endblock %}

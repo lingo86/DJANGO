@@ -1,0 +1,37 @@
+ASTRID/
+├── config/                     # Django project config
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── static_pages/               # The static pages app
+│   ├── views.py                # View logic (rarely needs editing)
+│   ├── urls.py                 # URL routing (never needs editing)
+│   ├── apps.py
+│   ├── templates/
+│   │   ├── base/               # Universal templates
+│   │   │   ├── base.html       # ★ HEADER + FOOTER - edit for all pages
+│   │   ├── skill-vs-skill/     # One folder per category
+│   │   ├── skill-ranks/
+│   │   ├── questionnaires/
+│   │   ├── profiles/
+│   │   ├── industries/
+│   │   ├── cities/
+│   │   ├── seniority/
+│   │   ├── companies/
+│   │   └── courses/
+│   └── static/
+│       └── common/
+│           ├── css/
+│           │   ├── reset.css   # CSS reset
+│           │   ├── base.css    # Layout, landing, category styles
+│           │   ├── header.css  # Header styles
+│           │   ├── footer.css  # Footer styles
+│           │   ├── tables.css  # Optional: shared table styles
+│           │   └── cards.css   # Optional: shared card styles
+│           ├── js/
+│           │   ├── base.js     # Loaded on every page
+│           │   └── charts.js   # Optional: shared chart utilities
+│           └── images/
+├── manage.py
+├── requirements.txt
+└── .sqlite3      # SQLite DB (auto-created)

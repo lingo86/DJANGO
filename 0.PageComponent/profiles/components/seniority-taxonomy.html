@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seniority Taxonomy — The Hiring Shape | Ingrid</title>
+  <link rel="stylesheet" href="design-tokens.css">
+  <style>
+    /* ============================================
+       SENIORITY TAXONOMY COMPONENT
+       Section: Order — Seniority Taxonomy
+       ============================================ */
+
+    .seniority-section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-2xl) 60px var(--space-3xl);
+    }
+
+    /* ---- Section Header ---- */
+    .seniority-section__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: 20px;
+    }
+
+    .seniority-section__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      line-height: 1.2;
+      color: var(--color-text-primary);
+      margin-bottom: 20px;
+    }
+
+    .seniority-section__description {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: 1.85;
+      color: var(--color-text-secondary);
+      max-width: 760px;
+      margin-bottom: var(--space-2xl);
+    }
+
+    /* ---- Horizontal Bar Chart ---- */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 100px 1fr 260px;
+      align-items: center;
+      gap: 20px;
+      min-height: 48px;
+    }
+
+    /* Left: Level label */
+    .bar-row__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Center: Bar track + fill */
+    .bar-row__track {
+      position: relative;
+      height: 44px;
+      background: rgba(26, 107, 107, 0.06);
+      border: 0.8px solid rgba(26, 107, 107, 0.1);
+      overflow: hidden;
+    }
+
+    .bar-row__fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      background: linear-gradient(to right, var(--color-accent-teal), #2a7a5a);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+      transition: width 0.8s ease;
+    }
+
+    /* For very small bars, show percentage outside */
+    .bar-row__fill--tiny {
+      background: linear-gradient(to right, var(--color-accent-teal), #2a7a5a);
+      justify-content: flex-start;
+      padding-right: 0;
+      padding-left: 0;
+    }
+
+    .bar-row__pct {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 15px;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .bar-row__pct--outside {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 11.2px;
+      color: var(--color-accent-teal);
+      margin-left: 10px;
+      white-space: nowrap;
+    }
+
+    /* Right: Description + tags */
+    .bar-row__info {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .bar-row__desc {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: 13.6px;
+      line-height: 1.55;
+      color: var(--color-text-secondary);
+    }
+
+    .bar-row__tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .bar-row__tags .tag {
+      font-size: 9.6px;
+      padding: 3px 8px;
+    }
+
+    /* Mid-level is the dominant bar — slightly taller */
+    .bar-row--dominant .bar-row__track {
+      height: 60px;
+    }
+
+    .bar-row--dominant .bar-row__label {
+      color: var(--color-accent-teal);
+    }
+
+    /* ---- Sub-section Header ---- */
+    .sub-section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .sub-section-header__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+    }
+
+    .sub-section-header__line {
+      flex: 1;
+      height: 1px;
+      background: var(--color-border);
+    }
+
+    /* ---- Role Shift Cards ---- */
+    .role-shift-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--color-border);
+      border: 0.8px solid var(--color-border);
+    }
+
+    .role-card {
+      background: var(--color-bg-white);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .role-card__title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h5);
+      color: var(--color-text-primary);
+      line-height: 1.35;
+    }
+
+    /* Level key row (abbreviations above circles) */
+    .role-card__key {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .role-key__label {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 8px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      width: 36px;
+      text-align: center;
+    }
+
+    /* Circles row */
+    .role-card__circles {
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .level-circle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      width: 36px;
+    }
+
+    .level-circle__dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 9.6px;
+      letter-spacing: 0.3px;
+    }
+
+    .level-circle__dot--active {
+      background: var(--color-accent-teal);
+      color: #ffffff;
+    }
+
+    .level-circle__dot--mid {
+      background: var(--color-accent-teal);
+      color: #ffffff;
+      width: 44px;
+      height: 44px;
+      font-size: 10.4px;
+    }
+
+    .level-circle__dot--olive {
+      background: var(--color-olive);
+      color: #ffffff;
+    }
+
+    .level-circle__dot--inactive {
+      background: #e8e2d8;
+      color: var(--color-text-secondary);
+    }
+
+    .level-circle__abbr {
+      font-family: var(--font-mono);
+      font-weight: 400;
+      font-size: 7.2px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      text-align: center;
+    }
+
+    .role-card__desc {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: 13.6px;
+      line-height: 1.6;
+      color: var(--color-text-secondary);
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 1100px) {
+      .bar-row {
+        grid-template-columns: 80px 1fr 200px;
+      }
+
+      .role-shift-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .seniority-section {
+        padding: var(--space-xl) 40px var(--space-2xl);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .bar-row {
+        grid-template-columns: 70px 1fr;
+        grid-template-rows: auto auto;
+      }
+
+      .bar-row__info {
+        grid-column: 1 / -1;
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .seniority-section {
+        padding: var(--space-lg) 24px var(--space-xl);
+      }
+
+      .seniority-section__heading {
+        font-size: 30px;
+      }
+
+      .bar-row {
+        grid-template-columns: 60px 1fr;
+      }
+
+      .bar-row__label {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+
+      .bar-row__info {
+        display: none;
+      }
+
+      .role-shift-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       SENIORITY TAXONOMY SECTION
+       ================================================ -->
+  <section class="seniority-section" aria-labelledby="seniority-heading">
+
+    <p class="seniority-section__label">Order: Seniority Taxonomy</p>
+
+    <h2 class="seniority-section__heading" id="seniority-heading">
+      The Hiring Shape
+    </h2>
+
+    <p class="seniority-section__description">
+      MAANG's hiring pattern forms a diamond rather than a pyramid. The entry tier is nearly closed — these companies do not recruit at scale from campuses for software roles. The junior band is thin. Then the funnel widens dramatically at Mid-Level, where seven in ten roles sit, before tapering through Senior and narrowing to a sliver at Staff. Understanding this shape changes how you position your candidacy: at MAANG, demonstrating mid-level readiness is the threshold that matters most.
+    </p>
+
+    <!-- ---- Bar Chart ---- -->
+    <div class="bar-chart" role="img" aria-label="Horizontal bar chart: MAANG seniority distribution">
+
+      <!-- Entry-Level: 3% -->
+      <div class="bar-row">
+        <span class="bar-row__label">Entry</span>
+        <div class="bar-row__track" aria-label="Entry-Level: 3%">
+          <div class="bar-row__fill bar-row__fill--tiny" style="width: 3%;">
+          </div>
+          <span class="bar-row__pct--outside" style="position: absolute; left: calc(3% + 8px); top: 50%; transform: translateY(-50%);">3%</span>
+        </div>
+        <div class="bar-row__info">
+          <p class="bar-row__desc">A sliver. Mostly Backend (~63%) and AI/LLM pipelines.</p>
+          <div class="bar-row__tags">
+            <span class="tag tag--teal">Backend 63%</span>
+            <span class="tag tag--teal">AI/LLM 19%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Junior: 9% -->
+      <div class="bar-row">
+        <span class="bar-row__label">Junior</span>
+        <div class="bar-row__track" aria-label="Junior: 9%">
+          <div class="bar-row__fill" style="width: 9%;">
+          </div>
+          <span class="bar-row__pct--outside" style="position: absolute; left: calc(9% + 8px); top: 50%; transform: translateY(-50%);">9%</span>
+        </div>
+        <div class="bar-row__info">
+          <p class="bar-row__desc">Thin supply. Backend and Systems engineering dominate.</p>
+          <div class="bar-row__tags">
+            <span class="tag tag--teal">Backend 58%</span>
+            <span class="tag tag--teal">Systems 22%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mid-Level: 70% — dominant -->
+      <div class="bar-row bar-row--dominant">
+        <span class="bar-row__label">Mid</span>
+        <div class="bar-row__track" aria-label="Mid-Level: 70%">
+          <div class="bar-row__fill" style="width: 70%;">
+            <span class="bar-row__pct">70%</span>
+          </div>
+        </div>
+        <div class="bar-row__info">
+          <p class="bar-row__desc">The dominant band. 3–5 years. All four role families compete here.</p>
+          <div class="bar-row__tags">
+            <span class="tag tag--teal">Backend 40%</span>
+            <span class="tag tag--teal">Systems 20%</span>
+            <span class="tag tag--teal">DevOps 15%</span>
+            <span class="tag tag--teal">AI/LLM 15%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Senior: 13% -->
+      <div class="bar-row">
+        <span class="bar-row__label">Senior</span>
+        <div class="bar-row__track" aria-label="Senior: 13%">
+          <div class="bar-row__fill" style="width: 13%;">
+          </div>
+          <span class="bar-row__pct--outside" style="position: absolute; left: calc(13% + 8px); top: 50%; transform: translateY(-50%);">13%</span>
+        </div>
+        <div class="bar-row__info">
+          <p class="bar-row__desc">Tapers sharply. Systems and AI weight increases at this band.</p>
+          <div class="bar-row__tags">
+            <span class="tag tag--teal">Systems 35%</span>
+            <span class="tag tag--teal">AI/LLM 28%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Staff: 5% -->
+      <div class="bar-row">
+        <span class="bar-row__label">Staff</span>
+        <div class="bar-row__track" aria-label="Staff: 5%">
+          <div class="bar-row__fill bar-row__fill--tiny" style="width: 5%;">
+          </div>
+          <span class="bar-row__pct--outside" style="position: absolute; left: calc(5% + 8px); top: 50%; transform: translateY(-50%);">5%</span>
+        </div>
+        <div class="bar-row__info">
+          <p class="bar-row__desc">Near-closed. Architect and principal-level strategic hires only.</p>
+          <div class="bar-row__tags">
+            <span class="tag tag--teal">Systems 44%</span>
+            <span class="tag tag--teal">AI/LLM 32%</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ---- Seniority x Role Shifts sub-section ---- -->
+    <div class="sub-section-header" aria-hidden="false">
+      <span class="sub-section-header__label">Seniority x Role Shifts</span>
+      <div class="sub-section-header__line" aria-hidden="true"></div>
+    </div>
+
+    <div class="role-shift-grid" role="list" aria-label="Role distribution by seniority level">
+
+      <!-- Backend -->
+      <article class="role-card" role="listitem" aria-label="Backend role seniority distribution">
+        <h3 class="role-card__title">Backend</h3>
+
+        <div class="role-card__circles" aria-label="Seniority levels: Entry 63%, Junior 58%, Mid 40%, Senior 35%, Staff 44%">
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--active" aria-label="Entry 63%">63%</div>
+            <span class="level-circle__abbr">Entry</span>
+          </div>
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--active" aria-label="Junior 58%">58%</div>
+            <span class="level-circle__abbr">Jr</span>
+          </div>
+          <div class="level-circle" style="width: 44px;">
+            <div class="level-circle__dot level-circle__dot--mid" aria-label="Mid 40%">40%</div>
+            <span class="level-circle__abbr">Mid</span>
+          </div>
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--inactive" aria-label="Senior 35%">35%</div>
+            <span class="level-circle__abbr">Sr</span>
+          </div>
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--inactive" aria-label="Staff 44%">44%</div>
+            <span class="level-circle__abbr">Staff</span>
+          </div>
+        </div>
+
+        <p class="role-card__desc">Dominant at entry and junior. Declines as seniority rises — systems thinking and architecture take over.</p>
+      </article>
+
+      <!-- Systems & Embedded -->
+      <article class="role-card" role="listitem" aria-label="Systems and Embedded role seniority distribution">
+        <h3 class="role-card__title">Systems &amp; Embedded</h3>
+
+        <div class="role-card__circles" aria-label="Seniority levels: Entry 12%, Junior 22%, Mid 20%, Senior 35%, Staff 44%">
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--inactive" aria-label="Entry 12%">12%</div>
+            <span class="level-circle__abbr">Entry</span>
+          </div>
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--active" aria-label="Junior 22%">22%</div>
+            <span class="level-circle__abbr">Jr</span>
+          </div>
+          <div class="level-circle" style="width: 44px;">
+            <div class="level-circle__dot level-circle__dot--mid" aria-label="Mid 20%">20%</div>
+            <span class="level-circle__abbr">Mid</span>
+          </div>
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--active" aria-label="Senior 35%">35%</div>
+            <span class="level-circle__abbr">Sr</span>
+          </div>
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--olive" aria-label="Staff 44%">44%</div>
+            <span class="level-circle__abbr">Staff</span>
+          </div>
+        </div>
+
+        <p class="role-card__desc">Grows with seniority. The preferred profile at Staff level — ownership of infrastructure and platform reliability.</p>
+      </article>
+
+      <!-- DevOps -->
+      <article class="role-card" role="listitem" aria-label="DevOps role seniority distribution">
+        <h3 class="role-card__title">DevOps</h3>
+
+        <div class="role-card__circles" aria-label="Seniority levels: Entry 6%, Junior 8%, Mid 15%, Senior 14%, Staff 6%">
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--inactive" aria-label="Entry 6%">6%</div>
+            <span class="level-circle__abbr">Entry</span>
+          </div>
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--inactive" aria-label="Junior 8%">8%</div>
+            <span class="level-circle__abbr">Jr</span>
+          </div>
+          <div class="level-circle" style="width: 44px;">
+            <div class="level-circle__dot level-circle__dot--mid" aria-label="Mid 15%">15%</div>
+            <span class="level-circle__abbr">Mid</span>
+          </div>
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--active" aria-label="Senior 14%">14%</div>
+            <span class="level-circle__abbr">Sr</span>
+          </div>
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--inactive" aria-label="Staff 6%">6%</div>
+            <span class="level-circle__abbr">Staff</span>
+          </div>
+        </div>
+
+        <p class="role-card__desc">Peaks at mid and senior. Cloud, SRE, and platform engineering are the primary variants sought.</p>
+      </article>
+
+      <!-- AI/LLM -->
+      <article class="role-card" role="listitem" aria-label="AI and LLM role seniority distribution">
+        <h3 class="role-card__title">AI / LLM</h3>
+
+        <div class="role-card__circles" aria-label="Seniority levels: Entry 19%, Junior 12%, Mid 15%, Senior 28%, Staff 32%">
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--active" aria-label="Entry 19%">19%</div>
+            <span class="level-circle__abbr">Entry</span>
+          </div>
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--inactive" aria-label="Junior 12%">12%</div>
+            <span class="level-circle__abbr">Jr</span>
+          </div>
+          <div class="level-circle" style="width: 44px;">
+            <div class="level-circle__dot level-circle__dot--mid" aria-label="Mid 15%">15%</div>
+            <span class="level-circle__abbr">Mid</span>
+          </div>
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--active" aria-label="Senior 28%">28%</div>
+            <span class="level-circle__abbr">Sr</span>
+          </div>
+          <div class="level-circle">
+            <div class="level-circle__dot level-circle__dot--olive" aria-label="Staff 32%">32%</div>
+            <span class="level-circle__abbr">Staff</span>
+          </div>
+        </div>
+
+        <p class="role-card__desc">Bimodal. Appears at entry as research roles, then re-emerges strongly at senior and staff as applied AI demand accelerates.</p>
+      </article>
+
+    </div>
+
+  </section>
+
+</body>
+</html>

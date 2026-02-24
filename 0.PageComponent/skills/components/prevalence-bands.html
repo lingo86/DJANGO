@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills Frontend — Prevalence Bands</title>
+<link rel="stylesheet" href="../../profiles/components/design-tokens.css">
+<style>
+  .prevalence-bands {
+    background: var(--color-bg-white);
+    border: 0.8px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    padding: 20px 40px;
+    gap: 16px;
+  }
+  .prevalence-bands__title {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 9.92px;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 17.856px;
+    white-space: nowrap;
+  }
+  .prevalence-bands__items {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .prevalence-bands__item {
+    display: flex;
+    align-items: center;
+    gap: 6.4px;
+  }
+  .prevalence-bands__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .prevalence-bands__dot--very-high { background: #1a6b6b; }
+  .prevalence-bands__dot--high { background: #4a6741; }
+  .prevalence-bands__dot--mid { background: #c9a961; }
+  .prevalence-bands__dot--low { background: #b5654a; }
+  .prevalence-bands__dot--very-low { background: #d4c4a8; }
+  .prevalence-bands__label {
+    font-family: var(--font-mono);
+    font-weight: 300;
+    font-size: 9.92px;
+    color: var(--color-text-secondary);
+    letter-spacing: 0.5px;
+    line-height: 17.856px;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="prevalence-bands" data-node-id="0:73">
+    <div class="prevalence-bands__title" data-node-id="0:75">Prevalence Bands</div>
+    <div class="prevalence-bands__items" data-node-id="0:77">
+      <div class="prevalence-bands__item" data-node-id="0:78">
+        <div class="prevalence-bands__dot prevalence-bands__dot--very-high" data-node-id="0:79"></div>
+        <span class="prevalence-bands__label" data-node-id="0:81">Very High</span>
+      </div>
+      <div class="prevalence-bands__item" data-node-id="0:83">
+        <div class="prevalence-bands__dot prevalence-bands__dot--high" data-node-id="0:84"></div>
+        <span class="prevalence-bands__label" data-node-id="0:86">High</span>
+      </div>
+      <div class="prevalence-bands__item" data-node-id="0:88">
+        <div class="prevalence-bands__dot prevalence-bands__dot--mid" data-node-id="0:89"></div>
+        <span class="prevalence-bands__label" data-node-id="0:91">Mid</span>
+      </div>
+      <div class="prevalence-bands__item" data-node-id="0:93">
+        <div class="prevalence-bands__dot prevalence-bands__dot--low" data-node-id="0:94"></div>
+        <span class="prevalence-bands__label" data-node-id="0:96">Low</span>
+      </div>
+      <div class="prevalence-bands__item" data-node-id="0:98">
+        <div class="prevalence-bands__dot prevalence-bands__dot--very-low" data-node-id="0:99"></div>
+        <span class="prevalence-bands__label" data-node-id="0:101">Very Low</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

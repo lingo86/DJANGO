@@ -1,0 +1,158 @@
+{% load nav_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ page_title|default:"INGRID" }}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}India's Software Engineering Job Market Intelligence{% endblock %}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    {% block common_css %}
+    <link rel="stylesheet" href="/static/common/css/reset.css">
+    <link rel="stylesheet" href="/static/common/css/base.css">
+    <link rel="stylesheet" href="/static/common/css/header.css">
+    <link rel="stylesheet" href="/static/common/css/footer.css">
+    <link rel="stylesheet" href="/static/common/css/pages.css">
+    {% endblock %}
+    {% block page_css %}{% endblock %}
+
+    <script src="/static/common/js/pages.js"></script>
+</head>
+<body>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- STICKY HEADER: Row 1 (nav bar) + Row 2 (breadcrumb)      -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <header class="site-header" id="siteHeader">
+
+        <!-- ROW 1: Main nav bar -->
+        <div class="header-row1">
+            <div class="header-inner">
+
+                <!-- Logo -->
+                <a href="/" class="site-title">ingrid<span class="dot">.</span>fyi</a>
+
+                <!-- Desktop nav items -->
+                <nav class="header-nav" aria-label="Main navigation">
+
+                    <!-- Explore dropdown -->
+                    <div class="nav-item" data-nav-key="explore">
+                        <button class="nav-label{% if current_url and current_url|slice:':9' == '/explore/' %} nav-active{% endif %}" aria-haspopup="true" aria-expanded="false">
+                            Explore <span class="caret-down">&#9662;</span>
+                        </button>
+                        <div class="nav-dropdown">
+                            {% if nav_tree.Explore %}
+                                {% include "base/_nav_flyout.html" with items=nav_tree.Explore current_url=current_url %}
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Tools dropdown -->
+                    <div class="nav-item" data-nav-key="tools">
+                        <button class="nav-label" aria-haspopup="true" aria-expanded="false">
+                            Tools <span class="caret-down">&#9662;</span>
+                        </button>
+                        <div class="nav-dropdown">
+                            <div class="dropdown-panel">
+                                <a href="#" class="dropdown-link">Resume Reviewer</a>
+                                <a href="#" class="dropdown-link">Skill Map</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </nav>
+
+                <!-- Mobile hamburger -->
+                <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+                    <span class="hamburger-icon">&#9776;</span>
+                </button>
+
+                <!-- Auth section -->
+                <div class="header-auth">
+                    {% if request.user.is_authenticated %}
+                    <div class="avatar-wrapper" id="avatarWrapper">
+                        <button class="avatar-btn" id="avatarBtn" aria-haspopup="true" aria-expanded="false">
+                            <span class="avatar-circle">{{ request.user.email|first|upper }}</span>
+                            <span class="caret-down">&#9662;</span>
+                        </button>
+                        <div class="avatar-dropdown" id="avatarDropdown">
+                            <a href="{% url 'account_logout' %}" class="avatar-link">Sign Out</a>
+                        </div>
+                    </div>
+                    {% else %}
+                    <a href="/accounts/google/login/?process=login&next={{ request.path }}" class="sign-in-btn">Sign In</a>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ROW 2: Breadcrumb strip -->
+        <div class="header-row2">
+            <div class="header-inner">
+                <div class="breadcrumb-strip">
+                    {% if page_label %}
+                        {% for segment in page_label_parts %}
+                            {% if not forloop.first %}<span class="breadcrumb-sep">/</span>{% endif %}
+                            <span class="breadcrumb-segment{% if forloop.last %} breadcrumb-current{% endif %}">{{ segment }}</span>
+                        {% endfor %}
+                    {% else %}
+                        <span class="breadcrumb-promo">&#128202; Job Market Pulse — powered by 20,000+ job listings</span>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- Mobile nav overlay -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay" aria-hidden="true">
+        <div class="mobile-nav-panel">
+            <div class="mobile-nav-header">
+                <a href="/" class="site-title">ingrid<span class="dot">.</span>fyi</a>
+                <button class="mobile-nav-close" id="mobileNavClose" aria-label="Close menu">&#10005;</button>
+                {% if request.user.is_authenticated %}
+                <div class="avatar-wrapper mobile-avatar" id="mobileAvatarWrapper">
+                    <button class="avatar-btn" id="mobileAvatarBtn">
+                        <span class="avatar-circle">{{ request.user.email|first|upper }}</span>
+                    </button>
+                </div>
+                {% else %}
+                <a href="/accounts/google/login/?process=login&next={{ request.path }}" class="sign-in-btn">Sign In</a>
+                {% endif %}
+            </div>
+            <div class="mobile-nav-content" id="mobileNavContent"></div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- PAGE CONTENT                                              -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <main class="site-main">
+        {% block content %}{{ body }}{% endblock %}
+    </main>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!-- FOOTER                                                    -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <p>&copy; 2026 INGRID — India's Software Engineering Job Market Intelligence</p>
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/about/">About</a>
+                <a href="/contact/">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    {% block common_js %}
+    <script src="/static/common/js/base.js"></script>
+    <script src="/static/common/js/header.js"></script>
+    {% endblock %}
+    {% block page_js %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employer Taxonomy — Company Classes by Hiring Volume</title>
+  <link rel="stylesheet" href="design-tokens.css">
+  <style>
+    /* ============================================
+       EMPLOYER TAXONOMY COMPONENT
+       Section: III. EMPLOYER TAXONOMY
+       ============================================ */
+
+    .taxonomy-section {
+      background-color: var(--color-bg);
+      width: 100%;
+    }
+
+    .taxonomy-section__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-2xl) 60px;
+    }
+
+    /* ---- Section Label ---- */
+    .taxonomy-section__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      line-height: 18.72px;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* ---- Heading ---- */
+    .taxonomy-section__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      line-height: 1.2;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-md);
+    }
+
+    /* ---- Intro Paragraph ---- */
+    .taxonomy-section__intro {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: 1.85;
+      color: var(--color-text-secondary);
+      max-width: 740px;
+      margin-bottom: var(--space-xl);
+    }
+
+    .taxonomy-section__intro strong {
+      color: var(--color-text-primary);
+      font-weight: 600;
+    }
+
+    /* ---- Seniority Tab Bar ---- */
+    .seniority-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: var(--space-xl);
+    }
+
+    .seniority-btn {
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 9.6px 19.2px;
+      border: 0.8px solid var(--color-border);
+      background: var(--color-bg-white);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+      border-radius: var(--radius-sm);
+      line-height: 18.72px;
+    }
+
+    .seniority-btn:hover {
+      border-color: var(--color-accent-teal);
+      color: var(--color-accent-teal);
+      background: rgba(26, 107, 107, 0.04);
+    }
+
+    .seniority-btn.active {
+      background: var(--color-accent-teal);
+      color: #ffffff;
+      border-color: var(--color-accent-teal);
+      font-weight: 600;
+    }
+
+    /* ---- Chart Container ---- */
+    .chart-container {
+      background: var(--color-bg-white);
+      border: var(--border-medium);
+      padding: var(--space-lg);
+    }
+
+    .chart-container__title {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* ---- Bar Chart ---- */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ---- Bar Row ---- */
+    .bar-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 52px;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 36px;
+    }
+
+    .bar-row__label {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: var(--text-label);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      text-align: right;
+      padding-right: var(--space-sm);
+      line-height: 18.72px;
+    }
+
+    .bar-row__track {
+      background: rgba(212, 196, 168, 0.25);
+      height: 28px;
+      position: relative;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .bar-row__fill {
+      height: 100%;
+      background: var(--color-accent-teal);
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+
+    .bar-row__pct {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      color: var(--color-accent-teal);
+      letter-spacing: 0.5px;
+      text-align: left;
+    }
+
+    /* ---- Chart footnote ---- */
+    .chart-footnote {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: 10px;
+      color: var(--color-text-secondary);
+      letter-spacing: 1px;
+      margin-top: var(--space-md);
+      opacity: 0.7;
+    }
+
+    /* ---- Tab panel visibility ---- */
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ============================================
+       RESPONSIVE BREAKPOINTS
+       ============================================ */
+
+    @media (max-width: 1024px) {
+      .taxonomy-section__inner {
+        padding: var(--space-xl) 40px;
+      }
+
+      .taxonomy-section__heading {
+        font-size: 34px;
+      }
+
+      .bar-row {
+        grid-template-columns: 160px 1fr 48px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .taxonomy-section__inner {
+        padding: var(--space-lg) 24px;
+      }
+
+      .taxonomy-section__heading {
+        font-size: 28px;
+      }
+
+      .bar-row {
+        grid-template-columns: 120px 1fr 44px;
+        gap: var(--space-xs);
+      }
+
+      .bar-row__label {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+
+      .chart-container {
+        padding: var(--space-md);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       EMPLOYER TAXONOMY SECTION
+       ================================================ -->
+  <section class="taxonomy-section" aria-labelledby="taxonomy-heading">
+    <div class="taxonomy-section__inner">
+
+      <!-- Section label -->
+      <p class="taxonomy-section__label">
+        III. Employer Taxonomy
+      </p>
+
+      <!-- Main heading -->
+      <h2 class="taxonomy-section__heading" id="taxonomy-heading">
+        Company Classes by Hiring Volume
+      </h2>
+
+      <!-- Intro -->
+      <p class="taxonomy-section__intro">
+        Not all companies hire equally across career stages. <strong>MAANG and large MNCs</strong> concentrate demand at mid and senior levels, while <strong>GCCs and established SMEs</strong> show more consistent entry and junior intake. Early-stage startups represent a smaller share of total postings but punch above their weight in junior opportunity — often the fastest path into a specialised stack.
+      </p>
+
+      <!-- Seniority tab navigation -->
+      <nav class="seniority-nav" role="tablist" aria-label="Filter by seniority level">
+        <button class="seniority-btn" role="tab" aria-selected="false" aria-controls="panel-entry" id="tab-entry" onclick="switchTab('entry')">Entry</button>
+        <button class="seniority-btn active" role="tab" aria-selected="true" aria-controls="panel-junior" id="tab-junior" onclick="switchTab('junior')">Junior</button>
+        <button class="seniority-btn" role="tab" aria-selected="false" aria-controls="panel-mid" id="tab-mid" onclick="switchTab('mid')">Mid</button>
+        <button class="seniority-btn" role="tab" aria-selected="false" aria-controls="panel-senior" id="tab-senior" onclick="switchTab('senior')">Senior</button>
+        <button class="seniority-btn" role="tab" aria-selected="false" aria-controls="panel-staff" id="tab-staff" onclick="switchTab('staff')">Staff</button>
+      </nav>
+
+      <!-- ---- ENTRY tab panel ---- -->
+      <div class="tab-panel" id="panel-entry" role="tabpanel" aria-labelledby="tab-entry">
+        <div class="chart-container">
+          <p class="chart-container__title">Posting Share by Company Class — Entry Level</p>
+          <div class="bar-chart" role="list" aria-label="Employer taxonomy bar chart, entry level">
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">MAANG</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 10%;" aria-label="MAANG: 10%"></div>
+              </div>
+              <span class="bar-row__pct">10%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">MNC Non-Tech</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 20%;" aria-label="MNC Non-Tech: 20%"></div>
+              </div>
+              <span class="bar-row__pct">20%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">GCC</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 30%;" aria-label="GCC: 30%"></div>
+              </div>
+              <span class="bar-row__pct">30%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">Established SME</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 25%;" aria-label="Established SME: 25%"></div>
+              </div>
+              <span class="bar-row__pct">25%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">Early Startup</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 15%;" aria-label="Early Startup: 15%"></div>
+              </div>
+              <span class="bar-row__pct">15%</span>
+            </div>
+          </div>
+          <p class="chart-footnote">Share of postings at Entry level. Based on 522 classified postings.</p>
+        </div>
+      </div>
+
+      <!-- ---- JUNIOR tab panel (default active) ---- -->
+      <div class="tab-panel active" id="panel-junior" role="tabpanel" aria-labelledby="tab-junior">
+        <div class="chart-container">
+          <p class="chart-container__title">Posting Share by Company Class — Junior Level</p>
+          <div class="bar-chart" role="list" aria-label="Employer taxonomy bar chart, junior level">
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">MAANG</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 25%;" aria-label="MAANG: 25%"></div>
+              </div>
+              <span class="bar-row__pct">25%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">MNC Non-Tech</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 25%;" aria-label="MNC Non-Tech: 25%"></div>
+              </div>
+              <span class="bar-row__pct">25%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">GCC</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 25%;" aria-label="GCC: 25%"></div>
+              </div>
+              <span class="bar-row__pct">25%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">Established SME</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 25%;" aria-label="Established SME: 25%"></div>
+              </div>
+              <span class="bar-row__pct">25%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">Early Startup</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 25%;" aria-label="Early Startup: 25%"></div>
+              </div>
+              <span class="bar-row__pct">25%</span>
+            </div>
+          </div>
+          <p class="chart-footnote">Share of postings at Junior level. Based on 522 classified postings.</p>
+        </div>
+      </div>
+
+      <!-- ---- MID tab panel ---- -->
+      <div class="tab-panel" id="panel-mid" role="tabpanel" aria-labelledby="tab-mid">
+        <div class="chart-container">
+          <p class="chart-container__title">Posting Share by Company Class — Mid Level</p>
+          <div class="bar-chart" role="list" aria-label="Employer taxonomy bar chart, mid level">
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">MAANG</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 18%;" aria-label="MAANG: 18%"></div>
+              </div>
+              <span class="bar-row__pct">18%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">MNC Non-Tech</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 42%;" aria-label="MNC Non-Tech: 42%"></div>
+              </div>
+              <span class="bar-row__pct">42%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">GCC</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 22%;" aria-label="GCC: 22%"></div>
+              </div>
+              <span class="bar-row__pct">22%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">Established SME</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 12%;" aria-label="Established SME: 12%"></div>
+              </div>
+              <span class="bar-row__pct">12%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">Early Startup</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 6%;" aria-label="Early Startup: 6%"></div>
+              </div>
+              <span class="bar-row__pct">6%</span>
+            </div>
+          </div>
+          <p class="chart-footnote">Share of postings at Mid level. Based on 522 classified postings.</p>
+        </div>
+      </div>
+
+      <!-- ---- SENIOR tab panel ---- -->
+      <div class="tab-panel" id="panel-senior" role="tabpanel" aria-labelledby="tab-senior">
+        <div class="chart-container">
+          <p class="chart-container__title">Posting Share by Company Class — Senior Level</p>
+          <div class="bar-chart" role="list" aria-label="Employer taxonomy bar chart, senior level">
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">MAANG</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 35%;" aria-label="MAANG: 35%"></div>
+              </div>
+              <span class="bar-row__pct">35%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">MNC Non-Tech</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 30%;" aria-label="MNC Non-Tech: 30%"></div>
+              </div>
+              <span class="bar-row__pct">30%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">GCC</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 22%;" aria-label="GCC: 22%"></div>
+              </div>
+              <span class="bar-row__pct">22%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">Established SME</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 9%;" aria-label="Established SME: 9%"></div>
+              </div>
+              <span class="bar-row__pct">9%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">Early Startup</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 4%;" aria-label="Early Startup: 4%"></div>
+              </div>
+              <span class="bar-row__pct">4%</span>
+            </div>
+          </div>
+          <p class="chart-footnote">Share of postings at Senior level. Based on 522 classified postings.</p>
+        </div>
+      </div>
+
+      <!-- ---- STAFF tab panel ---- -->
+      <div class="tab-panel" id="panel-staff" role="tabpanel" aria-labelledby="tab-staff">
+        <div class="chart-container">
+          <p class="chart-container__title">Posting Share by Company Class — Staff Level</p>
+          <div class="bar-chart" role="list" aria-label="Employer taxonomy bar chart, staff level">
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">MAANG</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 55%;" aria-label="MAANG: 55%"></div>
+              </div>
+              <span class="bar-row__pct">55%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">MNC Non-Tech</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 20%;" aria-label="MNC Non-Tech: 20%"></div>
+              </div>
+              <span class="bar-row__pct">20%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">GCC</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 18%;" aria-label="GCC: 18%"></div>
+              </div>
+              <span class="bar-row__pct">18%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">Established SME</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 5%;" aria-label="Established SME: 5%"></div>
+              </div>
+              <span class="bar-row__pct">5%</span>
+            </div>
+            <div class="bar-row" role="listitem">
+              <span class="bar-row__label" aria-hidden="true">Early Startup</span>
+              <div class="bar-row__track" role="presentation">
+                <div class="bar-row__fill" style="width: 2%;" aria-label="Early Startup: 2%"></div>
+              </div>
+              <span class="bar-row__pct">2%</span>
+            </div>
+          </div>
+          <p class="chart-footnote">Share of postings at Staff level. Based on 522 classified postings.</p>
+        </div>
+      </div>
+
+    </div><!-- /inner -->
+  </section>
+
+  <script>
+    function switchTab(level) {
+      // Deactivate all buttons and panels
+      document.querySelectorAll('.seniority-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-selected', 'false');
+      });
+      document.querySelectorAll('.tab-panel').forEach(function(panel) {
+        panel.classList.remove('active');
+      });
+
+      // Activate the selected tab and panel
+      var btn = document.getElementById('tab-' + level);
+      var panel = document.getElementById('panel-' + level);
+      if (btn) {
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+      }
+      if (panel) {
+        panel.classList.add('active');
+      }
+    }
+
+    // Keyboard navigation for tabs
+    document.querySelector('.seniority-nav').addEventListener('keydown', function(e) {
+      var tabs = Array.from(document.querySelectorAll('.seniority-btn'));
+      var current = document.activeElement;
+      var idx = tabs.indexOf(current);
+      if (e.key === 'ArrowRight' && idx < tabs.length - 1) {
+        tabs[idx + 1].focus();
+        tabs[idx + 1].click();
+      } else if (e.key === 'ArrowLeft' && idx > 0) {
+        tabs[idx - 1].focus();
+        tabs[idx - 1].click();
+      }
+    });
+  </script>
+
+</body>
+</html>

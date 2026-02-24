@@ -1,0 +1,35 @@
+#0.Tasks/
+
+# Virtual environment
+.venv/
+
+# Django database files
+*.sqlite3
+
+# Compiled Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Static asset binaries (images, fonts, etc.)
+static_pages/static/common/images/
+
+# Collected static / media (generated, not authored)
+staticfiles/
+static_collected/
+media/
+
+# Secrets & env
+.env
+*.key
+*.pem
+secrets.json
+
+# Logs & temp
+*.log
+*.tmp
+*.bak
+
+# IDE configs
+.vscode/
+.idea/

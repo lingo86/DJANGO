@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAANG Companies — Component Gallery</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;700&family=IBM+Plex+Mono:wght@300;600&display=swap');
+  body { font-family: 'Crimson Pro', serif; background: #f8f6f0; color: #2a2419; max-width: 1200px; margin: 0 auto; padding: 48px; }
+  h1 { font-size: 40px; margin-bottom: 8px; }
+  h2 { font-size: 24px; margin: 48px 0 16px; border-bottom: 1px solid #d4c4a8; padding-bottom: 8px; }
+  .subtitle { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5a524a; letter-spacing: 1px; margin-bottom: 48px; }
+  table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+  th { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #1a6b6b; text-align: left; padding: 8px 12px; border-bottom: 1px solid #d4c4a8; }
+  td { padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 15px; }
+  td:nth-child(2) { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5a524a; }
+  td:nth-child(3) { font-family: 'IBM Plex Mono', monospace; font-size: 12px; }
+  td:nth-child(4) { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8a9a7e; }
+  a { color: #1a6b6b; }
+  .taxonomy { background: #fff; border: 1px solid #d4c4a8; padding: 24px; border-radius: 8px; margin: 24px 0; }
+  .taxonomy dt { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #1a6b6b; letter-spacing: 2px; text-transform: uppercase; margin-top: 12px; }
+  .taxonomy dt:first-child { margin-top: 0; }
+  .taxonomy dd { font-size: 15px; margin: 4px 0 0 16px; color: #5a524a; }
+  .note { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #8a9a7e; margin-top: 8px; }
+</style>
+</head>
+<body>
+  <h1>MAANG Companies — Visual Reference</h1>
+  <p class="subtitle">Figma file: zLiWiXwXGa7Z2vRkZ0sOxE &middot; MAANG Companies &mdash; Ingrid Full Page</p>
+
+  <h2>Component Inventory</h2>
+  <table>
+    <thead>
+      <tr><th>Component</th><th>Node ID</th><th>File</th><th>Taxonomy Level</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Navigation Bar</td><td>0:1045</td><td><a href="components/navbar.html">navbar.html</a></td><td>&mdash;</td></tr>
+      <tr><td>Company Class Profile (Hero)</td><td>0:6</td><td><a href="components/hero.html">hero.html</a></td><td>&mdash;</td></tr>
+      <tr><td>Section Navigation</td><td>0:77</td><td><a href="components/positioning.html">positioning.html</a></td><td>&mdash;</td></tr>
+      <tr><td>Company Classification</td><td>0:114</td><td><a href="components/company-classification.html">company-classification.html</a></td><td>Kingdom</td></tr>
+      <tr><td>Role Taxonomy</td><td>0:133</td><td><a href="components/role-taxonomy.html">role-taxonomy.html</a></td><td>Phylum</td></tr>
+      <tr><td>Seniority Taxonomy</td><td>0:320</td><td><a href="components/seniority-taxonomy.html">seniority-taxonomy.html</a></td><td>Order</td></tr>
+      <tr><td>Industry Distribution</td><td>0:681</td><td><a href="components/industry-distribution.html">industry-distribution.html</a></td><td>Class</td></tr>
+      <tr><td>Compensation Geography</td><td>0:768</td><td><a href="components/compensation.html">compensation.html</a></td><td>Genus</td></tr>
+      <tr><td>Entry Strategy</td><td>0:919</td><td><a href="components/entry-strategy.html">entry-strategy.html</a></td><td>Species</td></tr>
+      <tr><td>Footer</td><td>0:1030</td><td><a href="components/footer.html">footer.html</a></td><td>&mdash;</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Biological Taxonomy Structure</h2>
+  <div class="taxonomy">
+    <dl>
+      <dt>Kingdom</dt><dd>Company Classification &mdash; MAANG as infrastructure engineering at scale</dd>
+      <dt>Phylum</dt><dd>Role Taxonomy &mdash; What they hire for (8 ranked roles)</dd>
+      <dt>Order</dt><dd>Seniority Taxonomy &mdash; The diamond-shaped hiring funnel</dd>
+      <dt>Class</dt><dd>Industry Distribution &mdash; Where they operate (7 industries)</dd>
+      <dt>Genus</dt><dd>Compensation Geography &mdash; City-wise salary data</dd>
+      <dt>Species</dt><dd>Entry Strategy &mdash; 7 data-backed approaches to break in</dd>
+    </dl>
+  </div>
+
+  <h2>Design Tokens</h2>
+  <div class="taxonomy">
+    <p style="font-size:14px;color:#5a524a;margin-bottom:12px">Shared with the main Career Intelligence report via <code>components/design-tokens.css</code></p>
+    <div style="display:flex;gap:12px;margin:16px 0;flex-wrap:wrap;">
+      <div style="width:80px;text-align:center"><div style="width:60px;height:60px;background:#f8f6f0;border:1px solid #d4c4a8;border-radius:8px;margin:0 auto 4px"></div><span style="font-family:'IBM Plex Mono';font-size:9px">#f8f6f0<br>Background</span></div>
+      <div style="width:80px;text-align:center"><div style="width:60px;height:60px;background:#2a2419;border-radius:8px;margin:0 auto 4px"></div><span style="font-family:'IBM Plex Mono';font-size:9px">#2a2419<br>Text Primary</span></div>
+      <div style="width:80px;text-align:center"><div style="width:60px;height:60px;background:#1a6b6b;border-radius:8px;margin:0 auto 4px"></div><span style="font-family:'IBM Plex Mono';font-size:9px">#1a6b6b<br>Accent Teal</span></div>
+      <div style="width:80px;text-align:center"><div style="width:60px;height:60px;background:#b5654a;border-radius:8px;margin:0 auto 4px"></div><span style="font-family:'IBM Plex Mono';font-size:9px">#b5654a<br>Terra Cotta</span></div>
+      <div style="width:80px;text-align:center"><div style="width:60px;height:60px;background:#4a6741;border-radius:8px;margin:0 auto 4px"></div><span style="font-family:'IBM Plex Mono';font-size:9px">#4a6741<br>Olive</span></div>
+      <div style="width:80px;text-align:center"><div style="width:60px;height:60px;background:#8a9a7e;border-radius:8px;margin:0 auto 4px"></div><span style="font-family:'IBM Plex Mono';font-size:9px">#8a9a7e<br>Sage</span></div>
+      <div style="width:80px;text-align:center"><div style="width:60px;height:60px;background:#1a1a2e;border-radius:8px;margin:0 auto 4px"></div><span style="font-family:'IBM Plex Mono';font-size:9px">#1a1a2e<br>Dark Nav</span></div>
+    </div>
+  </div>
+
+  <p class="note">To re-fetch any screenshot, use: get_screenshot(fileKey="zLiWiXwXGa7Z2vRkZ0sOxE", nodeId="&lt;id&gt;")</p>
+</body>
+</html>

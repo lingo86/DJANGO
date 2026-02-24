@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Framework Deep Dive — Core Technologies</title>
+  <link rel="stylesheet" href="design-tokens.css">
+  <style>
+    /* ============================================
+       FRAMEWORK DEEP DIVE COMPONENT
+       Section: Core Technologies — Framework Deep Dive
+       ============================================ */
+
+    .framework-section {
+      background-color: var(--color-bg);
+      width: 100%;
+    }
+
+    .framework-section__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-2xl) 60px;
+    }
+
+    /* ---- Section Label ---- */
+    .framework-section__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      line-height: 18.72px;
+      margin-bottom: var(--space-sm);
+    }
+
+    /* ---- Heading ---- */
+    .framework-section__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      line-height: 1.2;
+      color: var(--color-text-primary);
+      margin-bottom: var(--space-md);
+    }
+
+    /* ---- Intro Paragraph ---- */
+    .framework-section__intro {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: 1.85;
+      color: var(--color-text-secondary);
+      max-width: 740px;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .framework-section__intro strong {
+      color: var(--color-text-primary);
+      font-weight: 600;
+    }
+
+    /* ---- Ecosystem Grid ---- */
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-lg);
+    }
+
+    /* React ecosystem spans full width on its own row */
+    .ecosystem-block--react {
+      grid-column: 1 / -1;
+    }
+
+    /* ---- Ecosystem Block ---- */
+    .ecosystem-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* ---- Ecosystem Header ---- */
+    .ecosystem-header {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .ecosystem-header__title {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h4);
+      line-height: 1.3;
+      color: var(--color-text-primary);
+    }
+
+    .ecosystem-header__pct {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+    }
+
+    /* ---- Color Accent Line under ecosystem title ---- */
+    .ecosystem-accent {
+      width: 40px;
+      height: 2px;
+      margin-bottom: var(--space-sm);
+    }
+
+    .ecosystem-accent--teal    { background: var(--color-accent-teal); }
+    .ecosystem-accent--terra   { background: var(--color-terra-cotta); }
+    .ecosystem-accent--olive   { background: var(--color-olive); }
+
+    /* ---- Bordered Row (skill group) ---- */
+    .skill-row {
+      background: var(--color-bg-white);
+      border-left: 2.4px solid var(--color-border);
+      padding: 19.2px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .skill-row__header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .skill-row__title {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--color-text-primary);
+    }
+
+    .skill-row__pct {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 11.2px;
+      color: var(--color-accent-teal);
+      letter-spacing: 0.5px;
+    }
+
+    .skill-row__subtitle {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: var(--text-label);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      line-height: 18.72px;
+    }
+
+    /* ---- Tag Group ---- */
+    .tag-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 5.6px 12px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: var(--text-tag);
+      line-height: 18.72px;
+      white-space: nowrap;
+    }
+
+    /* Teal tags (React ecosystem) */
+    .tag--teal {
+      background: var(--tag-teal-bg);
+      border: 0.8px solid var(--tag-teal-border);
+      color: var(--color-accent-teal);
+    }
+
+    /* Terra cotta tags (Angular, Other Frameworks) */
+    .tag--terra {
+      background: var(--tag-terra-bg);
+      border: 0.8px solid var(--tag-terra-border);
+      color: var(--color-terra-cotta);
+    }
+
+    /* Olive tags (Vue ecosystem) */
+    .tag--olive {
+      background: var(--tag-olive-bg);
+      border: 0.8px solid var(--tag-olive-border);
+      color: var(--color-olive);
+    }
+
+    /* ---- React sub-sections in a grid ---- */
+    .react-rows {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: var(--space-sm);
+    }
+
+    /* ============================================
+       RESPONSIVE BREAKPOINTS
+       ============================================ */
+
+    @media (max-width: 1024px) {
+      .framework-section__inner {
+        padding: var(--space-xl) 40px;
+      }
+
+      .ecosystem-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ecosystem-block--react {
+        grid-column: 1 / -1;
+      }
+
+      .react-rows {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .framework-section__heading {
+        font-size: 34px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .framework-section__inner {
+        padding: var(--space-lg) 24px;
+      }
+
+      .framework-section__heading {
+        font-size: 28px;
+      }
+
+      .react-rows {
+        grid-template-columns: 1fr;
+      }
+
+      .ecosystem-grid {
+        gap: var(--space-md);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       FRAMEWORK DEEP DIVE SECTION
+       ================================================ -->
+  <section class="framework-section" aria-labelledby="framework-heading">
+    <div class="framework-section__inner">
+
+      <!-- Section label -->
+      <p class="framework-section__label">
+        Core Technologies — Framework Deep Dive
+      </p>
+
+      <!-- Main heading -->
+      <h2 class="framework-section__heading" id="framework-heading">
+        What Framework Expertise Actually Means
+      </h2>
+
+      <!-- Intro -->
+      <p class="framework-section__intro">
+        Framework preference varies sharply by employer type and seniority. <strong>React dominates at 45%</strong> of all postings, making it the clear default expectation across the market. <strong>Angular holds 10%</strong> — concentrated in enterprise and GCC environments — while <strong>Vue accounts for 4%</strong>, appearing most often in product-led SMEs. The remaining postings either list multiple frameworks or remain framework-agnostic, signalling team-specific decisions over market defaults.
+      </p>
+
+      <!-- Ecosystem grid -->
+      <div class="ecosystem-grid">
+
+        <!-- ============ REACT ECOSYSTEM ============ -->
+        <article class="ecosystem-block ecosystem-block--react" aria-labelledby="react-title">
+          <div class="ecosystem-header">
+            <h3 class="ecosystem-header__title" id="react-title">React Ecosystem</h3>
+            <span class="ecosystem-header__pct">45% of postings</span>
+          </div>
+          <div class="ecosystem-accent ecosystem-accent--teal" aria-hidden="true"></div>
+
+          <div class="react-rows">
+
+            <!-- Core React -->
+            <div class="skill-row">
+              <div class="skill-row__header">
+                <span class="skill-row__title">Core React</span>
+                <span class="skill-row__pct">45%</span>
+              </div>
+              <p class="skill-row__subtitle">Foundation — 45% of postings</p>
+              <div class="tag-group" role="list" aria-label="Core React skills">
+                <span class="tag tag--teal" role="listitem">React</span>
+                <span class="tag tag--teal" role="listitem">React Hooks</span>
+                <span class="tag tag--teal" role="listitem">Context API</span>
+              </div>
+            </div>
+
+            <!-- React Frameworks -->
+            <div class="skill-row">
+              <div class="skill-row__header">
+                <span class="skill-row__title">React Frameworks</span>
+                <span class="skill-row__pct">14%</span>
+              </div>
+              <p class="skill-row__subtitle">Meta-frameworks — 14% of postings</p>
+              <div class="tag-group" role="list" aria-label="React framework skills">
+                <span class="tag tag--teal" role="listitem">Next.js</span>
+                <span class="tag tag--teal" role="listitem">Gatsby</span>
+              </div>
+            </div>
+
+            <!-- State Management -->
+            <div class="skill-row">
+              <div class="skill-row__header">
+                <span class="skill-row__title">State Management</span>
+                <span class="skill-row__pct">20%</span>
+              </div>
+              <p class="skill-row__subtitle">State libraries — 20% of postings</p>
+              <div class="tag-group" role="list" aria-label="State management skills">
+                <span class="tag tag--teal" role="listitem">Redux</span>
+                <span class="tag tag--teal" role="listitem">Redux Toolkit</span>
+                <span class="tag tag--teal" role="listitem">MobX</span>
+                <span class="tag tag--teal" role="listitem">Zustand</span>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- ============ ANGULAR ECOSYSTEM ============ -->
+        <article class="ecosystem-block" aria-labelledby="angular-title">
+          <div class="ecosystem-header">
+            <h3 class="ecosystem-header__title" id="angular-title">Angular Ecosystem</h3>
+            <span class="ecosystem-header__pct">10% of postings</span>
+          </div>
+          <div class="ecosystem-accent ecosystem-accent--terra" aria-hidden="true"></div>
+
+          <!-- Core Angular -->
+          <div class="skill-row">
+            <div class="skill-row__header">
+              <span class="skill-row__title">Core Angular</span>
+              <span class="skill-row__pct">10%</span>
+            </div>
+            <p class="skill-row__subtitle">Foundation — 10% of postings</p>
+            <div class="tag-group" role="list" aria-label="Core Angular skills">
+              <span class="tag tag--terra" role="listitem">Angular</span>
+              <span class="tag tag--terra" role="listitem">AngularJS</span>
+              <span class="tag tag--terra" role="listitem">RxJS</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============ VUE ECOSYSTEM ============ -->
+        <article class="ecosystem-block" aria-labelledby="vue-title">
+          <div class="ecosystem-header">
+            <h3 class="ecosystem-header__title" id="vue-title">Vue Ecosystem</h3>
+            <span class="ecosystem-header__pct">4% of postings</span>
+          </div>
+          <div class="ecosystem-accent ecosystem-accent--olive" aria-hidden="true"></div>
+
+          <!-- Core Vue -->
+          <div class="skill-row">
+            <div class="skill-row__header">
+              <span class="skill-row__title">Core Vue</span>
+              <span class="skill-row__pct">4%</span>
+            </div>
+            <p class="skill-row__subtitle">Foundation — 4% of postings</p>
+            <div class="tag-group" role="list" aria-label="Core Vue skills">
+              <span class="tag tag--olive" role="listitem">Vue.js</span>
+              <span class="tag tag--olive" role="listitem">Vuex</span>
+              <span class="tag tag--olive" role="listitem">Nuxt.js</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============ OTHER FRAMEWORKS ============ -->
+        <article class="ecosystem-block" aria-labelledby="other-title">
+          <div class="ecosystem-header">
+            <h3 class="ecosystem-header__title" id="other-title">Other Frameworks</h3>
+            <span class="ecosystem-header__pct">2% of postings</span>
+          </div>
+          <div class="ecosystem-accent ecosystem-accent--terra" aria-hidden="true"></div>
+
+          <!-- Alternative Frameworks -->
+          <div class="skill-row">
+            <div class="skill-row__header">
+              <span class="skill-row__title">Alternative Frameworks</span>
+              <span class="skill-row__pct">2%</span>
+            </div>
+            <p class="skill-row__subtitle">Niche — 2% of postings</p>
+            <div class="tag-group" role="list" aria-label="Alternative framework skills">
+              <span class="tag tag--terra" role="listitem">Svelte</span>
+              <span class="tag tag--terra" role="listitem">Backbone.js</span>
+              <span class="tag tag--terra" role="listitem">Ember.js</span>
+            </div>
+          </div>
+        </article>
+
+      </div><!-- /ecosystem-grid -->
+
+    </div><!-- /inner -->
+  </section>
+
+</body>
+</html>

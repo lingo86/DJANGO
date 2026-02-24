@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C /c/Users/aunin/Desktop/ASTRID ls-files:*)",
+      "Bash(git -C /c/Users/aunin/Desktop/ASTRID status)",
+      "Bash(test:*)",
+      "Bash(source:*)",
+      "Bash(python -c:*)",
+      "Bash(pip install:*)",
+      "Bash(\"C:/Users/aunin/Desktop/ASTRID/.venv/Scripts/python.exe\" -m pip install django)",
+      "Bash(C:/Users/aunin/Desktop/ASTRID/.venv/Scripts/python.exe -m pip install django)",
+      "Bash(.venv/Scripts/python.exe:*)",
+      "Bash(start:*)",
+      "mcp__figma__generate_figma_design",
+      "mcp__figma__get_metadata",
+      "Bash(python:*)",
+      "Bash(where:*)",
+      "Bash(py:*)",
+      "mcp__figma__get_design_context",
+      "mcp__figma__get_screenshot"
+    ]
+  }
+}

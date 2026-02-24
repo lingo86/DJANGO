@@ -1,0 +1,363 @@
+# INGRID — Header Specification (Consolidated)
+
+for all pages generated as part of the previous task I need them all to have common header with some page specific content in the header as specified below. 
+---
+
+## OVERALL STRUCTURE
+
+The header is **sticky** (`position: sticky; top: 0`) and consists of two rows:
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│  ROW 1: Main nav bar (logo, nav items, sign-in/avatar)       │
+│  ROW 2: Breadcrumb strip (narrow, always present)            │
+└──────────────────────────────────────────────────────────────┘
+```
+
+Both rows are part of the sticky header and remain visible at all times.
+
+---
+
+## ROW 1 — MAIN NAV BAR
+
+Layout: Flexbox row. Items centered vertically. Logo left, nav center-left, auth far right.
+
+### Signed Out
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│  logo        Explore ▾    Tools ▾                 [Sign In]  │
+├──────────────────────────────────────────────────────────────┤
+│  🔸 Breadcrumb strip (see Row 2)                             │
+└──────────────────────────────────────────────────────────────┘
+```
+
+### Signed In
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│  logo        Explore ▾    Tools ▾                    [A ▾]   │
+├──────────────────────────────────────────────────────────────┤
+│  🔸 Breadcrumb strip (see Row 2)                             │
+└──────────────────────────────────────────────────────────────┘
+```
+
+### Logo
+
+- Text-based logo reading "logo" (placeholder — final branding TBD).
+- Clicking the logo navigates to the **homepage**.
+
+---
+
+## DROPDOWN MENUS (DESKTOP)
+
+### Interaction Model
+
+- **Hover** opens dropdowns and nested flyouts. NOT click.
+- **Click** on a leaf item (an item with an actual page) navigates to that page.
+- **Click** on a parent/category item (no page exists) does **nothing**. These are category headers, not links.
+  - Parent items use **default arrow cursor** (not pointer/hand).
+  - Parent items are **not styled as links** (no underline, no link color).
+  - The ▸ arrow signals "this expands," not "this navigates."
+- **Closing**: Dropdown closes when the cursor **hovers outside** the dropdown area, or when a **different dropdown is opened**. Clicking does NOT close dropdowns.
+
+### Explore Dropdown
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│  logo        Explore ▾    Tools ▾                    [A ▾]   │
+│              ────────                                        │
+│              ┌─────────────────────┐                         │
+│              │ Profiles          ▸ │                         │
+│              │ Cities            ▸ │                         │
+│              │ Industries        ▸ │                         │
+│              │ Seniority Levels  ▸ │                         │
+│              └─────────────────────┘                         │
+└──────────────────────────────────────────────────────────────┘
+```
+
+### Nested Flyout (multi-level)
+
+Flyouts can go **multiple levels deep** (e.g., Explore → Profiles → Frontend Eng → Skills Required). Each level opens a new panel to the **right** of the current one.
+
+```
+┌──────────────────────────────────────────────────────────────────────────┐
+│  logo        Explore ▾    Tools ▾                            [A ▾]      │
+│              ────────                                                    │
+│              ┌──────────────────┬─────────────────┬──────────────────┐   │
+│              │ Profiles       ▸ │ Frontend Eng  ▸ │ Skills Required  │   │
+│              │ Cities         ▸ │ Backend Eng   ▸ │ Certifications   │   │
+│              │ Industries     ▸ │ Fullstack Eng ▸ │ Tools & Stacks   │   │
+│              │ Seniority Lvl  ▸ │ Data Engineer ▸ │                  │   │
+│              └──────────────────┴─────────────────┴──────────────────┘   │
+└──────────────────────────────────────────────────────────────────────────┘
+```
+
+- Content at every level is **fixed and predefined** (not dynamically fetched).
+- Screen-edge handling (e.g., flipping flyout direction when near viewport edge) is left to implementation.
+
+### Tools Dropdown
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│  logo        Explore ▾    Tools ▾                    [A ▾]   │
+│                            ┌──────────────────┐              │
+│                            │ Resume Reviewer  │              │
+│                            │ Skill Map        │              │
+│                            └──────────────────┘              │
+└──────────────────────────────────────────────────────────────┘
+```
+
+### Avatar Dropdown
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│  logo        Explore ▾    Tools ▾                    [A ▾]   │
+│                                              ┌────────────┐  │
+│                                              │ Dashboard  │  │
+│                                              │ Account    │  │
+│                                              │ Sign Out   │  │
+│                                              └────────────┘  │
+└──────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## ACTIVE NAV HIGHLIGHT
+
+When viewing a page that belongs under "Explore" or "Tools," that nav item gets an **underline directly beneath the text** in the main nav bar.
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│  logo        Explore ▾    Tools ▾                    [A ▾]   │
+│              ────────                                        │
+├──────────────────────────────────────────────────────────────┤
+│  Profiles / Frontend Eng / Skills Required                   │
+└──────────────────────────────────────────────────────────────┘
+```
+
+The underline tells users which top-level section they're in at a glance.
+
+---
+
+## ROW 2 — BREADCRUMB STRIP
+
+A **dedicated, narrow strip** that is always present below the main nav bar. It is part of the sticky header.
+
+### Behavior
+
+- **Purely informational** — shows the user's current position in the site hierarchy.
+- **No segments are clickable.** The breadcrumb is a "you are here" signpost, not navigation.
+- All segments are plain text. No pointer cursor, no link styling.
+- The **last segment** (current page) should be visually distinct (e.g., slightly bolder or different color) so users can immediately tell which part is the actual page.
+
+### On a content page
+
+```
+├──────────────────────────────────────────────────────────────┤
+│  Profiles / Frontend Eng / Skills Required                   │
+└──────────────────────────────────────────────────────────────┘
+```
+
+No "Explore /" prefix — the active underline on the nav item already indicates the section.
+
+### On the homepage
+
+The strip displays a **configurable promotional phrase** instead of a breadcrumb path.
+
+```
+├──────────────────────────────────────────────────────────────┤
+│  📊 Job Market Pulse — powered by 20,000+ job listings       │
+└──────────────────────────────────────────────────────────────┘
+```
+
+- This promo text appears on the **homepage only**.
+- The text is configurable (can be updated without code changes).
+- All other pages show the breadcrumb hierarchy.
+
+---
+
+## SCROLL SHRINK BEHAVIOR
+
+### Default state (top of page)
+
+- Main nav bar has `padding: 1.5rem 3rem`.
+- Subtle sepia `border-bottom`, no shadow.
+
+### After scrolling past 50px
+
+A `scrolled` class is added to the header:
+
+- Main nav bar padding shrinks from `1.5rem` top/bottom to `0.8rem` — header compresses.
+- A soft `box-shadow` (0 2px 20px, low opacity) fades in.
+- Transition: `0.3s ease` on both padding and shadow.
+
+### Breadcrumb strip
+
+- The breadcrumb strip does **NOT** shrink on scroll. It is already a narrow strip and stays the same height at all times.
+
+### Scroll back to top
+
+- Header expands back to its relaxed state. Smooth transition.
+
+---
+
+## RESPONSIVE BEHAVIOR
+
+### Breakpoints
+
+- **Desktop:** > 900px (full horizontal layout)
+- **Tablet:** < 900px (reduced padding)
+- **Mobile:** < 600px (hamburger menu layout)
+
+### Tablet (< 900px)
+
+- Same layout as desktop but with reduced padding on the nav bar.
+
+---
+
+## MOBILE LAYOUT (< 600px)
+
+### Collapsed (default)
+
+```
+┌──────────────────────────────┐
+│  logo              ☰  [A]   │
+│              ────────        │
+├──────────────────────────────┤
+│  Frontend Eng / Skills Req   │
+└──────────────────────────────┘
+```
+
+- Logo on the left.
+- Hamburger (☰) and avatar on the right.
+- Active underline still visible under the section name in the nav (though the nav text is hidden behind the hamburger, the underline concept carries into the breadcrumb context).
+- Breadcrumb shows **only the last 2 segments**, no truncation. Full text of each segment is displayed.
+
+### Signed Out (mobile)
+
+```
+┌──────────────────────────────┐
+│  logo          ☰  [Sign In]  │
+├──────────────────────────────┤
+│  Frontend Eng / Skills Req   │
+└──────────────────────────────┘
+```
+
+[Sign In] replaces the avatar. Always visible.
+
+### Homepage (mobile)
+
+```
+┌──────────────────────────────┐
+│  logo              ☰  [A]   │
+├──────────────────────────────┤
+│  📊 Job Market Pulse          │
+└──────────────────────────────┘
+```
+
+### Hamburger Open
+
+Opening the hamburger **closes the avatar dropdown** (and vice versa). Only one can be open at a time.
+
+```
+┌──────────────────────────────┐
+│  logo              ✕  [A]   │
+├──────────────────────────────┤
+│  Explore                   ▾ │
+│  Tools                     ▾ │
+└──────────────────────────────┘
+```
+
+### Explore Expanded (mobile)
+
+```
+┌──────────────────────────────┐
+│  logo              ✕  [A]   │
+├──────────────────────────────┤
+│  Explore                   ▴ │
+│    Profiles                ▸ │
+│    Cities                  ▸ │
+│    Industries              ▸ │
+│    Seniority Levels        ▸ │
+│  Tools                     ▾ │
+└──────────────────────────────┘
+```
+
+### Nested Level (mobile) — ◂ Back Pattern
+
+On mobile, nested navigation uses a **slide/drill-down pattern** with a back arrow to avoid deep accordion nesting.
+
+```
+┌──────────────────────────────┐
+│  logo              ✕  [A]   │
+├──────────────────────────────┤
+│  ◂ Profiles                  │
+│  ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄  │
+│    Frontend Eng            ▸ │
+│    Backend Eng             ▸ │
+│    Fullstack Eng           ▸ │
+│    Data Engineer           ▸ │
+└──────────────────────────────┘
+```
+
+Deeper levels continue the same pattern:
+
+```
+┌──────────────────────────────┐
+│  logo              ✕  [A]   │
+├──────────────────────────────┤
+│  ◂ Frontend Eng              │
+│  ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄  │
+│    Skills Required           │
+│    Certifications            │
+│    Tools & Stacks            │
+└──────────────────────────────┘
+```
+
+- ◂ goes back one level.
+- Items with ▸ drill deeper.
+- Leaf items (no ▸) navigate to the page and close the menu.
+
+### Avatar Menu (mobile)
+
+Opening the avatar dropdown **closes the hamburger** (and vice versa).
+
+```
+┌──────────────────────────────┐
+│  logo              ☰  [A▾]  │
+│                  ┌───────────┤
+│                  │ Dashboard │
+│                  │ Account   │
+│                  │ Sign Out  │
+│                  └───────────┤
+├──────────────────────────────┤
+│  Frontend Eng / Skills Req   │
+└──────────────────────────────┘
+```
+
+Avatar dropdown is a small popover, separate from the hamburger menu.
+
+---
+
+## SUMMARY OF KEY DECISIONS
+
+| Aspect                        | Decision                                                    |
+|-------------------------------|-------------------------------------------------------------|
+| Logo                          | Text "logo" (placeholder). Clicks navigate to homepage.     |
+| Dropdown trigger (desktop)    | Hover opens. Click on leaf = navigate. Click on parent = nothing. |
+| Dropdown close (desktop)      | Hover outside or open another dropdown. Click does NOT close.|
+| Parent items in dropdown      | Category headers, not links. Default cursor, no link styling.|
+| Flyout depth                  | Multi-level, extending rightward. Edge cases = implementation detail. |
+| Content in dropdowns          | Fixed and predefined at all levels.                         |
+| Active nav highlight          | Underline directly under nav text in the header bar.        |
+| Breadcrumb purpose            | "You are here" signpost only. Purely informational.         |
+| Breadcrumb clickability       | None. All segments are plain text, not clickable.           |
+| Breadcrumb strip              | Dedicated narrow row, always present, part of sticky header.|
+| Breadcrumb on homepage        | Shows configurable promo text (homepage only).              |
+| Breadcrumb scroll behavior    | Does NOT shrink. Stays same height always.                  |
+| Mobile breadcrumb             | Shows last 2 segments only. No truncation. No back arrow.   |
+| Mobile hamburger + avatar     | Opening one closes the other. Mutually exclusive.           |
+| Mobile nested nav             | ◂ back arrow drill-down pattern.                            |
+| Scroll shrink                 | Nav bar padding shrinks + shadow appears after 50px scroll. |
+| Sticky                        | Entire header (nav bar + breadcrumb strip) is sticky.       |

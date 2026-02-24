@@ -1,0 +1,145 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║              INGRID — DJANGO STATIC PAGES IMPLEMENTATION PLAN               ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 1. PROJECT SETUP                                                             │
+├──────────────────────────────────────────────────────────────────────────────┤
+│  • Create Django project (if not exists); create app called `static_pages`  (if not exists)        
+│  • create folder called "Contents"   within it.        
+
+│  • Place all_pages.json at Contents/all_pages.json          (if not exists)                   
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 2. settings.py                                                               │
+├──────────────────────────────────────────────────────────────────────────────┤
+│  • Add to TEMPLATES → OPTIONS → context_processors:                          │
+│      'static_pages.context_processors.nav_tree'                                     │
+│  • Injects nav_tree into every template automatically,                       │
+│    decoupled from any specific view                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+NOTE all_pages.json content is like:
+```
+[
+  {
+    "id": "ai-llm",
+    "title": "AI & LLM Applications Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "AI & LLM Applications",
+    "label": "Profiles / AI & LLM Applications",
+    "url": "/explore/profiles/ai-llm/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "AI & LLM Applications"
+    ],
+    "file": "all_static_pages/profiles/ai-llm.html"
+  },
+```
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 3. pages/loader.py   (runs once at server start)                             │
+├──────────────────────────────────────────────────────────────────────────────┤
+│  • Load all_pages.json                                                        │
+│  • Build  PAGES_BY_ID  =  { p['id']: p  for p in ALL_PAGES }                │
+│  • Build  NAV_TREE  from nav[] arrays                                        │
+│           nav[0] → nav[1] → nav[2] → ... → leaf stores url                  │
+│                                                                              │
+│    Result:                                                                   │
+│    {                                                                         │
+│      "Explore": {                                                            │
+│        "Profiles": {                                                         │
+│          "AI & LLM Applications": "/explore/profiles/ai-llm/",              │
+│          "Frontend Eng":          "/explore/profiles/frontend-eng/"          │
+│        },                                                                    │
+│        "Cities": { ... }                                                     │
+│      },                                                                      │
+│      "Tools": { ... }                                                        │
+│    }                                                                         │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 4. pages/context_processors.py                                               │
+├──────────────────────────────────────────────────────────────────────────────┤
+│  • Import NAV_TREE from loader                                               │
+│  • Return {'nav_tree': NAV_TREE} for every request                           │
+│  • NAV_TREE is the same in-memory object every time — no recomputation       │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 5. static_pages/views.py                                                            │
+├──────────────────────────────────────────────────────────────────────────────┤
+│  • Single view:  explore_view(request, page_path)                            │
+│                                                                              │
+│  STEP 1  Extract last segment of page_path as page_id                       │
+│          /explore/profiles/ai-llm/  →  page_id = "ai-llm"                   │
+│                                                                              │
+│  STEP 2  Look up PAGES_BY_ID.get(page_id)                                   │
+│          → 404 if missing                                                    │
+│                                                                              │
+│  STEP 3  Validate full path                                                  │
+│          request.path.rstrip('/') == page['url'].rstrip('/')                 │
+│          → 404 if mismatch                                                   │
+│                                                                              │
+│  STEP 4  Open and read  BASE_DIR / page['file']                              │
+│          → 500 if file missing                                               │
+│                                                                              │
+│  STEP 5  Return render(request, 'base.html', {                               │
+│            'body':        mark_safe(body),                                   │
+│            'page_title':  page['title'],                                     │
+│            'page_label':  page['label'],                                     │
+│            'current_url': request.path,                                      │
+│          })                                                                  │
+│          (nav_tree injected automatically by context processor)              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 6. ingrid/urls.py                                                            │
+├──────────────────────────────────────────────────────────────────────────────┤
+│  • path('explore/<path:page_path>/', views.explore_view)                     │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 7. templates/base.html                                                       │
+├──────────────────────────────────────────────────────────────────────────────┤
+│  • <title>{% block title %}{{ page_title }}{% endblock %}</title>            │
+│                                                                              │
+│  NAVBAR                                                                      │
+│  • Iterate nav_tree for top-level dropdowns                                  │
+│  • Recursively render nested levels as flyout columns                        │
+│  • Mark item active if its url == current_url                                │
+│                                                                              │
+│  AUTH SECTION                                                                │
+│  • {% if request.user.is_authenticated %}                                    │
+│      show avatar                                                             │
+│    {% else %}                                                                │
+│      show Login button                                                       │
+│    {% endif %}                                                               │
+│                                                                              │
+│  BODY                                                                        │
+│  • {% block body %}{{ body }}{% endblock %}                                  │
+│                                                                              │
+│  STATIC ASSETS                                                               │
+│  • Common CSS/JS via hardcoded /static/common/ paths                         │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 8. STATIC FILES CONVENTION                                                   │
+├──────────────────────────────────────────────────────────────────────────────┤
+│  • All shared CSS/JS  →  static/common/                                      │
+│  • Page fragments reference as:  /static/common/css/styles.css               │
+│                                  /static/common/js/app.js                    │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 9. TESTING CHECKLIST                                                         │
+├──────────────────────────────────────────────────────────────────────────────┤
+│  ✓ Valid URL          →  page renders correctly                              │
+│  ✓ Invalid id         →  404                                                 │
+│  ✓ Valid id, wrong path  →  404                                              │
+│  ✓ Nav renders with active state highlighted                                 │
+└──────────────────────────────────────────────────────────────────────────────┘

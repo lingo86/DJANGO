@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kolkata — City Insights | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* BASE STYLES */
+    :root {
+      --parchment: #f8f6f0;
+      --ink: #2a2419;
+      --ink-light: #5a524a;
+      --sepia: #d4c4a8;
+      --signal: #1a6b6b;
+      --signal-light: rgba(26, 107, 107, 0.08);
+      --signal-glow: rgba(26, 107, 107, 0.25);
+      --moss: #4a6741;
+      --sage: #8a9a7e;
+      --rust: #b5654a;
+      --gold: #c9a961;
+      --white: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Pro', serif;
+      background: var(--parchment);
+      color: var(--ink);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* --- HEADER --- */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: var(--parchment);
+      transition: padding 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      padding: 0.8rem 3rem;
+      box-shadow: 0 2px 20px rgba(42, 36, 25, 0.08);
+    }
+
+    .site-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+
+    .site-title .dot {
+      color: var(--signal);
+    }
+
+    .breadcrumb {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* --- PAGE STYLES --- */
+
+    /* -- Hero -- */
+    .blr-hero {
+      padding: 8rem 3rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .blr-hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      margin-bottom: 1.5rem;
+    }
+
+    .blr-hero-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .blr-hero-subtitle {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 300;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--ink-light);
+      max-width: 780px;
+      line-height: 1.8;
+    }
+
+    .blr-deco-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--signal), transparent);
+      margin: 3rem 0;
+    }
+
+    /* -- Sections -- */
+    .blr-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem 4rem;
+    }
+
+    .blr-section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-section-heading {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .blr-section-intro {
+      font-weight: 300;
+      color: var(--ink-light);
+      max-width: 780px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    /* -- Employer Cards -- */
+    .blr-employer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-employer-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .blr-employer-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .blr-employer-card:hover {
+      border-color: var(--signal);
+      box-shadow: 0 8px 24px rgba(26, 107, 107, 0.12);
+    }
+
+    .blr-employer-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .blr-employer-numeral {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--signal);
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-employer-share {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2.25rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-employer-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .blr-employer-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .blr-employer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .blr-skill-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--signal);
+      background: var(--signal-light);
+      padding: 0.35rem 0.8rem;
+      border-radius: 3px;
+      border: 1px solid rgba(26, 107, 107, 0.2);
+    }
+
+    /* -- Role Items -- */
+    .blr-role-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .blr-role-item {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      grid-template-rows: auto auto;
+      gap: 1rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blr-role-item:hover {
+      border-color: var(--signal);
+      box-shadow: 0 4px 16px rgba(26, 107, 107, 0.1);
+    }
+
+    .blr-role-pct {
+      grid-row: 1 / 2;
+      grid-column: 1;
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.75rem;
+      color: var(--signal);
+    }
+
+    .blr-role-info {
+      grid-row: 1 / 2;
+      grid-column: 2;
+    }
+
+    .blr-role-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .blr-role-detail {
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    .blr-role-bar-track {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      height: 6px;
+      background: var(--signal-light);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .blr-role-bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* -- Strengths Grid -- */
+    .blr-strengths-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-strength-item {
+      background: var(--white);
+      border-left: 4px solid var(--signal);
+      padding: 1.5rem;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .blr-strength-item:hover {
+      box-shadow: 0 4px 16px rgba(26, 107, 107, 0.1);
+    }
+
+    .blr-strength-value {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.75rem;
+      color: var(--signal);
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-strength-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-strength-note {
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    /* -- Industry Cards -- */
+    .blr-industry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-industry-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.75rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blr-industry-card:hover {
+      border-color: var(--signal);
+      box-shadow: 0 6px 20px rgba(26, 107, 107, 0.1);
+    }
+
+    .blr-industry-share {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--signal);
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-industry-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-industry-desc {
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* -- Salary Cards -- */
+    .blr-salary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-salary-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blr-salary-card:hover {
+      border-color: var(--signal);
+      box-shadow: 0 6px 20px rgba(26, 107, 107, 0.1);
+    }
+
+    .blr-salary-level {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--signal);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-salary-median {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .blr-salary-unit {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-salary-range {
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-salary-note {
+      font-weight: 300;
+      font-size: 0.85rem;
+      color: var(--signal);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .blr-salary-bar-track {
+      height: 6px;
+      background: var(--signal-light);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+
+    .blr-salary-bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* -- Strategy Cards -- */
+    .blr-strategy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .blr-strategy-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.75rem;
+      display: flex;
+      gap: 1.5rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blr-strategy-card:hover {
+      border-color: var(--signal);
+      box-shadow: 0 6px 20px rgba(26, 107, 107, 0.1);
+    }
+
+    .blr-strategy-numeral {
+      flex-shrink: 0;
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--signal);
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--signal);
+      border-radius: 50%;
+    }
+
+    .blr-strategy-content {
+      flex: 1;
+    }
+
+    .blr-strategy-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-strategy-desc {
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* -- Footer -- */
+    .blr-footer {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 3rem;
+      text-align: center;
+      border-top: 1px solid var(--sepia);
+    }
+
+    .blr-footer-text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1px;
+    }
+
+    /* -- Reveal Animation -- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* -- Mobile Responsive -- */
+    @media (max-width: 768px) {
+      .site-header {
+        padding: 1rem 1.5rem;
+      }
+
+      .site-header.scrolled {
+        padding: 0.7rem 1.5rem;
+      }
+
+      .blr-hero {
+        padding: 6rem 1.5rem 3rem;
+      }
+
+      .blr-section {
+        padding: 0 1.5rem 3rem;
+      }
+
+      .blr-employer-grid,
+      .blr-industry-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .blr-role-item {
+        grid-template-columns: 60px 1fr;
+        gap: 0.75rem;
+        padding: 1.25rem;
+      }
+
+      .blr-role-pct {
+        font-size: 1.5rem;
+      }
+
+      .blr-strengths-grid,
+      .blr-salary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .blr-strategy-card {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .blr-strategy-numeral {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-title">Ingrid<span class="dot">.</span></div>
+    <div class="breadcrumb">City Insights / Kolkata</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="blr-hero">
+    <div class="blr-hero-label">CITY INSIGHTS</div>
+    <h1 class="blr-hero-title">Kolkata</h1>
+    <p class="blr-hero-subtitle">
+      India's smallest major tech market runs on 45 companies and one overwhelming conviction: that the world will always need more enterprise platforms consultants. Enterprise platforms accounts for over a quarter of all demand — more than double any other city. If you have geographic constraints or a genuine passion for SAP, Kolkata will keep you employed. For nearly every other ambition, this city is a layover, not a destination.
+    </p>
+    <div class="blr-deco-line"></div>
+  </section>
+
+  <!-- EMPLOYER LANDSCAPE -->
+  <section class="blr-section">
+    <div class="blr-section-label">WHO'S HIRING</div>
+    <h2 class="blr-section-heading">Employer Landscape</h2>
+    <p class="blr-section-intro">
+      MNC Non-Tech and established SMEs together generate roughly two-thirds of all hiring. The startup ecosystem is theoretical. There are no MAANG offices, no GCCs, no unicorns, no Tier-1 globals, and no Indian product companies. Bangalore has 13 distinct employer classes contributing meaningful volume. Kolkata has 3.
+    </p>
+    <div class="blr-employer-grid" id="blrEmployerGrid"></div>
+  </section>
+
+  <!-- ROLE BREAKDOWN -->
+  <section class="blr-section">
+    <div class="blr-section-label">WHAT THEY'RE HIRING FOR</div>
+    <h2 class="blr-section-heading">Role Breakdown</h2>
+    <p class="blr-section-intro">
+      Enterprise platforms at ~27% is not just the top profile — it's the city's entire personality. More than double the national average. At junior level, it's an astonishing ~56% of openings. DevOps at ~2%, frontend at ~1%, mobile at ~1%, and data science at zero. Five of fifteen profiles are at or near zero.
+    </p>
+    <div class="blr-role-list" id="blrRoleList"></div>
+  </section>
+
+  <!-- STRENGTHS -->
+  <section class="blr-section">
+    <div class="blr-section-label">UNIQUE STRENGTHS</div>
+    <h2 class="blr-section-heading">Kolkata Specializations</h2>
+    <p class="blr-section-intro">
+      Kolkata has one overwhelming strength: enterprise platforms. The demand is structural, persistent, and faces less competition than in Pune or Chennai.
+    </p>
+    <div class="blr-strengths-grid" id="blrStrengthsGrid"></div>
+  </section>
+
+  <!-- INDUSTRY IDENTITY -->
+  <section class="blr-section">
+    <div class="blr-section-label">INDUSTRY COMPOSITION</div>
+    <h2 class="blr-section-heading">Industry Identity</h2>
+    <p class="blr-section-intro">
+      IT Consulting & Services dominates at ~57% of postings with a completeness that borders on parody. Enterprise platforms is 44% of these roles. This city runs on one industry doing one thing. Hardware & semiconductors at ~9% is the one genuinely interesting niche.
+    </p>
+    <div class="blr-industry-grid" id="blrIndustryGrid"></div>
+  </section>
+
+  <!-- SALARY LANDSCAPE -->
+  <section class="blr-section">
+    <div class="blr-section-label">COMPENSATION</div>
+    <h2 class="blr-section-heading">Salary Landscape</h2>
+    <p class="blr-section-intro">
+      Kolkata's cost of living is among the cheapest of any major city, and it needs to be. The senior median of ₹22L is less than half of Bangalore's ₹50L. A senior engineer in Kolkata earns roughly what a mid-level engineer earns in Bangalore. The mid-to-senior jump barely exists.
+    </p>
+    <div class="blr-salary-grid" id="blrSalaryGrid"></div>
+  </section>
+
+  <!-- STRATEGIC ADVICE -->
+  <section class="blr-section">
+    <div class="blr-section-label">BREAKING IN</div>
+    <h2 class="blr-section-heading">Strategic Advice for Kolkata</h2>
+    <p class="blr-section-intro">
+      Whether you're a fresher from a tier-2/3 college or transitioning into the Kolkata market, here's how to approach it strategically.
+    </p>
+    <div class="blr-strategy-list" id="blrStrategyList"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="blr-footer">
+    <p class="blr-footer-text">Ingrid — Career Intelligence for Software Engineers</p>
+  </footer>
+
+  <script>
+    /* DATA */
+    const employers = [
+      { numeral: 'I', share: '~39%', name: 'MNC Non-Tech', desc: 'From exactly two companies. Their role profile: ~58% enterprise platforms. If you work at one of these firms, there is a coin-flip chance your job title contains the word "SAP."', tags: ['Enterprise Platforms', 'SAP', 'Oracle'] },
+      { numeral: 'II', share: '~29%', name: 'Established SMEs', desc: 'IT consulting and SaaS shops hiring backend, fullstack, and QA. Standard fare, modestly paid.', tags: ['Backend', 'Fullstack', 'QA'] },
+      { numeral: 'III', share: '~22%', name: 'MNC Tech', desc: 'Hardware/semiconductors and IT consulting firms with a more balanced role mix — the closest thing Kolkata has to employer variety.', tags: ['Backend', 'Systems & Embedded', 'Hardware'] },
+      { numeral: 'IV', share: '~5%', name: 'Startups (All Types)', desc: 'Funded startups, early-stage, and soonicorns collectively muster ~5% of postings from 4 companies. Four. Bangalore has more AI startups on a single floor of a co-working space.', tags: ['Backend', 'Fullstack'] },
+      { numeral: 'V', share: '~3%', name: 'WITCH', desc: 'Exist the way a mirage exists in a desert — visible, but don\'t count on it to sustain you.', tags: ['Enterprise Platforms', 'QA'] },
+      { numeral: 'VI', share: '0%', name: 'Premium Layer (MAANG/GCC/Unicorn)', desc: 'Zero. Not thin, not emerging — zero. The "premium" layer that accounts for ~20% of Bangalore\'s postings is precisely zero here.', tags: ['N/A'] }
+    ];
+
+    const roles = [
+      { name: 'Enterprise Platforms', pct: 27, detail: 'Not just the top profile — it\'s the city\'s entire personality. More than double the national average (~11%). At junior level, it\'s an astonishing ~56% of openings.' },
+      { name: 'Fullstack Development', pct: 20, detail: 'Second-largest profile, performing its usual reliable-everywhere role. Nothing remarkable, nothing broken.' },
+      { name: 'Backend Development', pct: 19, detail: 'Third-largest profile, standard presence across employers.' },
+      { name: 'QA & Testing', pct: 9, detail: 'Driven by automotive (~50% of those roles) and staffing firms. Standard.' },
+      { name: 'Systems & Embedded', pct: 6, detail: 'Exists thanks to MNC Tech hardware companies and a small automotive presence.' },
+      { name: 'AI & LLM Applications', pct: 5, detail: 'This is mostly staffing firms placing people in AI annotation and testing roles. This is not Bangalore-style AI engineering.' },
+      { name: 'DevOps & Platform', pct: 2, detail: 'National average is ~8%. Barely a pulse here.' },
+      { name: 'Frontend Development', pct: 1, detail: 'One percent. Structurally absent.' },
+      { name: 'Mobile Development', pct: 1, detail: 'Also one percent. Structurally absent.' }
+    ];
+
+    const strengths = [
+      { name: 'Enterprise Platforms', value: '~27%', note: 'More than double any other city — SAP/Oracle/ServiceNow demand is structural and persistent' },
+      { name: 'Hardware & Semiconductors', value: '~9%', note: 'Small but real pipeline for systems/embedded work' },
+      { name: 'Lower Competition', value: 'Reality', note: 'Fewer engineers competing for enterprise platforms roles than Pune or Chennai' },
+      { name: 'Cost of Living', value: 'Lowest', note: 'Among the cheapest of any major city — helps offset lower salaries' }
+    ];
+
+    const industries = [
+      { share: '~57%', name: 'IT Consulting & Services', desc: 'Dominates with a completeness that borders on parody. Enterprise platforms is 44% of these roles. This city runs on one industry doing one thing.' },
+      { share: '~15%', name: 'SaaS', desc: 'Backend, fullstack, and enterprise platforms lead. Standard SaaS hiring patterns.' },
+      { share: '~15%', name: 'Staffing & Outsourcing', desc: 'Heavy overlap with HR tech — basically the same companies wearing different hats.' },
+      { share: '~14%', name: 'HR Tech', desc: 'Overlaps significantly with staffing. Backend, QA, and enterprise platforms lead.' },
+      { share: '~9%', name: 'Hardware & Semiconductors', desc: 'The one genuinely interesting niche — a small but real pipeline for systems/embedded work.' }
+    ];
+
+    const salaries = [
+      { level: 'Junior', median: '₹15L', range: '₹6L – ₹15L', barPct: 30, note: 'Below national median (~₹18L), but recognizable' },
+      { level: 'Mid', median: '₹24L', range: '₹9L – ₹24L', barPct: 48, note: 'Ceiling of ₹24L is lower than national mid-level median of ₹29L' },
+      { level: 'Senior', median: '₹22L', range: '₹15L – ₹43L', barPct: 44, note: 'National senior median is ₹50L. Bangalore pays ₹50L. Kolkata pays ₹22L.' },
+      { level: 'Staff', median: '₹56L', range: 'Limited data', barPct: 100, note: 'Only 5 postings — not enough data to be meaningful' }
+    ];
+
+    const strategies = [
+      { title: 'Enterprise Platforms is your primary (only?) viable career path here', desc: 'At ~27% of all postings and ~56% of junior roles, this is what Kolkata offers. If you embrace SAP/Oracle/ServiceNow, the demand is structural and there\'s less competition than in Pune or Chennai.' },
+      { title: 'Use Kolkata as a launchpad, not a destination', desc: 'Build 1-2 years of enterprise platforms or backend experience, then relocate to Pune, Bangalore, or Hyderabad where the same skills command 50-100% higher salaries. Your Kolkata SAP experience is valued everywhere — just valued more everywhere else.' },
+      { title: 'Don\'t plan a data science, AI, mobile, or frontend career here', desc: 'The market doesn\'t support these paths. Not "it\'s hard" — it literally doesn\'t exist. That\'s like planning a surfing career in Rajasthan.' },
+      { title: 'The salary math demands relocation', desc: 'A mid-level engineer in Kolkata (~₹24L) earns less than a junior in Bangalore (~₹20L at product companies). Even with Kolkata\'s lower rent, the financial case for moving once you have 2-3 years of experience is overwhelming.' },
+      { title: 'MNC Tech is the best employer to target', desc: 'At ~22% of postings with a more diversified role mix, these companies offer broader skill development. Hardware/semiconductor firms also provide systems/embedded experience that\'s valued in Pune and Bangalore.' },
+      { title: 'Kolkata works under two conditions', desc: 'Geographic constraints, or you genuinely love enterprise platforms. If either is true, the demand is real, the competition is modest, and the cost of living is forgiving. Just know that the ceiling is low, the walls are close together, and the exit door leads to a train to Bangalore.' }
+    ];
+
+    /* RENDERERS */
+    function renderEmployers() {
+      const grid = document.getElementById('blrEmployerGrid');
+      grid.innerHTML = employers.map(e => `
+        <div class="blr-employer-card reveal">
+          <div class="blr-employer-numeral">${e.numeral}</div>
+          <div class="blr-employer-share">${e.share}</div>
+          <div class="blr-employer-name">${e.name}</div>
+          <p class="blr-employer-desc">${e.desc}</p>
+          <div class="blr-employer-tags">
+            ${e.tags.map(t => `<span class="blr-skill-tag">${t}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRoles() {
+      const list = document.getElementById('blrRoleList');
+      list.innerHTML = roles.map(r => `
+        <div class="blr-role-item reveal">
+          <div class="blr-role-pct">~${r.pct}%</div>
+          <div class="blr-role-info">
+            <div class="blr-role-name">${r.name}</div>
+            <div class="blr-role-detail">${r.detail}</div>
+          </div>
+          <div class="blr-role-bar-track">
+            <div class="blr-role-bar-fill" style="width: ${(r.pct / 27) * 100}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderStrengths() {
+      const grid = document.getElementById('blrStrengthsGrid');
+      grid.innerHTML = strengths.map(s => `
+        <div class="blr-strength-item reveal">
+          <div class="blr-strength-value">${s.value}</div>
+          <div class="blr-strength-name">${s.name}</div>
+          <div class="blr-strength-note">${s.note}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderIndustries() {
+      const grid = document.getElementById('blrIndustryGrid');
+      grid.innerHTML = industries.map(i => `
+        <div class="blr-industry-card reveal">
+          <div class="blr-industry-share">${i.share}</div>
+          <div class="blr-industry-name">${i.name}</div>
+          <p class="blr-industry-desc">${i.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderSalaries() {
+      const grid = document.getElementById('blrSalaryGrid');
+      grid.innerHTML = salaries.map(s => `
+        <div class="blr-salary-card reveal">
+          <div class="blr-salary-level">${s.level}</div>
+          <div class="blr-salary-median">${s.median}</div>
+          <div class="blr-salary-unit">median LPA</div>
+          <div class="blr-salary-range">Range: ${s.range}</div>
+          ${s.note ? `<div class="blr-salary-note">${s.note}</div>` : ''}
+          <div class="blr-salary-bar-track">
+            <div class="blr-salary-bar-fill" style="width: ${s.barPct}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderStrategies() {
+      const list = document.getElementById('blrStrategyList');
+      list.innerHTML = strategies.map((s, i) => `
+        <div class="blr-strategy-card reveal">
+          <div class="blr-strategy-numeral">${i + 1}</div>
+          <div class="blr-strategy-content">
+            <div class="blr-strategy-title">${s.title}</div>
+            <p class="blr-strategy-desc">${s.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* SCROLL REVEAL */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+          const idx = Array.from(siblings).indexOf(entry.target);
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, idx * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    function observeAll() {
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    /* HEADER SHRINK */
+    window.addEventListener('scroll', () => {
+      document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* INITIAL RENDER */
+    renderEmployers();
+    renderRoles();
+    renderStrengths();
+    renderIndustries();
+    renderSalaries();
+    renderStrategies();
+    observeAll();
+  </script>
+
+</body>
+</html>

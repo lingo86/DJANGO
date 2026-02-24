@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills Frontend — Browse the Taxonomy</title>
+<link rel="stylesheet" href="../../profiles/components/design-tokens.css">
+<style>
+  .browse-taxonomy {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: var(--space-2xl) 60px;
+  }
+  .browse-taxonomy__label {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: var(--text-label);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-accent-teal);
+    line-height: 18.72px;
+    margin-bottom: 8px;
+  }
+  .browse-taxonomy__description {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    font-size: var(--text-body);
+    line-height: 30.24px;
+    color: var(--color-text-secondary);
+    max-width: 707px;
+    margin-bottom: 32px;
+  }
+  .browse-taxonomy__description strong {
+    font-weight: 400;
+  }
+  .browse-taxonomy__filters {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+  .browse-taxonomy__filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .browse-taxonomy__filter-label {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 9.92px;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 17.856px;
+  }
+  .browse-taxonomy__tabs {
+    display: flex;
+  }
+  .browse-taxonomy__tab {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 10.88px;
+    line-height: 19.584px;
+    padding: 8px 16px;
+    border: 0.8px solid var(--color-border);
+    color: var(--color-text-secondary);
+    background: transparent;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .browse-taxonomy__tab--active {
+    background: var(--color-accent-teal);
+    border-color: var(--color-accent-teal);
+    color: #fff;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+  <section class="browse-taxonomy" data-node-id="0:103">
+    <div class="browse-taxonomy__label" data-node-id="0:104">Browse the Taxonomy</div>
+    <p class="browse-taxonomy__description" data-node-id="0:107"><strong>Skill categories</strong> cover tools, frameworks, languages, and platforms. <strong>Knowledge categories</strong> cover practices, patterns, and principles. Each subcategory carries a prevalence band indicating how frequently it appears at the selected seniority level.</p>
+    <div class="browse-taxonomy__filters" data-node-id="0:109">
+      <div class="browse-taxonomy__filter-group" data-node-id="0:110">
+        <span class="browse-taxonomy__filter-label" data-node-id="0:112">Layer</span>
+        <div class="browse-taxonomy__tabs" data-node-id="0:114">
+          <button class="browse-taxonomy__tab browse-taxonomy__tab--active" data-node-id="0:115">Skill Categories</button>
+          <button class="browse-taxonomy__tab" data-node-id="0:118">Knowledge Categories</button>
+        </div>
+      </div>
+      <div class="browse-taxonomy__filter-group" data-node-id="0:121">
+        <span class="browse-taxonomy__filter-label" data-node-id="0:123">Seniority</span>
+        <div class="browse-taxonomy__tabs" data-node-id="0:125">
+          <button class="browse-taxonomy__tab browse-taxonomy__tab--active" data-node-id="0:126">Entry</button>
+          <button class="browse-taxonomy__tab" data-node-id="0:129">Junior</button>
+          <button class="browse-taxonomy__tab" data-node-id="0:132">Mid</button>
+          <button class="browse-taxonomy__tab" data-node-id="0:135">Senior</button>
+          <button class="browse-taxonomy__tab" data-node-id="0:138">Staff</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

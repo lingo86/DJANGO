@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__figma__generate_figma_design",
+      "Bash(netstat:*)",
+      "Bash(start:*)",
+      "WebFetch(domain:localhost)",
+      "Bash(curl:*)",
+      "Bash(wmic process where ProcessId=30236 get CommandLine 2>/dev/null || tasklist /FI \"PID eq 30236\" /V /FO LIST 2>/dev/null)",
+      "Bash(wmic process:*)",
+      "Bash(powershell:*)",
+      "Bash(powershell.exe:*)"
+    ]
+  }
+}

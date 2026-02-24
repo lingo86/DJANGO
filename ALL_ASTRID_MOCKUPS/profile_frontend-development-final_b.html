@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frontend Development — Career Intelligence | Ingrid</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f8f6f0;
+    --ink: #2a2419;
+    --ink-light: #5a524a;
+    --sepia: #d4c4a8;
+    --signal: #1a6b6b;
+    --signal-light: rgba(26, 107, 107, 0.08);
+    --signal-glow: rgba(26, 107, 107, 0.25);
+    --moss: #4a6741;
+    --sage: #8a9a7e;
+    --rust: #b5654a;
+    --gold: #c9a961;
+    --white: #fff;
+
+    /* core profile colors */
+    --react: #1a6b6b;
+    --angular: #b5654a;
+    --vue: #4a6741;
+    --multi: #8a6b3e;
+    --agnostic: #5a524a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Crimson Pro', serif;
+    background: var(--parchment);
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.8;
+    font-size: 1.05rem;
+  }
+
+  /* --- HEADER --- */
+  .site-header {
+    padding: 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sepia);
+    position: sticky;
+    top: 0;
+    background: var(--parchment);
+    z-index: 100;
+    transition: padding 0.3s ease, box-shadow 0.3s ease;
+  }
+  .site-header.scrolled {
+    padding: 0.8rem 3rem;
+    box-shadow: 0 2px 20px rgba(42, 36, 25, 0.08);
+  }
+  .site-title {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+  }
+  .site-title .dot { color: var(--signal); }
+  .breadcrumb {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    letter-spacing: 1px;
+  }
+
+  /* --- HERO --- */
+  .hero {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 5rem 3rem 3rem;
+    text-align: center;
+  }
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--signal);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .hero h1 {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .hero-description {
+    max-width: 680px;
+    margin: 0 auto;
+    color: var(--ink-light);
+    font-size: 1.15rem;
+    line-height: 1.85;
+  }
+
+  /* --- DECORATIVE LINE --- */
+  .deco-line {
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--signal), transparent);
+    margin: 3rem auto;
+  }
+
+  /* --- SECTIONS --- */
+  .section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 4rem 3rem;
+  }
+  .section h2 {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    margin-bottom: 0.5rem;
+  }
+  .section h3 {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .section-intro {
+    color: var(--ink-light);
+    max-width: 700px;
+    margin-bottom: 3rem;
+    font-size: 1.05rem;
+  }
+
+  /* --- PROSE --- */
+  .prose {
+    max-width: 740px;
+    color: var(--ink-light);
+    font-size: 1.05rem;
+    line-height: 1.85;
+    margin-bottom: 2.5rem;
+  }
+  .prose strong { color: var(--ink); font-weight: 600; }
+
+  /* --- NAV TABS --- */
+  .seniority-nav {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+  .seniority-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--sepia);
+    background: var(--white);
+    color: var(--ink-light);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+  }
+  .seniority-btn:hover {
+    border-color: var(--signal);
+    color: var(--signal);
+    background: var(--signal-light);
+  }
+  .seniority-btn.active {
+    background: var(--signal);
+    color: var(--white);
+    border-color: var(--signal);
+  }
+
+  /* --- CARD --- */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--sepia);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--signal), var(--moss));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .card:hover {
+    box-shadow: 0 12px 30px rgba(42, 36, 25, 0.1);
+    border-color: var(--signal);
+  }
+  .card:hover::before { transform: scaleX(1); }
+
+  /* --- ANATOMY DIAGRAM LAYOUT --- */
+  .anatomy-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 2rem;
+  }
+  .anatomy-prose-col {
+    position: sticky;
+    top: 120px;
+  }
+  .anatomy-diagram-col {
+    position: relative;
+  }
+  
+  /* --- ANATOMY DIAGRAM --- */
+  .anatomy-diagram {
+    position: relative;
+  }
+  .anatomy-ring {
+    border: 2px solid var(--sepia);
+    border-radius: 16px;
+    padding: 2rem;
+    position: relative;
+    margin-bottom: 1.5rem;
+    background: var(--white);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .anatomy-ring:hover {
+    border-color: var(--signal);
+    box-shadow: 0 8px 30px rgba(42, 36, 25, 0.06);
+  }
+  .anatomy-ring-label {
+    position: absolute;
+    top: -0.6rem;
+    left: 1.5rem;
+    background: var(--parchment);
+    padding: 0 0.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+  .anatomy-ring-label.label-core { color: var(--signal); }
+  .anatomy-ring-label.label-aux { color: var(--rust); }
+  .anatomy-ring-label.label-foundation { color: var(--moss); }
+  .anatomy-ring-label.label-knowledge { color: var(--sage); }
+
+  /* core distribution visual */
+  .core-bar-container {
+    display: flex;
+    height: 40px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 1rem 0 0.8rem;
+  }
+  .core-bar-segment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: flex 0.5s ease;
+    cursor: pointer;
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .core-bar-segment:hover { filter: brightness(1.15); }
+  .core-bar-segment .seg-label { padding: 0 0.5rem; }
+  .core-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+  .core-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--ink-light);
+    letter-spacing: 0.5px;
+  }
+  .core-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* auxiliary tags row */
+  .aux-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.8rem;
+  }
+  .aux-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--sepia);
+    color: var(--ink-light);
+    background: var(--white);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .aux-tag:hover {
+    border-color: var(--rust);
+    color: var(--rust);
+    background: rgba(181, 101, 74, 0.05);
+  }
+
+  /* foundation grid */
+  .foundation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .foundation-box {
+    background: var(--white);
+    border: 1px solid var(--sepia);
+    padding: 1.5rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .foundation-box:hover {
+    border-color: var(--moss);
+    box-shadow: 0 4px 16px rgba(42, 36, 25, 0.06);
+    transform: translateY(-2px);
+  }
+  .foundation-box-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    color: var(--moss);
+    margin-bottom: 0.8rem;
+  }
+
+  /* skill pills */
+  .skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .skill-pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .skill-pill.core-color {
+    background: rgba(26, 107, 107, 0.08);
+    color: var(--signal);
+    border: 1px solid rgba(26, 107, 107, 0.2);
+  }
+  .skill-pill.core-color:hover {
+    background: rgba(26, 107, 107, 0.15);
+    border-color: var(--signal);
+  }
+  .skill-pill.aux-color {
+    background: rgba(181, 101, 74, 0.06);
+    color: var(--rust);
+    border: 1px solid rgba(181, 101, 74, 0.2);
+  }
+  .skill-pill.aux-color:hover {
+    background: rgba(181, 101, 74, 0.12);
+    border-color: var(--rust);
+  }
+  .skill-pill.foundation-color {
+    background: rgba(74, 103, 65, 0.06);
+    color: var(--moss);
+    border: 1px solid rgba(74, 103, 65, 0.2);
+  }
+  .skill-pill.foundation-color:hover {
+    background: rgba(74, 103, 65, 0.12);
+    border-color: var(--moss);
+  }
+  .skill-pill.sage-color {
+    background: rgba(138, 154, 126, 0.08);
+    color: var(--sage);
+    border: 1px solid rgba(138, 154, 126, 0.25);
+  }
+  .skill-pill.sage-color:hover {
+    background: rgba(138, 154, 126, 0.15);
+    border-color: var(--sage);
+  }
+  .sp-pct {
+    font-weight: 600;
+    opacity: 0.8;
+  }
+
+  /* skill tree - detailed breakdown */
+  .skill-tree {
+    margin-top: 2.5rem;
+  }
+  .skill-category {
+    margin-bottom: 3rem;
+  }
+  .skill-category:last-child {
+    margin-bottom: 0;
+  }
+  .cat-title {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .cat-subtitle {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--ink-light);
+    margin-bottom: 1rem;
+  }
+  .cat-branch {
+    margin-bottom: 1.5rem;
+    padding: 1.2rem;
+    background: var(--white);
+    border-left: 3px solid var(--sepia);
+    transition: all 0.2s ease;
+  }
+  .cat-branch:hover {
+    border-left-color: var(--signal);
+    background: rgba(255, 255, 255, 0.8);
+  }
+  .cat-branch-name {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+    display: inline-block;
+    margin-right: 0.8rem;
+  }
+  .cat-branch-pct {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--signal);
+    font-weight: 600;
+  }
+  .subcat-row {
+    margin-top: 0.8rem;
+  }
+
+  /* knowledge grid */
+  .knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .knowledge-card {
+    background: var(--white);
+    border: 1px solid var(--sepia);
+    padding: 1.8rem;
+    transition: all 0.2s ease;
+  }
+  .knowledge-card:hover {
+    border-color: var(--sage);
+    box-shadow: 0 6px 24px rgba(42, 36, 25, 0.08);
+    transform: translateY(-3px);
+  }
+  .knowledge-card-title {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+  .knowledge-card-pct {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--sage);
+    font-weight: 600;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  /* --- SALARY TABLE --- */
+  .salary-table-wrap { overflow-x: auto; }
+  .salary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .salary-table thead th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: var(--signal);
+    padding: 1rem 1.2rem;
+    text-align: left;
+    border-bottom: 2px solid var(--sepia);
+    white-space: nowrap;
+  }
+  .salary-table tbody td {
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid rgba(212, 196, 168, 0.4);
+    vertical-align: middle;
+  }
+  .salary-table tbody tr:hover { background: var(--signal-light); }
+  .salary-table .city { font-weight: 600; }
+  .salary-table .count {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-light);
+  }
+  .salary-bar-cell { position: relative; min-width: 200px; }
+  .salary-bar-track {
+    height: 8px;
+    background: rgba(212, 196, 168, 0.3);
+    position: relative;
+    margin-top: 0.3rem;
+  }
+  .salary-bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--signal), var(--moss));
+    position: absolute;
+    left: var(--bar-left);
+    width: var(--bar-width);
+    transition: width 0.6s ease;
+  }
+  .salary-bar-median {
+    position: absolute;
+    top: -3px;
+    width: 3px;
+    height: 14px;
+    background: var(--rust);
+    left: var(--median-pos);
+  }
+  .salary-range-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-light);
+    margin-top: 0.3rem;
+  }
+  .salary-median-val {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--ink);
+  }
+
+  /* --- COMPANY CLASS BARS --- */
+  .class-bar-row {
+    display: grid;
+    grid-template-columns: 160px 1fr 50px;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+  }
+  .class-bar-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--ink);
+    text-align: right;
+    font-weight: 500;
+  }
+  .class-bar-track {
+    height: 24px;
+    background: rgba(212, 196, 168, 0.2);
+    position: relative;
+  }
+  .class-bar-fill {
+    height: 100%;
+    background: var(--signal);
+    transition: width 0.8s ease;
+  }
+  .class-bar-pct {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-light);
+    font-weight: 600;
+  }
+
+  /* --- TOP COMPANIES --- */
+  .city-companies-block {
+    margin-bottom: 2.5rem;
+  }
+  .city-companies-block:last-child {
+    margin-bottom: 0;
+  }
+  .city-heading {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--sepia);
+  }
+  .companies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .company-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .company-rank {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 700;
+    font-size: 1.6rem;
+    color: var(--sepia);
+    min-width: 35px;
+    text-align: center;
+  }
+  .company-info { flex: 1; }
+  .company-name {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .company-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--ink-light);
+    letter-spacing: 1px;
+  }
+  .company-levels {
+    display: flex;
+    gap: 0.3rem;
+    margin-top: 0.3rem;
+    flex-wrap: wrap;
+  }
+  .company-level-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--sepia);
+    color: var(--ink-light);
+  }
+  .company-level-tag.has-junior {
+    border-color: var(--moss);
+    color: var(--moss);
+    font-weight: 600;
+  }
+
+  /* --- INDUSTRY SPREAD --- */
+  .industry-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .industry-item {
+    padding: 1.2rem 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--sepia);
+    transition: all 0.2s ease;
+  }
+  .industry-item:hover {
+    border-color: var(--signal);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(42, 36, 25, 0.08);
+  }
+  .industry-name {
+    font-family: 'Crimson Pro', serif;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .industry-bar {
+    height: 4px;
+    background: rgba(212, 196, 168, 0.3);
+    margin: 0.5rem 0;
+  }
+  .industry-bar-fill {
+    height: 100%;
+    background: var(--signal);
+    transition: width 0.5s ease;
+  }
+  .industry-pct {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--ink-light);
+    font-weight: 600;
+  }
+
+  /* --- ANIMATIONS & REVEAL --- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* --- FOOTER --- */
+  .site-footer {
+    text-align: center;
+    padding: 4rem 3rem;
+    border-top: 1px solid var(--sepia);
+    margin-top: 4rem;
+  }
+  .site-footer p {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-light);
+    letter-spacing: 1px;
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 1099px) {
+    .anatomy-container {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .anatomy-prose-col {
+      position: static;
+    }
+  }
+  @media (max-width: 899px) {
+    .site-header { padding: 1rem 1.5rem; }
+    .site-header.scrolled { padding: 0.6rem 1.5rem; }
+    .hero { padding: 3rem 1.5rem 2rem; }
+    .section { padding: 3rem 1.5rem; }
+    .card { padding: 1.8rem; }
+    .class-bar-row { grid-template-columns: 120px 1fr 40px; }
+    .class-bar-label { font-size: 0.6rem; }
+  }
+  @media (max-width: 599px) {
+    .site-header { padding: 1rem; flex-direction: column; gap: 0.5rem; }
+    .hero { padding: 2rem 1rem; }
+    .section { padding: 2rem 1rem; }
+    .card { padding: 1.5rem; }
+    .companies-grid { grid-template-columns: 1fr; }
+    .industry-grid { grid-template-columns: 1fr 1fr; }
+    .seniority-btn { font-size: 0.65rem; padding: 0.5rem 0.8rem; }
+    .class-bar-row { grid-template-columns: 100px 1fr 40px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    * { transition-duration: 0s !important; animation-duration: 0s !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="siteHeader">
+  <span class="site-title">ingrid<span class="dot">.</span>fyi</span>
+  <span class="breadcrumb">
+    Profiles / Frontend Development
+  </span>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="section-label">Profile Intelligence</span>
+  <h1>Frontend Development</h1>
+  <p class="hero-description">
+    A data-driven field guide to the Frontend Development career path in India. Derived from the systematic classification of job postings across seniority levels, cities, and company types.
+  </p>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- I. SKILL ANATOMY (REPLACED SECTION) -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="skills">
+  <span class="section-label reveal">I. Skill Anatomy</span>
+  <h2 class="reveal">The Complete Skill Landscape</h2>
+  
+  <div class="anatomy-container reveal">
+    <div class="anatomy-prose-col">
+      <div class="prose">
+        <p>
+          Every frontend role is built on four layers: the <strong>core framework</strong> you work in daily, the <strong>foundation</strong> skills that are universally expected, the <strong>auxiliary</strong> technologies that expand your reach, and the <strong>professional knowledge</strong> that shapes how you work. This breakdown shows you exactly what employers look for — not what bootcamps sell, but what job postings actually demand.
+        </p>
+      </div>
+    </div>
+
+    <div class="anatomy-diagram-col">
+      <div class="anatomy-diagram">
+        <!-- CORE LAYER -->
+        <div class="anatomy-ring" data-target="core">
+          <span class="anatomy-ring-label label-core">Core Layer • 61% mention</span>
+          <h3>Framework Specialization</h3>
+          <p style="color: var(--ink-light); margin-bottom: 1rem; font-size: 0.95rem;">
+            Your primary technology identity. Most roles expect depth in one framework, though senior positions increasingly value multi-framework fluency.
+          </p>
+          <div class="core-bar-container">
+            <div class="core-bar-segment" style="flex: 45; background: var(--react);">
+              <span class="seg-label">REACT 45%</span>
+            </div>
+            <div class="core-bar-segment" style="flex: 10; background: var(--angular);">
+              <span class="seg-label">ANGULAR 10%</span>
+            </div>
+            <div class="core-bar-segment" style="flex: 4; background: var(--vue);">
+              <span class="seg-label">VUE 4%</span>
+            </div>
+            <div class="core-bar-segment" style="flex: 5; background: var(--multi);">
+              <span class="seg-label">MULTI 5%</span>
+            </div>
+            <div class="core-bar-segment" style="flex: 2; background: var(--agnostic);">
+              <span class="seg-label">AGNOSTIC 2%</span>
+            </div>
+          </div>
+          <div class="core-legend">
+            <div class="core-legend-item">
+              <span class="core-legend-dot" style="background: var(--react);"></span>
+              <span>React — Dominant across all company types</span>
+            </div>
+            <div class="core-legend-item">
+              <span class="core-legend-dot" style="background: var(--angular);"></span>
+              <span>Angular — Strong in enterprise & MNCs</span>
+            </div>
+            <div class="core-legend-item">
+              <span class="core-legend-dot" style="background: var(--vue);"></span>
+              <span>Vue — Growing in startups & product companies</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOUNDATION LAYER -->
+        <div class="anatomy-ring" data-target="foundation">
+          <span class="anatomy-ring-label label-foundation">Foundation Layer • 97% mention</span>
+          <h3>Universal Frontend Skills</h3>
+          <p style="color: var(--ink-light); margin-bottom: 0.5rem; font-size: 0.95rem;">
+            The non-negotiables. These appear in virtually every frontend posting regardless of framework choice.
+          </p>
+          <div class="aux-tags-row">
+            <span class="aux-tag">HTML (82%)</span>
+            <span class="aux-tag">CSS (79%)</span>
+            <span class="aux-tag">JavaScript (79%)</span>
+            <span class="aux-tag">TypeScript (60%)</span>
+            <span class="aux-tag">Git (54%)</span>
+            <span class="aux-tag">Webpack (33%)</span>
+            <span class="aux-tag">Jest (28%)</span>
+            <span class="aux-tag">npm (20%)</span>
+          </div>
+        </div>
+
+        <!-- AUXILIARY LAYER -->
+        <div class="anatomy-ring" data-target="auxiliary">
+          <span class="anatomy-ring-label label-aux">Auxiliary Layer • 73% mention</span>
+          <h3>Complementary Technologies</h3>
+          <p style="color: var(--ink-light); margin-bottom: 0.5rem; font-size: 0.95rem;">
+            Skills that expand your capability set. Not always required, but frequently expected at mid-level and above.
+          </p>
+          <div class="aux-tags-row">
+            <span class="aux-tag">Node.js (31%)</span>
+            <span class="aux-tag">AWS (24%)</span>
+            <span class="aux-tag">Sass (21%)</span>
+            <span class="aux-tag">Redux (20%)</span>
+            <span class="aux-tag">React Native (18%)</span>
+            <span class="aux-tag">Azure (13%)</span>
+            <span class="aux-tag">Python (13%)</span>
+            <span class="aux-tag">Docker (12%)</span>
+            <span class="aux-tag">Tailwind (11%)</span>
+          </div>
+        </div>
+
+        <!-- KNOWLEDGE LAYER -->
+        <div class="anatomy-ring" data-target="knowledge">
+          <span class="anatomy-ring-label label-knowledge">Knowledge Layer</span>
+          <h3>Professional Practices</h3>
+          <p style="color: var(--ink-light); margin-bottom: 0.5rem; font-size: 0.95rem;">
+            The invisible requirements: performance optimization, testing discipline, architectural thinking, and working knowledge of professional processes.
+          </p>
+          <div class="aux-tags-row">
+            <span class="aux-tag">Responsive Design (33%)</span>
+            <span class="aux-tag">Problem Solving (42%)</span>
+            <span class="aux-tag">Agile (37%)</span>
+            <span class="aux-tag">Code Reviews (27%)</span>
+            <span class="aux-tag">CI/CD (26%)</span>
+            <span class="aux-tag">REST APIs (21%)</span>
+            <span class="aux-tag">UX Design (17%)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- CORE LAYER DETAIL -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="core">
+  <span class="section-label reveal">Core Technologies — Framework Deep Dive</span>
+  <h2 class="reveal">What Framework Expertise Actually Means</h2>
+  <div class="prose reveal">
+    <p>
+      React dominates at 45% of all postings, but Angular holds strong in enterprise contexts at 10%, and Vue is gaining ground at 4%. Increasingly, senior roles expect multi-framework capability — the ability to move between React, Angular, and Vue as business needs evolve.
+    </p>
+  </div>
+
+  <div class="skill-tree reveal">
+    <div class="skill-category">
+      <div class="cat-title">React Ecosystem</div>
+      <span class="cat-subtitle">45% of postings · Dominant across startups & product companies</span>
+      
+      <div class="cat-branch">
+        <span class="cat-branch-name">Core React</span><span class="cat-branch-pct">45%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill core-color">React <span class="sp-pct">45%</span></span>
+            <span class="skill-pill core-color">React Hooks <span class="sp-pct">8%</span></span>
+            <span class="skill-pill core-color">Context API <span class="sp-pct">3%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-branch">
+        <span class="cat-branch-name">React Frameworks</span><span class="cat-branch-pct">14%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill core-color">Next.js <span class="sp-pct">14%</span></span>
+            <span class="skill-pill core-color">Gatsby <span class="sp-pct">1%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-branch">
+        <span class="cat-branch-name">State Management</span><span class="cat-branch-pct">20%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill core-color">Redux <span class="sp-pct">20%</span></span>
+            <span class="skill-pill core-color">Redux Toolkit <span class="sp-pct">3%</span></span>
+            <span class="skill-pill core-color">MobX <span class="sp-pct">2%</span></span>
+            <span class="skill-pill core-color">Zustand <span class="sp-pct">1%</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="cat-title">Angular Ecosystem</div>
+      <span class="cat-subtitle">10% of postings · Strong in enterprise & MNCs</span>
+      
+      <div class="cat-branch">
+        <span class="cat-branch-name">Core Angular</span><span class="cat-branch-pct">10%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill aux-color">Angular <span class="sp-pct">10%</span></span>
+            <span class="skill-pill aux-color">AngularJS <span class="sp-pct">3%</span></span>
+            <span class="skill-pill aux-color">RxJS <span class="sp-pct">5%</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="cat-title">Vue Ecosystem</div>
+      <span class="cat-subtitle">4% of postings · Growing in startups</span>
+      
+      <div class="cat-branch">
+        <span class="cat-branch-name">Core Vue</span><span class="cat-branch-pct">4%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill foundation-color">Vue.js <span class="sp-pct">4%</span></span>
+            <span class="skill-pill foundation-color">Vuex <span class="sp-pct">1%</span></span>
+            <span class="skill-pill foundation-color">Nuxt.js <span class="sp-pct">1%</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="cat-title">Other Frameworks</div>
+      <span class="cat-subtitle">2% of postings</span>
+      
+      <div class="cat-branch">
+        <span class="cat-branch-name">Alternative Frameworks</span><span class="cat-branch-pct">2%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill aux-color">Svelte <span class="sp-pct">1%</span></span>
+            <span class="skill-pill aux-color">Backbone.js <span class="sp-pct">1%</span></span>
+            <span class="skill-pill aux-color">Ember.js <span class="sp-pct">1%</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- FOUNDATION LAYER DETAIL -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="foundation">
+  <span class="section-label reveal">Foundation Technologies — The Universals</span>
+  <h2 class="reveal">Skills Expected Across All Roles</h2>
+  <div class="prose reveal">
+    <p>
+      These are the skills that transcend framework choice. HTML, CSS, and JavaScript fundamentals appear in 79-82% of postings. TypeScript has become nearly mandatory at 60%. Version control (Git) is assumed at 54%. Build tooling (Webpack, npm) and testing (Jest, Cypress) round out the foundation.
+    </p>
+  </div>
+
+  <div class="skill-tree reveal">
+    <div class="skill-category">
+      <div class="cat-title">Web Fundamentals</div>
+      <span class="cat-subtitle">97% of postings</span>
+      
+      <div class="cat-branch">
+        <span class="cat-branch-name">Core Languages</span><span class="cat-branch-pct">82%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill foundation-color">HTML <span class="sp-pct">82%</span></span>
+            <span class="skill-pill foundation-color">HTML5 <span class="sp-pct">31%</span></span>
+            <span class="skill-pill foundation-color">CSS <span class="sp-pct">79%</span></span>
+            <span class="skill-pill foundation-color">CSS3 <span class="sp-pct">27%</span></span>
+            <span class="skill-pill foundation-color">JavaScript <span class="sp-pct">79%</span></span>
+            <span class="skill-pill foundation-color">ES6+ <span class="sp-pct">18%</span></span>
+            <span class="skill-pill foundation-color">TypeScript <span class="sp-pct">60%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-branch">
+        <span class="cat-branch-name">Browser APIs & Standards</span><span class="cat-branch-pct">8%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill foundation-color">DOM <span class="sp-pct">6%</span></span>
+            <span class="skill-pill foundation-color">Web APIs <span class="sp-pct">3%</span></span>
+            <span class="skill-pill foundation-color">Service Workers <span class="sp-pct">1%</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="cat-title">Build & Development Tools</div>
+      <span class="cat-subtitle">69% of postings</span>
+      
+      <div class="cat-branch">
+        <span class="cat-branch-name">Build Tools</span><span class="cat-branch-pct">46%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill foundation-color">Webpack <span class="sp-pct">33%</span></span>
+            <span class="skill-pill foundation-color">npm <span class="sp-pct">20%</span></span>
+            <span class="skill-pill foundation-color">Babel <span class="sp-pct">7%</span></span>
+            <span class="skill-pill foundation-color">Vite <span class="sp-pct">4%</span></span>
+            <span class="skill-pill foundation-color">Yarn <span class="sp-pct">4%</span></span>
+            <span class="skill-pill foundation-color">Parcel <span class="sp-pct">1%</span></span>
+            <span class="skill-pill foundation-color">esbuild <span class="sp-pct">1%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-branch">
+        <span class="cat-branch-name">Version Control</span><span class="cat-branch-pct">55%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill foundation-color">Git <span class="sp-pct">54%</span></span>
+            <span class="skill-pill foundation-color">GitHub <span class="sp-pct">12%</span></span>
+            <span class="skill-pill foundation-color">GitLab <span class="sp-pct">3%</span></span>
+            <span class="skill-pill foundation-color">Bitbucket <span class="sp-pct">2%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-branch">
+        <span class="cat-branch-name">Development Environment</span><span class="cat-branch-pct">5%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill foundation-color">VS Code <span class="sp-pct">5%</span></span>
+            <span class="skill-pill foundation-color">Chrome DevTools <span class="sp-pct">2%</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="cat-title">Frontend Testing</div>
+      <span class="cat-subtitle">40% of postings</span>
+      
+      <div class="cat-branch">
+        <span class="cat-branch-name">Testing Frameworks</span><span class="cat-branch-pct">40%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill foundation-color">Jest <span class="sp-pct">28%</span></span>
+            <span class="skill-pill foundation-color">Cypress <span class="sp-pct">8%</span></span>
+            <span class="skill-pill foundation-color">Selenium <span class="sp-pct">6%</span></span>
+            <span class="skill-pill foundation-color">Mocha <span class="sp-pct">4%</span></span>
+            <span class="skill-pill foundation-color">Jasmine <span class="sp-pct">3%</span></span>
+            <span class="skill-pill foundation-color">React Testing Library <span class="sp-pct">3%</span></span>
+            <span class="skill-pill foundation-color">Playwright <span class="sp-pct">3%</span></span>
+            <span class="skill-pill foundation-color">Enzyme <span class="sp-pct">2%</span></span>
+            <span class="skill-pill foundation-color">Puppeteer <span class="sp-pct">2%</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- AUXILIARY LAYER DETAIL -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="auxiliary">
+  <span class="section-label reveal">Auxiliary Technologies — Capability Expansion</span>
+  <h2 class="reveal">Skills That Multiply Your Value</h2>
+  <div class="prose reveal">
+    <p>
+      The auxiliary layer is where frontend developers differentiate themselves. Backend exposure (Node.js 31%, Python 13%, Java 12%), cloud platforms (AWS 24%, Azure 13%, GCP 6%), mobile development (React Native 18%), styling libraries (Sass 21%, Tailwind 11%), and DevOps tools (Docker 12%, Kubernetes 7%) all appear frequently enough to matter — but selectively enough that mastering a few gives you leverage.
+    </p>
+  </div>
+
+  <div class="skill-tree reveal">
+    <div class="skill-category">
+      <div class="cat-title">Backend Exposure</div>
+      <span class="cat-subtitle">48% of postings</span>
+      
+      <div class="cat-branch">
+        <span class="cat-branch-name">Backend Languages & Frameworks</span><span class="cat-branch-pct">48%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill aux-color">Node.js <span class="sp-pct">31%</span></span>
+            <span class="skill-pill aux-color">Python <span class="sp-pct">13%</span></span>
+            <span class="skill-pill aux-color">Java <span class="sp-pct">12%</span></span>
+            <span class="skill-pill aux-color">Express.js <span class="sp-pct">9%</span></span>
+            <span class="skill-pill aux-color">PHP <span class="sp-pct">4%</span></span>
+            <span class="skill-pill aux-color">Spring Boot <span class="sp-pct">4%</span></span>
+            <span class="skill-pill aux-color">.NET <span class="sp-pct">3%</span></span>
+            <span class="skill-pill aux-color">Go <span class="sp-pct">2%</span></span>
+            <span class="skill-pill aux-color">Ruby <span class="sp-pct">2%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-branch">
+        <span class="cat-branch-name">Databases</span><span class="cat-branch-pct">24%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill aux-color">MongoDB <span class="sp-pct">11%</span></span>
+            <span class="skill-pill aux-color">SQL <span class="sp-pct">9%</span></span>
+            <span class="skill-pill aux-color">PostgreSQL <span class="sp-pct">8%</span></span>
+            <span class="skill-pill aux-color">MySQL <span class="sp-pct">7%</span></span>
+            <span class="skill-pill aux-color">Redis <span class="sp-pct">5%</span></span>
+            <span class="skill-pill aux-color">NoSQL <span class="sp-pct">2%</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="cat-title">Styling & UI Libraries</div>
+      <span class="cat-subtitle">51% of postings</span>
+      
+      <div class="cat-branch">
+        <span class="cat-branch-name">CSS Preprocessors & Frameworks</span><span class="cat-branch-pct">41%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill aux-color">Sass/SCSS <span class="sp-pct">21%</span></span>
+            <span class="skill-pill aux-color">Tailwind CSS <span class="sp-pct">11%</span></span>
+            <span class="skill-pill aux-color">Bootstrap <span class="sp-pct">9%</span></span>
+            <span class="skill-pill aux-color">Material-UI <span class="sp-pct">8%</span></span>
+            <span class="skill-pill aux-color">Less <span class="sp-pct">2%</span></span>
+            <span class="skill-pill aux-color">Styled Components <span class="sp-pct">2%</span></span>
+            <span class="skill-pill aux-color">CSS Modules <span class="sp-pct">1%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-branch">
+        <span class="cat-branch-name">UI Component Libraries</span><span class="cat-branch-pct">18%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill aux-color">Material-UI <span class="sp-pct">8%</span></span>
+            <span class="skill-pill aux-color">Ant Design <span class="sp-pct">6%</span></span>
+            <span class="skill-pill aux-color">Chakra UI <span class="sp-pct">2%</span></span>
+            <span class="skill-pill aux-color">Semantic UI <span class="sp-pct">2%</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="cat-title">Cloud & DevOps</div>
+      <span class="cat-subtitle">50% of postings</span>
+      
+      <div class="cat-branch">
+        <span class="cat-branch-name">Cloud Platforms</span><span class="cat-branch-pct">36%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill aux-color">AWS <span class="sp-pct">24%</span></span>
+            <span class="skill-pill aux-color">Azure <span class="sp-pct">13%</span></span>
+            <span class="skill-pill aux-color">GCP <span class="sp-pct">6%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-branch">
+        <span class="cat-branch-name">Containerization & Orchestration</span><span class="cat-branch-pct">19%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill aux-color">Docker <span class="sp-pct">12%</span></span>
+            <span class="skill-pill aux-color">Kubernetes <span class="sp-pct">7%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-branch">
+        <span class="cat-branch-name">CI/CD Tools</span><span class="cat-branch-pct">16%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill aux-color">Jenkins <span class="sp-pct">10%</span></span>
+            <span class="skill-pill aux-color">GitHub Actions <span class="sp-pct">4%</span></span>
+            <span class="skill-pill aux-color">GitLab CI <span class="sp-pct">2%</span></span>
+            <span class="skill-pill aux-color">CircleCI <span class="sp-pct">2%</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-category">
+      <div class="cat-title">Mobile & Cross-Platform</div>
+      <span class="cat-subtitle">32% of postings</span>
+      
+      <div class="cat-branch">
+        <span class="cat-branch-name">Mobile Development</span><span class="cat-branch-pct">30%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill aux-color">React Native <span class="sp-pct">18%</span></span>
+            <span class="skill-pill aux-color">Flutter <span class="sp-pct">5%</span></span>
+            <span class="skill-pill aux-color">Ionic <span class="sp-pct">3%</span></span>
+            <span class="skill-pill aux-color">Cordova <span class="sp-pct">2%</span></span>
+            <span class="skill-pill aux-color">Xamarin <span class="sp-pct">2%</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-branch">
+        <span class="cat-branch-name">Native Awareness</span><span class="cat-branch-pct">25%</span>
+        <div class="subcat-row">
+          <div class="skill-pills">
+            <span class="skill-pill aux-color">iOS <span class="sp-pct">25%</span></span>
+            <span class="skill-pill aux-color">Android <span class="sp-pct">22%</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- KNOWLEDGE LAYER -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="knowledge">
+  <span class="section-label reveal">Professional Knowledge — Practices & Principles</span>
+  <h2 class="reveal">The Invisible Requirements</h2>
+  <div class="prose reveal">
+    <p>
+      These aren't tools you install or frameworks you import. They're the working knowledge employers assume you're building throughout your career — problem-solving instincts, architectural thinking, testing discipline, and the ability to work within professional processes. Listing them here because job postings rarely explain what they mean by "strong problem-solving skills" — but we can show you exactly what sits underneath.
+    </p>
+  </div>
+
+  <div class="knowledge-grid reveal">
+
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">Frontend Performance & Rendering</div>
+      <span class="knowledge-card-pct">48% of postings</span>
+      <div class="skill-pills">
+        <span class="skill-pill sage-color">Responsive Design <span class="sp-pct">33%</span></span>
+        <span class="skill-pill sage-color">State Management <span class="sp-pct">16%</span></span>
+        <span class="skill-pill sage-color">Frontend Performance <span class="sp-pct">16%</span></span>
+        <span class="skill-pill sage-color">Core Web Vitals <span class="sp-pct">5%</span></span>
+        <span class="skill-pill sage-color">SEO <span class="sp-pct">2%</span></span>
+      </div>
+    </div>
+
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">CS Fundamentals</div>
+      <span class="knowledge-card-pct">47% of postings</span>
+      <div class="skill-pills">
+        <span class="skill-pill sage-color">Problem Solving <span class="sp-pct">42%</span></span>
+        <span class="skill-pill sage-color">Data Structures <span class="sp-pct">8%</span></span>
+        <span class="skill-pill sage-color">Algorithms <span class="sp-pct">7%</span></span>
+        <span class="skill-pill sage-color">Complexity Analysis <span class="sp-pct">2%</span></span>
+      </div>
+    </div>
+
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">Agile & Process</div>
+      <span class="knowledge-card-pct">39% of postings</span>
+      <div class="skill-pills">
+        <span class="skill-pill sage-color">Agile <span class="sp-pct">37%</span></span>
+        <span class="skill-pill sage-color">Scrum <span class="sp-pct">7%</span></span>
+        <span class="skill-pill sage-color">XP <span class="sp-pct">1%</span></span>
+      </div>
+    </div>
+
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">UI/UX Practices</div>
+      <span class="knowledge-card-pct">34% of postings</span>
+      <div class="skill-pills">
+        <span class="skill-pill sage-color">Component Architecture <span class="sp-pct">17%</span></span>
+        <span class="skill-pill sage-color">UX Design <span class="sp-pct">17%</span></span>
+        <span class="skill-pill sage-color">UI Design <span class="sp-pct">13%</span></span>
+        <span class="skill-pill sage-color">Design Systems <span class="sp-pct">11%</span></span>
+        <span class="skill-pill sage-color">Wireframes <span class="sp-pct">2%</span></span>
+      </div>
+    </div>
+
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">Development Practices</div>
+      <span class="knowledge-card-pct">34% of postings</span>
+      <div class="skill-pills">
+        <span class="skill-pill sage-color">Code Reviews <span class="sp-pct">27%</span></span>
+        <span class="skill-pill sage-color">TDD <span class="sp-pct">6%</span></span>
+        <span class="skill-pill sage-color">Rapid Prototyping <span class="sp-pct">3%</span></span>
+        <span class="skill-pill sage-color">POC Development <span class="sp-pct">2%</span></span>
+      </div>
+    </div>
+
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">CI/CD Practices</div>
+      <span class="knowledge-card-pct">27% of postings</span>
+      <div class="skill-pills">
+        <span class="skill-pill sage-color">Continuous Integration <span class="sp-pct">26%</span></span>
+        <span class="skill-pill sage-color">Continuous Deployment <span class="sp-pct">24%</span></span>
+        <span class="skill-pill sage-color">Release Management <span class="sp-pct">2%</span></span>
+      </div>
+    </div>
+
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">API Knowledge</div>
+      <span class="knowledge-card-pct">25% of postings</span>
+      <div class="skill-pills">
+        <span class="skill-pill sage-color">REST <span class="sp-pct">21%</span></span>
+        <span class="skill-pill sage-color">API Integration <span class="sp-pct">10%</span></span>
+        <span class="skill-pill sage-color">GraphQL <span class="sp-pct">11%</span></span>
+        <span class="skill-pill sage-color">WebSockets <span class="sp-pct">2%</span></span>
+      </div>
+    </div>
+
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">Specialised Testing</div>
+      <span class="knowledge-card-pct">21% of postings</span>
+      <div class="skill-pills">
+        <span class="skill-pill sage-color">Cross-Browser <span class="sp-pct">17%</span></span>
+        <span class="skill-pill sage-color">Accessibility Testing <span class="sp-pct">6%</span></span>
+        <span class="skill-pill sage-color">Cross-Device <span class="sp-pct">1%</span></span>
+      </div>
+    </div>
+
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">Testing Levels</div>
+      <span class="knowledge-card-pct">16% of postings</span>
+      <div class="skill-pills">
+        <span class="skill-pill sage-color">Unit Testing <span class="sp-pct">15%</span></span>
+        <span class="skill-pill sage-color">Integration Testing <span class="sp-pct">7%</span></span>
+        <span class="skill-pill sage-color">E2E Testing <span class="sp-pct">4%</span></span>
+      </div>
+    </div>
+
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">Accessibility</div>
+      <span class="knowledge-card-pct">16% of postings</span>
+      <div class="skill-pills">
+        <span class="skill-pill sage-color">A11y Best Practices <span class="sp-pct">13%</span></span>
+        <span class="skill-pill sage-color">WCAG <span class="sp-pct">7%</span></span>
+      </div>
+    </div>
+
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">System Design</div>
+      <span class="knowledge-card-pct">14% of postings</span>
+      <div class="skill-pills">
+        <span class="skill-pill sage-color">System Design <span class="sp-pct">9%</span></span>
+        <span class="skill-pill sage-color">HLD <span class="sp-pct">5%</span></span>
+        <span class="skill-pill sage-color">LLD <span class="sp-pct">4%</span></span>
+        <span class="skill-pill sage-color">OOAD <span class="sp-pct">3%</span></span>
+      </div>
+    </div>
+
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">Frontend Architecture</div>
+      <span class="knowledge-card-pct">14% of postings</span>
+      <div class="skill-pills">
+        <span class="skill-pill sage-color">Micro Frontends <span class="sp-pct">11%</span></span>
+        <span class="skill-pill sage-color">SSR <span class="sp-pct">3%</span></span>
+        <span class="skill-pill sage-color">Redux / Flux <span class="sp-pct">3%</span></span>
+      </div>
+    </div>
+
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">Architecture Styles</div>
+      <span class="knowledge-card-pct">12% of postings</span>
+      <div class="skill-pills">
+        <span class="skill-pill sage-color">Microservices <span class="sp-pct">7%</span></span>
+        <span class="skill-pill sage-color">Cloud-Native <span class="sp-pct">2%</span></span>
+        <span class="skill-pill sage-color">SOA <span class="sp-pct">1%</span></span>
+      </div>
+    </div>
+
+    <div class="knowledge-card">
+      <div class="knowledge-card-title">AI & Emerging Tech</div>
+      <span class="knowledge-card-pct">9% of postings</span>
+      <div class="skill-pills">
+        <span class="skill-pill sage-color">AI / ML awareness <span class="sp-pct">3%</span></span>
+        <span class="skill-pill sage-color">AI Tools <span class="sp-pct">3%</span></span>
+        <span class="skill-pill sage-color">GenAI <span class="sp-pct">2%</span></span>
+        <span class="skill-pill sage-color">LLMs <span class="sp-pct">2%</span></span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- II. COMPENSATION (UNCHANGED) -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="salary">
+  <span class="section-label reveal">II. Compensation</span>
+  <h2 class="reveal">Salary Ranges by Seniority &amp; City</h2>
+  <p class="section-intro reveal">
+    Estimated annual compensation in lakhs per annum. The bar shows the range, the marker indicates median. Only city-seniority combinations with sufficient data are shown.
+  </p>
+
+  <div class="seniority-nav reveal" id="salaryNav">
+    <button class="seniority-btn" data-level="entry">Entry</button>
+    <button class="seniority-btn active" data-level="junior">Junior</button>
+    <button class="seniority-btn" data-level="mid">Mid</button>
+    <button class="seniority-btn" data-level="senior">Senior</button>
+    <button class="seniority-btn" data-level="staff">Staff</button>
+  </div>
+
+  <div id="salaryDisplay" class="salary-table-wrap reveal"></div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- III. EMPLOYER TAXONOMY (UNCHANGED) -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="companyClass">
+  <span class="section-label reveal">III. Employer Taxonomy</span>
+  <h2 class="reveal">Company Classes by Hiring Volume</h2>
+  <p class="section-intro reveal">
+    Where the demand lives. Company types ranked by their share of postings at each seniority level — showing which ecosystem to target at each career stage.
+  </p>
+
+  <div class="seniority-nav reveal" id="classNav">
+    <button class="seniority-btn" data-level="entry">Entry</button>
+    <button class="seniority-btn active" data-level="junior">Junior</button>
+    <button class="seniority-btn" data-level="mid">Mid</button>
+    <button class="seniority-btn" data-level="senior">Senior</button>
+    <button class="seniority-btn" data-level="staff">Staff</button>
+  </div>
+
+  <div id="classDisplay" class="reveal"></div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- IV. TOP COMPANIES (UNCHANGED) -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="companies">
+  <span class="section-label reveal">IV. Top Employers</span>
+  <h2 class="reveal">Companies Hiring by City</h2>
+  <p class="section-intro reveal">
+    The largest sources of demand for frontend talent, segmented by metro. Postings aggregated by company and ranked by volume.
+  </p>
+  <div id="companiesGrid" class="reveal"></div>
+</section>
+
+<div class="deco-line"></div>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!-- V. INDUSTRY SPREAD (UNCHANGED) -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="industries">
+  <span class="section-label reveal">V. Industry Distribution</span>
+  <h2 class="reveal">Sectors Demanding Frontend Talent</h2>
+  <p class="section-intro reveal">
+    Frontend development spans every sector, but demand clusters heavily in a few key industries.
+  </p>
+  <div id="industryGrid" class="industry-grid reveal"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="deco-line"></div>
+  <p>Data derived from 522 postings · Last updated January 2026</p>
+  <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+</footer>
+
+<script>
+// ==============================
+// DATA
+// ==============================
+
+const SALARY_DATA = {
+  entry: [],
+  junior: [{city:"Bangalore",n:2,min:10,max:50,median:27.0,avg:27.0},{city:"Delhi NCR",n:1,min:5,max:10,median:7.0,avg:7.0},{city:"Hyderabad",n:1,min:14,max:32,median:22.0,avg:22.0}],
+  mid: [{city:"Bangalore",n:49,min:10,max:60,median:32.0,avg:31.9},{city:"Hyderabad",n:26,min:9,max:72,median:29.0,avg:33.7},{city:"Pune",n:23,min:9,max:36,median:29.0,avg:26.4},{city:"Chennai",n:21,min:8,max:34,median:28.0,avg:26.0},{city:"Delhi NCR",n:15,min:10,max:57,median:31.0,avg:29.7},{city:"Mumbai Region",n:6,min:9,max:50,median:29.0,avg:25.2},{city:"Kolkata",n:1,min:19,max:30,median:24.0,avg:24.0}],
+  senior: [{city:"Bangalore",n:12,min:20,max:90,median:58.0,avg:53.8},{city:"Chennai",n:5,min:17,max:60,median:49.0,avg:39.2},{city:"Delhi NCR",n:4,min:19,max:86,median:62.0,avg:55.2},{city:"Hyderabad",n:4,min:18,max:117,median:38.5,avg:49.5},{city:"Pune",n:3,min:18,max:63,median:27.0,avg:35.3},{city:"Mumbai Region",n:2,min:18,max:36,median:27.0,avg:27.0}],
+  staff: [{city:"Bangalore",n:7,min:40,max:250,median:80.0,avg:87.9},{city:"Hyderabad",n:1,min:36,max:54,median:45.0,avg:45.0}]
+};
+
+const CLASS_DATA = {
+  entry: [],
+  junior: [{cls:"MAANG",pct:25.0},{cls:"MNC_NONTECH",pct:25.0},{cls:"GCC",pct:25.0},{cls:"ESTABLISHED_SME",pct:25.0},{cls:"STARTUP_EARLY",pct:25.0}],
+  mid: [{cls:"MNC_NONTECH",pct:74.5},{cls:"ESTABLISHED_SME",pct:8.5},{cls:"UNICORN",pct:2.8},{cls:"WITCH",pct:2.8},{cls:"GCC",pct:2.8},{cls:"MAANG",pct:2.8},{cls:"MNC_TECH",pct:2.8},{cls:"SOONICORN",pct:2.1},{cls:"STARTUP_FUNDED",pct:1.4},{cls:"IN_PRODUCT_L",pct:1.4},{cls:"LALA",pct:0.7}],
+  senior: [{cls:"ESTABLISHED_SME",pct:33.3},{cls:"MNC_NONTECH",pct:23.3},{cls:"UNICORN",pct:13.3},{cls:"MNC_TECH",pct:13.3},{cls:"IN_PRODUCT_L",pct:10.0},{cls:"MAANG",pct:3.3},{cls:"WITCH",pct:3.3}],
+  staff: [{cls:"UNICORN",pct:37.5},{cls:"ESTABLISHED_SME",pct:37.5},{cls:"MNC_TECH",pct:12.5},{cls:"T1_GLOBAL",pct:12.5}]
+};
+
+const COMPANIES = {
+  "Bangalore": [{name:"Accenture in India",postings:34,levels:["MID","SENIOR"]},{name:"Rippling",postings:4,levels:["MID","STAFF"]},{name:"UiPath",postings:4,levels:["MID","SENIOR","STAFF"]},{name:"Agoda",postings:4,levels:["SENIOR","STAFF"]},{name:"GE HealthCare",postings:4,levels:["MID","SENIOR"]},{name:"Tata Consultancy Services",postings:3,levels:["MID"]},{name:"Zscaler",postings:2,levels:["SENIOR"]},{name:"ALTEN India",postings:2,levels:["SENIOR"]},{name:"Bajaj Finserv",postings:2,levels:["MID"]},{name:"MakeMyTrip",postings:2,levels:["MID","SENIOR"]},{name:"Microsoft",postings:1,levels:["JUNIOR"]},{name:"NatWest Group",postings:1,levels:["MID"]},{name:"Blue Yonder",postings:1,levels:["STAFF"]},{name:"Ivanti",postings:1,levels:["MID"]},{name:"Airbnb",postings:1,levels:["STAFF"]},{name:"Spotnana",postings:1,levels:["MID"]},{name:"Cobalt",postings:1,levels:["JUNIOR"]},{name:"Securonix",postings:1,levels:["MID"]},{name:"Trellix",postings:1,levels:["MID"]}],
+  "Chennai": [{name:"Accenture in India",postings:14,levels:["MID","SENIOR"]},{name:"NatWest Group",postings:5,levels:["MID","SENIOR"]},{name:"Agoda",postings:2,levels:["MID","SENIOR"]},{name:"Anthology Inc",postings:2,levels:["MID"]},{name:"Superfans.io",postings:1,levels:["MID"]},{name:"Comcast",postings:1,levels:["MID"]},{name:"Tata Consultancy Services",postings:1,levels:["SENIOR"]}],
+  "Delhi NCR": [{name:"Accenture in India",postings:9,levels:["MID"]},{name:"MakeMyTrip",postings:3,levels:["MID","SENIOR"]},{name:"SynapseIndia (Events)",postings:2,levels:["JUNIOR","MID"]},{name:"WSP in India",postings:2,levels:["MID"]},{name:"NatWest Group",postings:1,levels:["MID"]},{name:"Leena AI",postings:1,levels:["MID"]},{name:"Cyberobotix",postings:1,levels:["SENIOR"]},{name:"PW (PhysicsWallah)",postings:1,levels:["SENIOR"]}],
+  "Hyderabad": [{name:"Accenture in India",postings:18,levels:["MID"]},{name:"Microsoft",postings:5,levels:["MID","SENIOR"]},{name:"JPMorganChase",postings:4,levels:["JUNIOR","MID"]},{name:"Agoda",postings:3,levels:["SENIOR","STAFF"]},{name:"Tata Consultancy Services",postings:1,levels:["MID"]},{name:"Blue Yonder",postings:1,levels:["SENIOR"]}],
+  "Kolkata": [{name:"Accenture in India",postings:1,levels:["MID"]}],
+  "Mumbai Region": [{name:"Agoda",postings:3,levels:["MID","SENIOR"]},{name:"Accenture in India",postings:3,levels:["MID"]},{name:"JPMorganChase",postings:1,levels:["MID"]},{name:"UNIDEL",postings:1,levels:["MID"]}],
+  "Pune": [{name:"Accenture in India",postings:19,levels:["MID","SENIOR"]},{name:"Agoda",postings:3,levels:["MID","SENIOR"]},{name:"Bajaj Finserv",postings:3,levels:["MID"]},{name:"Equifax",postings:1,levels:["MID"]}]
+};
+
+const INDUSTRIES = [
+  {name:"It Consulting Services",pct:60.1},
+  {name:"Saas",pct:12.6},
+  {name:"Travel Hospitality Tech",pct:12.0},
+  {name:"Banking Traditional Finance",pct:9.3},
+  {name:"Cloud Infrastructure",pct:3.3},
+  {name:"Hr Tech",pct:2.7},
+  {name:"Ai Ml Platforms",pct:2.7},
+  {name:"Cybersecurity",pct:2.7},
+  {name:"Wealth Management Wealthtech",pct:2.7},
+  {name:"Insurance Insurtech",pct:2.7},
+  {name:"Healthtech Healthcare",pct:2.2},
+  {name:"Hardware Semiconductors",pct:2.2},
+  {name:"Staffing Outsourcing",pct:1.6},
+  {name:"Edtech",pct:1.6},
+  {name:"Network Security Infrastructure",pct:1.1},
+  {name:"Data Analytics Platforms",pct:1.1},
+  {name:"Fintech",pct:1.1},
+  {name:"Logistics Supply Chain",pct:1.1},
+  {name:"Industrial Manufacturing",pct:1.1},
+  {name:"Iot Embedded Systems",pct:0.5},
+  {name:"Ecommerce Marketplaces",pct:0.5},
+  {name:"Telecom",pct:0.5},
+  {name:"Media Publishing",pct:0.5},
+  {name:"Developer Tools Devops",pct:0.5}
+];
+
+const CLASS_LABELS = {
+  "MNC_TECH": "MNC Tech",
+  "MNC_NONTECH": "MNC Non-Tech",
+  "ESTABLISHED_SME": "Established SME",
+  "STARTUP_FUNDED": "Funded Startup",
+  "STARTUP_EARLY": "Early Startup",
+  "LALA": "LALA",
+  "GCC": "GCC",
+  "MAANG": "MAANG",
+  "SOONICORN": "Soonicorn",
+  "UNICORN": "Unicorn",
+  "WITCH": "WITCH",
+  "IN_PRODUCT_L": "Indian Product (L)",
+  "T1_GLOBAL": "Tier 1 Global"
+};
+
+// ==============================
+// RENDERERS
+// ==============================
+
+function renderSalary(level) {
+  var data = SALARY_DATA[level];
+  if (!data || data.length === 0) {
+    document.getElementById('salaryDisplay').innerHTML = '<p style="color:var(--ink-light);font-style:italic">Insufficient data for this seniority level.</p>';
+    return;
+  }
+  var globalMax = Math.max.apply(null, data.map(function(d) { return d.max; }));
+  var html = '<table class="salary-table"><thead><tr>';
+  html += '<th>City</th><th>Postings</th><th>Median</th><th>Range (LPA)</th>';
+  html += '</tr></thead><tbody>';
+  data.forEach(function(d) {
+    var barLeft = (d.min / globalMax * 100).toFixed(1);
+    var barWidth = ((d.max - d.min) / globalMax * 100).toFixed(1);
+    var medianPos = (d.median / globalMax * 100).toFixed(1);
+    html += '<tr><td class="city">' + d.city + '</td><td class="count">' + d.n + '</td><td><span class="salary-median-val">₹' + d.median + 'L</span></td><td class="salary-bar-cell"><div class="salary-bar-track" style="--bar-left:' + barLeft + '%;--bar-width:' + barWidth + '%;--median-pos:' + medianPos + '%"><div class="salary-bar-fill"></div><div class="salary-bar-median"></div></div><div class="salary-range-text">₹' + d.min + 'L — ₹' + d.max + 'L</div></td></tr>';
+  });
+  html += '</tbody></table>';
+  document.getElementById('salaryDisplay').innerHTML = html;
+}
+
+function renderCompanyClass(level) {
+  var data = CLASS_DATA[level];
+  if (!data || data.length === 0) {
+    document.getElementById('classDisplay').innerHTML = '<p style="color:var(--ink-light);font-style:italic">Insufficient data for this seniority level.</p>';
+    return;
+  }
+  var maxPct = Math.max.apply(null, data.map(function(d) { return d.pct; }));
+  var html = '<div class="card" style="padding:2.5rem">';
+  data.forEach(function(d) {
+    var width = (d.pct / maxPct * 100).toFixed(1);
+    html += '<div class="class-bar-row"><span class="class-bar-label">' + (CLASS_LABELS[d.cls] || d.cls) + '</span><div class="class-bar-track"><div class="class-bar-fill" style="width:' + width + '%"></div></div><span class="class-bar-pct">' + d.pct + '%</span></div>';
+  });
+  html += '</div>';
+  document.getElementById('classDisplay').innerHTML = html;
+}
+
+function renderCompanies() {
+  var grid = document.getElementById('companiesGrid');
+  var cities = Object.keys(COMPANIES);
+  var html = '';
+  cities.forEach(function(city) {
+    var comps = COMPANIES[city];
+    html += '<div class="city-companies-block"><div class="city-heading">' + city + '</div><div class="companies-grid">';
+    comps.forEach(function(c, i) {
+      html += '<div class="company-card"><span class="company-rank">' + (i + 1) + '</span><div class="company-info"><div class="company-name">' + c.name + '</div><div class="company-meta">' + c.postings + ' postings</div><div class="company-levels">' + c.levels.map(function(l) { return '<span class="company-level-tag ' + (l === 'JUNIOR' ? 'has-junior' : '') + '">' + l + '</span>'; }).join('') + '</div></div></div>';
+    });
+    html += '</div></div>';
+  });
+  grid.innerHTML = html;
+}
+
+function renderIndustries() {
+  var grid = document.getElementById('industryGrid');
+  var maxPct = Math.max.apply(null, INDUSTRIES.map(function(d) { return d.pct; }));
+  var html = '';
+  INDUSTRIES.forEach(function(d) {
+    var width = (d.pct / maxPct * 100).toFixed(1);
+    html += '<div class="industry-item"><div class="industry-name">' + d.name + '</div><div class="industry-bar"><div class="industry-bar-fill" style="width:' + width + '%"></div></div><div class="industry-pct">' + d.pct + '% of postings</div></div>';
+  });
+  grid.innerHTML = html;
+}
+
+// ==============================
+// NAV HANDLERS
+// ==============================
+
+function setupNav(navId, callback) {
+  var nav = document.getElementById(navId);
+  nav.addEventListener('click', function(e) {
+    if (!e.target.classList.contains('seniority-btn')) return;
+    nav.querySelectorAll('.seniority-btn').forEach(function(b) { b.classList.remove('active'); });
+    e.target.classList.add('active');
+    callback(e.target.dataset.level);
+  });
+}
+
+setupNav('salaryNav', renderSalary);
+setupNav('classNav', renderCompanyClass);
+
+// ==============================
+// SCROLL REVEAL
+// ==============================
+
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry, i) {
+    if (entry.isIntersecting) {
+      setTimeout(function() { entry.target.classList.add('visible'); }, i * 100);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+
+// ==============================
+// HEADER SHRINK
+// ==============================
+
+window.addEventListener('scroll', function() {
+  document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// ==============================
+// SMOOTH SCROLL
+// ==============================
+
+document.querySelectorAll('[data-target]').forEach(function(el) {
+  el.addEventListener('click', function() {
+    var target = document.getElementById(el.dataset.target);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// ==============================
+// INITIAL RENDER
+// ==============================
+
+renderSalary('junior');
+renderCompanyClass('junior');
+renderCompanies();
+renderIndustries();
+
+</script>
+</body>
+</html>

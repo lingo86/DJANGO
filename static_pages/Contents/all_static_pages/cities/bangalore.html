@@ -1,0 +1,186 @@
+  <!-- HERO -->
+  <section class="page-hero">
+    <div class="section-label reveal">City Insights</div>
+    <h1 class="page-hero-title reveal">Bangalore</h1>
+    <p class="page-hero-subtitle reveal">
+      India's most diverse and deepest tech job market. The largest posting volume and employer base of any Indian city, spanning every company class — from MAANG and Tier-1 global firms to early-stage startups — and every engineering profile.
+    </p>
+    <div class="deco-line reveal" style="margin:3rem 0;"></div>
+    <p class="page-hero-subtitle reveal" style="font-size: 1rem;">
+      If you want maximum optionality — the ability to move between startups, product companies, MNCs, and GCCs without relocating — Bangalore is the only Indian city that offers it at scale. It is also the national epicenter for AI/ML hiring, with soonicorns and MAANG offices driving outsized demand for AI &amp; LLM application roles.
+    </p>
+  </section>
+
+  <!-- EMPLOYER LANDSCAPE -->
+  <section class="page-section" id="blrEmployers">
+    <div class="section-label reveal">II. Employer Landscape</div>
+    <h2 class="section-heading reveal">Who's Hiring</h2>
+    <p class="section-intro reveal">
+      Bangalore's employer mix is the most balanced in India, though MNC Tech leads by a clear margin. No single dominant employer type — genuine market diversity.
+    </p>
+    <div class="feature-card-grid" id="blrEmployerGrid"></div>
+
+    <!-- Premium Ecosystem -->
+    <div class="highlight-banner reveal">
+      <div class="banner-stat">
+        <div class="banner-stat-value">~20%</div>
+        <div class="banner-stat-label">Premium Ecosystem</div>
+      </div>
+      <div class="banner-stat">
+        <div class="banner-stat-value">~16%</div>
+        <div class="banner-stat-label">National Average</div>
+      </div>
+      <div class="banner-desc">
+        The "premium" ecosystem — MAANG, Tier-1, GCC, unicorn, Indian product, and soonicorn — accounts for roughly 20% of Bangalore postings vs 16% nationally. This premium density is Bangalore's defining advantage.
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      <div class="callout-label">Comparison Note</div>
+      Pune's top two employer classes (MNC Tech + MNC Non-Tech) account for ~66% of postings. In Bangalore, the same two classes account for ~37%. The remaining 63% is distributed across a much wider range of employer types.
+    </div>
+  </section>
+
+  <!-- ROLE BREAKDOWN -->
+  <section class="page-section" id="blrRoles">
+    <div class="section-label reveal">III. Role Breakdown</div>
+    <h2 class="section-heading reveal">What They're Hiring For</h2>
+    <div class="bar-list" id="blrRoleList"></div>
+
+    <div class="section-label reveal" style="margin-top: 3rem;">Notable Strengths</div>
+    <h2 class="section-heading reveal" style="font-size: clamp(1.25rem, 3vw, 1.8rem);">Where Bangalore Leads</h2>
+    <div class="stat-grid" id="blrStrengthsGrid"></div>
+
+    <div class="callout reveal">
+      <div class="callout-label">Notable Observation</div>
+      Generalist Software Engineer (~3.4%) is higher here than most cities, driven by WITCH (~11% of their roles) and MAANG (~5%). These are typically rotational or oncall roles — worth knowing if you see a "Software Engineer" title without a clear specialization.
+    </div>
+  </section>
+
+  <!-- INDUSTRY IDENTITY -->
+  <section class="page-section" id="blrIndustries">
+    <div class="section-label reveal">IV. Industry Identity</div>
+    <h2 class="section-heading reveal">Bangalore's Industry DNA</h2>
+    <p class="section-intro reveal">
+      The broadest industry profile in India. IT consulting anchors the market, but SaaS, cloud infrastructure, and AI/ML platforms give the city a depth no other hub matches.
+    </p>
+    <div class="info-card-grid" id="blrIndustryGrid"></div>
+
+    <div class="section-label reveal" style="margin-top: 2rem;">Bangalore-Only Industries</div>
+    <h2 class="section-heading reveal" style="font-size: clamp(1.25rem, 3vw, 1.8rem);">Consumer Internet — Present Only Here</h2>
+    <p class="section-intro reveal">
+      These consumer internet industries are essentially Bangalore-only in India.
+    </p>
+    <div class="mini-card-grid" id="blrConsumerGrid"></div>
+  </section>
+
+  <!-- SALARY LANDSCAPE -->
+  <section class="page-section" id="blrSalary">
+    <div class="section-label reveal">V. Salary Landscape</div>
+    <h2 class="section-heading reveal">Compensation by Seniority</h2>
+    <p class="section-intro reveal">Salaries expressed in lakhs per annum (LPA), estimated.</p>
+    <div class="metric-grid" id="blrSalaryGrid"></div>
+    <div class="callout reveal">
+      <div class="callout-label">Salary Takeaway</div>
+      Bangalore pays a modest premium at junior and mid levels (~₹2–3L above national medians) and a significant premium at staff level. The biggest advantage isn't the median — it's the ceiling. The ₹100L+ staff roles at MAANG, GCCs, and top product companies are concentrated here more than anywhere else.
+    </div>
+  </section>
+
+  <!-- BREAKING IN -->
+  <section class="page-section" id="blrStrategy">
+    <div class="section-label reveal">VI. Breaking In</div>
+    <h2 class="section-heading reveal">Freshers &amp; Early-Career Engineers</h2>
+    <p class="section-intro reveal">
+      Established SMEs (~39% of companies) and WITCH firms (~14% of postings) are the most accessible employers. Staffing and outsourcing firms are also a major pipeline at ~12% of postings. Unlike Pune, Bangalore has a realistic funded startup entry path (~9% funded startups, ~4% early-stage). Junior median salary is ~₹20L, with a realistic ₹8–15L starting range for tier-2/3 graduates entering through consulting or staffing firms.
+    </p>
+    <div class="section-label reveal" style="margin-top:2rem;">Strategic Advice</div>
+    <h2 class="section-heading reveal" style="font-size: clamp(1.25rem, 3vw, 1.8rem);">Seven Principles for Bangalore</h2>
+    <div class="numbered-list" id="blrStrategyList"></div>
+  </section>
+
+  <div class="page-endnote">
+    <div class="deco-line" style="margin-bottom:2rem"></div>
+    <p>Data derived from 20,000+ postings · Last updated February 2026</p>
+    <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+  </div>
+
+  <script>
+    /* DATA */
+    var employers = [
+      { numeral: 'I', name: 'MNC Tech', stat: '~27%', desc: 'Legacy multinationals like Cisco, Qualcomm, and SAP. The single largest employer class, leaning toward systems & embedded (~17%), enterprise platforms (~13%), and DevOps (~11%). Volume roughly 7x larger than Pune\'s MNC Tech.', tags: ['Systems & Embedded', 'Enterprise Platforms', 'DevOps', 'Backend'] },
+      { numeral: 'II', name: 'Established SMEs', stat: '~20%', desc: 'Mostly IT consulting and SaaS firms. Backend (~21%), fullstack (~14%), and QA (~14%) dominate their hiring profiles.', tags: ['Backend', 'Fullstack', 'QA & Testing'] },
+      { numeral: 'III', name: 'WITCH Companies', stat: '~14%', desc: 'TCS, Infosys, Wipro — a notably higher share than most cities. QA & testing leads (~17%), followed by DevOps (~13%) and generalist SWE (~11%). Most accessible large-scale employer for freshers.', tags: ['QA & Testing', 'DevOps', 'Generalist SWE'] },
+      { numeral: 'IV', name: 'MNC Non-Tech', stat: '~10%', desc: 'Banking, manufacturing, and pharma companies with India engineering centers. Enterprise platforms (~15%), fullstack (~18%), and backend (~17%) are the top profiles.', tags: ['Enterprise Platforms', 'Fullstack', 'Backend'] },
+      { numeral: 'V', name: 'Soonicorns', stat: '~8%', desc: 'Late-stage startups with a striking emphasis on AI — nearly a quarter of soonicorn roles (~23%) are AI-focused, the highest concentration of any employer class in any city.', tags: ['AI & LLM', 'Backend', 'Fullstack', 'Data Engineering'] },
+      { numeral: 'VI', name: 'MAANG & Premium Tier', stat: '~9%', desc: 'MAANG (~4%), GCCs (~4%), Tier-1 global (~1%). Backend (~18%), systems & embedded (~17%), AI (~13%), and DevOps (~12%) define their core hiring. The ceiling-setters for staff-level compensation.', tags: ['Backend', 'Systems & Embedded', 'AI & LLM', 'DevOps'] }
+    ];
+
+    var roles = [
+      { name: 'Backend Development', pct: 17, detail: 'Top profile but slightly below national average (~19%). Reflects Bangalore\'s more even distribution across roles rather than weakness in backend demand.' },
+      { name: 'Fullstack Development', pct: 12, detail: 'Below national average (~14%) and Pune (~17%). Bangalore\'s market is more specialized — employers hire discrete frontend, backend, and platform roles.' },
+      { name: 'Systems & Embedded', pct: 11, detail: 'Driven by hardware/semiconductor companies (48% of their roles), cloud infrastructure, and MNC Tech. Comparable to Pune in share, with much larger absolute volume.' },
+      { name: 'QA & Testing', pct: 10, detail: 'Higher than national average (~9%). Largely driven by WITCH companies where it\'s the #1 profile (~17%). Staffing firms also lean heavily on QA (~16%).' },
+      { name: 'DevOps & Platform', pct: 9, detail: 'Above national average (~8%). Strong demand from MNC Tech (~11%), staffing firms (~14%), and cloud infrastructure (~16%). Strongest DevOps market in India.' },
+      { name: 'Enterprise Platforms', pct: 9, detail: 'Below national average (~11%) and well below Pune (~14%). Bangalore favors engineering roles over platform administration.' },
+      { name: 'AI & LLM Applications', pct: 7, detail: 'Bangalore\'s standout differentiator. Soonicorns (~23%), MAANG (~13%), early-stage startups (~20%), and staffing firms (~16%) all drive significant demand.' },
+      { name: 'Data Engineering', pct: 5, detail: 'On par with national averages. Strong in GCCs (~10%), retail (~11%), and Tier-1 global companies (~16%).' },
+      { name: 'Domain-Specific Dev', pct: 5, detail: 'Driven by fintech (~13%), e-commerce (~7%), and cleantech (~14%).' },
+      { name: 'Frontend Development', pct: 4, detail: 'Present in meaningful volume — absolute opportunity count exceeds most other cities despite modest share.' },
+      { name: 'Generalist SWE', pct: 3.4, detail: 'Driven by WITCH (~11%) and MAANG (~5%). Typically rotational or oncall roles.' },
+      { name: 'Mobile Development', pct: 3, detail: 'Small share but Bangalore has the most mobile openings of any Indian city in absolute terms.' }
+    ];
+
+    var strengths = [
+      { name: 'AI & LLM Applications', value: '~7%', note: 'Highest share and deepest employer diversity nationally' },
+      { name: 'DevOps & Platform', value: '~9%', note: 'Strongest market in India' },
+      { name: 'Data Science & ML', value: '~2%', note: 'Thin as share, but most DS/ML openings of any city' },
+      { name: 'Security Engineering', value: '~1.4%', note: 'Cybersecurity firms dedicate ~15% of roles here' }
+    ];
+
+    var industries = [
+      { name: 'IT Consulting & Services', stat: '~42%', desc: 'The largest segment, above national average (~39%). Enterprise platforms (~15%), backend (~16%), and QA (~13%) are the top profiles. Deep WITCH and SME consulting presence.' },
+      { name: 'SaaS', stat: '~15%', desc: 'Backend (~23%), fullstack (~14%), and DevOps (~11%) lead. Spans both B2B infrastructure and consumer-facing products — broader than Pune\'s B2B-only SaaS.' },
+      { name: 'Cloud Infrastructure', stat: '~13%', desc: 'DevOps (~16%), backend (~14%), enterprise platforms (~14%), and systems & embedded (~13%). Hyperscalers and cloud-native companies.' },
+      { name: 'AI/ML Platforms', stat: '~11%', desc: 'A defining Bangalore industry. Over 20% of roles are AI & LLM application roles. Enterprise platforms (~15%) signals AI companies building managed-service and SaaS layers.' },
+      { name: 'Staffing & Outsourcing', stat: '~12%', desc: 'QA (~16%), AI (~16%), and DevOps (~14%) dominate. The pipeline through which many freshers enter the Bangalore market.' },
+      { name: 'E-commerce & Marketplaces', stat: '~7%', desc: 'Flipkart, Amazon India, and surrounding ecosystem. Backend (~27%), DevOps (~12%), fullstack (~11%). One of few segments where DS/ML has real traction.' },
+      { name: 'Hardware & Semiconductors', stat: '~7%', desc: 'Sustains the systems & embedded pipeline, with ~48% of roles in that profile.' },
+      { name: 'Fintech', stat: '~6%', desc: 'Backend-led (~29%) with domain-specific development (~13%). Healthy presence.' },
+      { name: 'Cybersecurity', stat: 'Present', desc: 'Backend development (~49% of postings), security engineering, and systems work.' },
+      { name: 'Banking & Trad. Finance', stat: '~4%', desc: 'Smaller than Pune (~7%) but more AI-focused (~10% of banking roles vs negligible in Pune).' }
+    ];
+
+    var consumerIndustries = [
+      { name: 'Gaming & Entertainment', stat: '~1%', desc: 'Backend, DevOps, data engineering, and data science demand.' },
+      { name: 'Social Media & Content', stat: '~1%', desc: 'Backend-heavy (38%) with strong DevOps (25%). A few large platforms with Bangalore offices.' },
+      { name: 'Food Delivery', stat: '~1%', desc: 'Mobile-first (28%), backend (27%), QA (15%). Swiggy, Zomato, Dunzo effects.' }
+    ];
+
+    var salaries = [
+      { label: 'Entry', value: '₹12L', unit: 'median LPA', range: '₹4L – ₹32L', barPct: 16, note: 'Wide upper range from MAANG/product co. entry roles' },
+      { label: 'Junior', value: '₹20L', unit: 'median LPA', range: '₹8L – ₹42L', barPct: 27, note: 'Above Pune (~₹18L) and national (~₹18L)' },
+      { label: 'Mid', value: '₹32L', unit: 'median LPA', range: '₹12L – ₹65L', barPct: 43, note: 'Above national (~₹29L) and Pune (~₹29L)' },
+      { label: 'Senior', value: '₹50L', unit: 'median LPA', range: '₹20L – ₹105L', barPct: 67, note: 'In line with national median' },
+      { label: 'Staff', value: '₹75L', unit: 'median LPA', range: '₹30L – ₹200L', barPct: 100, note: 'Highest ceiling nationally — up to ₹200L' }
+    ];
+
+    var strategies = [
+      { title: 'AI/ML Career Path Is Viable from Day One', desc: 'Bangalore is the only city where entry-level AI & LLM application roles exist at soonicorns and early-stage startups. If AI is your target, no other city comes close.' },
+      { title: 'The WITCH Pipeline: Large but Trade-Offs', desc: 'At ~14% of postings, WITCH is the largest accessible employer bloc. But their QA-heavy, generalist-heavy role mix means your first 1–2 years may not build deep engineering skills. Use it as a launchpad, not a destination.' },
+      { title: 'Staffing Firms Are an Underrated Entry Point', desc: 'They account for ~12% of postings and frequently place engineers at client sites (including MNC Tech and MAANG offices). Contract-based, but the exposure to enterprise-grade systems is real.' },
+      { title: 'Break into Product/Startup Layer Early', desc: 'Soonicorns, funded startups, and product companies collectively post ~15% of Bangalore\'s roles. The skill development, mentorship, and resume signal from even a small startup are often superior to large consulting firms.' },
+      { title: 'Backend + DevOps: Highest-Optionality Combination', desc: 'Backend is in demand everywhere. DevOps at ~9% share is the strongest in India, valued by every employer class from WITCH to MAANG. Building both gives you the widest net.' },
+      { title: 'Don\'t Sleep on Data Engineering', desc: 'At ~5% of postings — not the flashiest profile, but GCCs (~10%), retail (~11%), and Tier-1 global firms (~16%) actively hire data engineers. Clear senior/staff-level progression and less competition than backend.' },
+      { title: 'Cost of Living Is the Highest', desc: 'A ₹20L junior salary here has roughly the same purchasing power as ₹15–16L in Pune or Hyderabad. Bangalore\'s premium salaries are partly offset by higher rent and commute costs.' }
+    ];
+
+    /* RENDER */
+    renderFeatureCards('blrEmployerGrid', employers);
+    renderBarItems('blrRoleList', roles, 17);
+    renderStatItems('blrStrengthsGrid', strengths);
+    renderInfoCards('blrIndustryGrid', industries);
+    renderMiniCards('blrConsumerGrid', consumerIndustries);
+    renderMetricCards('blrSalaryGrid', salaries);
+    renderNumberedCards('blrStrategyList', strategies);
+    initReveal();
+  </script>

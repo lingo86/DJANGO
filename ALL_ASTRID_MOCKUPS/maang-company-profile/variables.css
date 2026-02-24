@@ -1,0 +1,37 @@
+/* === DESIGN TOKENS === */
+
+:root {
+  /* Color Palette */
+  --parchment: #f8f6f0;
+  --ink: #2a2419;
+  --ink-light: #5a524a;
+  --sepia: #d4c4a8;
+  --signal: #1a6b6b;
+  --signal-light: rgba(26, 107, 107, 0.08);
+  --signal-glow: rgba(26, 107, 107, 0.25);
+  --moss: #4a6741;
+  --sage: #8a9a7e;
+  --rust: #b5654a;
+  --gold: #c9a961;
+  --white: #fff;
+
+  /* Typography */
+  --font-prose: 'Crimson Pro', serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Spacing */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* Layout */
+  --max-width: 1400px;
+  --container-padding: 3rem;
+
+  /* Transitions */
+  --ease-default: 0.3s ease;
+  --ease-slow: 0.5s ease;
+}

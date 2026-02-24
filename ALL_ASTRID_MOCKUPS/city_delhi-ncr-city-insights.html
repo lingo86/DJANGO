@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delhi NCR — City Insights | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* BASE STYLES */
+    :root {
+      --parchment: #f8f6f0;
+      --ink: #2a2419;
+      --ink-light: #5a524a;
+      --sepia: #d4c4a8;
+      --signal: #1a6b6b;
+      --signal-light: rgba(26, 107, 107, 0.08);
+      --signal-glow: rgba(26, 107, 107, 0.25);
+      --moss: #4a6741;
+      --sage: #8a9a7e;
+      --rust: #b5654a;
+      --gold: #c9a961;
+      --white: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Pro', serif;
+      background: var(--parchment);
+      color: var(--ink);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* --- HEADER --- */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+      background: var(--parchment);
+      transition: padding 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .site-header.scrolled {
+      padding: 0.8rem 3rem;
+      box-shadow: 0 2px 20px rgba(42, 36, 25, 0.08);
+    }
+
+    .site-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+
+    .site-title .dot {
+      color: var(--signal);
+    }
+
+    .breadcrumb {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* --- PAGE STYLES --- */
+
+    /* -- Hero -- */
+    .blr-hero {
+      padding: 8rem 3rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .blr-hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      margin-bottom: 1.5rem;
+    }
+
+    .blr-hero-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .blr-hero-subtitle {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 300;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      color: var(--ink-light);
+      max-width: 780px;
+      line-height: 1.8;
+    }
+
+    .blr-deco-line {
+      width: 100px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--signal), transparent);
+      margin: 3rem 0;
+    }
+
+    /* -- Sections -- */
+    .blr-section {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem 4rem;
+    }
+
+    .blr-section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-section-heading {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .blr-section-intro {
+      font-weight: 300;
+      color: var(--ink-light);
+      max-width: 780px;
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    /* -- Employer Cards -- */
+    .blr-employer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-employer-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .blr-employer-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+
+    .blr-employer-card:hover {
+      border-color: var(--signal);
+      box-shadow: 0 8px 24px rgba(26, 107, 107, 0.12);
+    }
+
+    .blr-employer-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .blr-employer-numeral {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--signal);
+      letter-spacing: 2px;
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-employer-share {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2.25rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-employer-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .blr-employer-desc {
+      font-weight: 300;
+      color: var(--ink-light);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .blr-employer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .blr-skill-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--signal);
+      background: var(--signal-light);
+      padding: 0.35rem 0.8rem;
+      border-radius: 3px;
+      border: 1px solid rgba(26, 107, 107, 0.2);
+    }
+
+    /* -- Role Items -- */
+    .blr-role-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .blr-role-item {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      grid-template-rows: auto auto;
+      gap: 1rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blr-role-item:hover {
+      border-color: var(--signal);
+      box-shadow: 0 4px 16px rgba(26, 107, 107, 0.1);
+    }
+
+    .blr-role-pct {
+      grid-row: 1 / 2;
+      grid-column: 1;
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.75rem;
+      color: var(--signal);
+    }
+
+    .blr-role-info {
+      grid-row: 1 / 2;
+      grid-column: 2;
+    }
+
+    .blr-role-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .blr-role-detail {
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    .blr-role-bar-track {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      height: 6px;
+      background: var(--signal-light);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .blr-role-bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* -- Strengths Grid -- */
+    .blr-strengths-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-strength-item {
+      background: var(--white);
+      border-left: 4px solid var(--signal);
+      padding: 1.5rem;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .blr-strength-item:hover {
+      box-shadow: 0 4px 16px rgba(26, 107, 107, 0.1);
+    }
+
+    .blr-strength-value {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.75rem;
+      color: var(--signal);
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-strength-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-strength-note {
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    /* -- Industry Cards -- */
+    .blr-industry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-industry-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.75rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blr-industry-card:hover {
+      border-color: var(--signal);
+      box-shadow: 0 6px 20px rgba(26, 107, 107, 0.1);
+    }
+
+    .blr-industry-share {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--signal);
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-industry-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-industry-desc {
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* -- Consumer Cards -- */
+    .blr-consumer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-consumer-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.5rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blr-consumer-card:hover {
+      border-color: var(--signal);
+      box-shadow: 0 4px 16px rgba(26, 107, 107, 0.1);
+    }
+
+    .blr-consumer-share {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--rust);
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-consumer-name {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-consumer-desc {
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      line-height: 1.6;
+    }
+
+    /* -- Salary Cards -- */
+    .blr-salary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .blr-salary-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blr-salary-card:hover {
+      border-color: var(--signal);
+      box-shadow: 0 6px 20px rgba(26, 107, 107, 0.1);
+    }
+
+    .blr-salary-level {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--signal);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .blr-salary-median {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+    }
+
+    .blr-salary-unit {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-salary-range {
+      font-weight: 300;
+      font-size: 0.9rem;
+      color: var(--ink-light);
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-salary-note {
+      font-weight: 300;
+      font-size: 0.85rem;
+      color: var(--signal);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .blr-salary-bar-track {
+      height: 6px;
+      background: var(--signal-light);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 1rem;
+    }
+
+    .blr-salary-bar-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* -- Strategy Cards -- */
+    .blr-strategy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .blr-strategy-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      padding: 1.75rem;
+      display: flex;
+      gap: 1.5rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .blr-strategy-card:hover {
+      border-color: var(--signal);
+      box-shadow: 0 6px 20px rgba(26, 107, 107, 0.1);
+    }
+
+    .blr-strategy-numeral {
+      flex-shrink: 0;
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      color: var(--signal);
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--signal);
+      border-radius: 50%;
+    }
+
+    .blr-strategy-content {
+      flex: 1;
+    }
+
+    .blr-strategy-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .blr-strategy-desc {
+      font-weight: 300;
+      font-size: 0.95rem;
+      color: var(--ink-light);
+      line-height: 1.7;
+    }
+
+    /* -- Footer -- */
+    .blr-footer {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 3rem;
+      text-align: center;
+      border-top: 1px solid var(--sepia);
+    }
+
+    .blr-footer-text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1px;
+    }
+
+    /* -- Reveal Animation -- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* -- Mobile Responsive -- */
+    @media (max-width: 768px) {
+      .site-header {
+        padding: 1rem 1.5rem;
+      }
+
+      .site-header.scrolled {
+        padding: 0.7rem 1.5rem;
+      }
+
+      .blr-hero {
+        padding: 6rem 1.5rem 3rem;
+      }
+
+      .blr-section {
+        padding: 0 1.5rem 3rem;
+      }
+
+      .blr-employer-grid,
+      .blr-industry-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .blr-role-item {
+        grid-template-columns: 60px 1fr;
+        gap: 0.75rem;
+        padding: 1.25rem;
+      }
+
+      .blr-role-pct {
+        font-size: 1.5rem;
+      }
+
+      .blr-strengths-grid,
+      .blr-consumer-grid,
+      .blr-salary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .blr-strategy-card {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .blr-strategy-numeral {
+        width: 40px;
+        height: 40px;
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" id="siteHeader">
+    <div class="site-title">Ingrid<span class="dot">.</span></div>
+    <div class="breadcrumb">City Insights / Delhi NCR</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="blr-hero">
+    <div class="blr-hero-label">CITY INSIGHTS</div>
+    <h1 class="blr-hero-title">Delhi NCR</h1>
+    <p class="blr-hero-subtitle">
+      An SME and MNC Non-Tech market with a distinctive consumer-facing tilt. Established SMEs and MNC Non-Tech companies together drive over half of all postings, but unlike Pune, Delhi NCR has a meaningful startup and product company presence — Indian product companies, soonicorns, and funded startups collectively account for roughly 17% of postings. The city's role profile leans heavily toward backend and fullstack development, with notably higher QA demand than most cities.
+    </p>
+    <div class="blr-deco-line"></div>
+  </section>
+
+  <!-- EMPLOYER LANDSCAPE -->
+  <section class="blr-section">
+    <div class="blr-section-label">WHO'S HIRING</div>
+    <h2 class="blr-section-heading">Employer Landscape</h2>
+    <p class="blr-section-intro">
+      Delhi NCR's employer mix sits between Pune and Bangalore. It lacks Pune's extreme MNC concentration and Bangalore's startup density, but has more product company and startup representation than either Pune or Hyderabad. WITCH companies are negligible at under 1% of postings.
+    </p>
+    <div class="blr-employer-grid" id="blrEmployerGrid"></div>
+  </section>
+
+  <!-- ROLE BREAKDOWN -->
+  <section class="blr-section">
+    <div class="blr-section-label">WHAT THEY'RE HIRING FOR</div>
+    <h2 class="blr-section-heading">Role Breakdown</h2>
+    <p class="blr-section-intro">
+      Backend development is the dominant profile at ~25%, the highest share among major cities. Fullstack at ~19% is second-largest. QA & Testing at ~10% is above the national average, particularly concentrated at entry-level. DevOps & Platform Engineering at ~5% is notably below the national average — Delhi NCR lacks the cloud infrastructure and platform company density that drives DevOps demand elsewhere.
+    </p>
+    <div class="blr-role-list" id="blrRoleList"></div>
+  </section>
+
+  <!-- STRENGTHS -->
+  <section class="blr-section">
+    <div class="blr-section-label">UNIQUE STRENGTHS</div>
+    <h2 class="blr-section-heading">Delhi NCR Specializations</h2>
+    <p class="blr-section-intro">
+      Delhi NCR has distinctive strengths in HR tech, staffing, and data analytics platforms — industries where it outperforms most other cities.
+    </p>
+    <div class="blr-strengths-grid" id="blrStrengthsGrid"></div>
+  </section>
+
+  <!-- INDUSTRY IDENTITY -->
+  <section class="blr-section">
+    <div class="blr-section-label">INDUSTRY COMPOSITION</div>
+    <h2 class="blr-section-heading">Industry Identity</h2>
+    <p class="blr-section-intro">
+      SaaS is the largest industry at ~31%, the highest concentration among all cities except Hyderabad. HR tech at ~14% is nearly 3x the national average, reflecting Delhi NCR's role as India's recruitment and workforce management hub. Together, HR tech and staffing account for roughly a quarter of all postings.
+    </p>
+    <div class="blr-industry-grid" id="blrIndustryGrid"></div>
+  </section>
+
+  <!-- SALARY LANDSCAPE -->
+  <section class="blr-section">
+    <div class="blr-section-label">COMPENSATION</div>
+    <h2 class="blr-section-heading">Salary Landscape</h2>
+    <p class="blr-section-intro">
+      Delhi NCR has the weakest junior-level salaries among major cities at ~₹12L median vs ~₹20L in Bangalore. The market pays below-average at entry and junior tiers, converges toward the median at mid-level, and remains slightly below top-tier at senior and staff levels. The cost of living in Delhi NCR is comparable to Bangalore, which means the salary disadvantage is real.
+    </p>
+    <div class="blr-salary-grid" id="blrSalaryGrid"></div>
+  </section>
+
+  <!-- STRATEGIC ADVICE -->
+  <section class="blr-section">
+    <div class="blr-section-label">BREAKING IN</div>
+    <h2 class="blr-section-heading">Strategic Advice for Delhi NCR</h2>
+    <p class="blr-section-intro">
+      Whether you're a fresher from a tier-2/3 college or transitioning into the Delhi NCR market, here's how to approach it strategically.
+    </p>
+    <div class="blr-strategy-list" id="blrStrategyList"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="blr-footer">
+    <p class="blr-footer-text">Ingrid — Career Intelligence for Software Engineers</p>
+  </footer>
+
+  <script>
+    /* DATA */
+    const employers = [
+      { numeral: 'I', share: '~33%', name: 'Established SMEs', desc: 'The largest employer class. IT consulting, SaaS, and staffing firms drive this segment. Backend (~28%), fullstack (~20%), and QA (~13%) are top profiles. This is the broadest and most accessible employer pool.', tags: ['Backend', 'Fullstack', 'QA'] },
+      { numeral: 'II', share: '~22%', name: 'MNC Non-Tech', desc: 'Above the national average (~19%). Banking (23%), IT consulting (39%), and wealth management (13%) define the segment. Enterprise platforms (~25%), fullstack (~21%), and backend (~17%) lead roles.', tags: ['Enterprise Platforms', 'Fullstack', 'Backend'] },
+      { numeral: 'III', share: '~13%', name: 'MNC Tech', desc: 'Systems and embedded engineering leads at ~24% of their roles. Hardware/semiconductor (29%) and IoT/embedded (13%) companies drive this. More like Pune than Bangalore.', tags: ['Systems & Embedded', 'Backend', 'Enterprise Platforms'] },
+      { numeral: 'IV', share: '~11%', name: 'Soonicorns', desc: 'Solid presence, SaaS-heavy (50% of soonicorns). Backend (~24%) and fullstack (~27%) are top profiles. AI & LLM at only ~6% — far below Bangalore\'s ~23%.', tags: ['Backend', 'Fullstack', 'SaaS'] },
+      { numeral: 'V', share: '~5%', name: 'MAANG', desc: 'Present but small from just 5 companies, all cloud infrastructure or e-commerce oriented. Backend (~34%) and domain-specific development (~15%) lead their roles.', tags: ['Backend', 'Domain-Specific', 'Cloud'] },
+      { numeral: 'VI', share: '~6%', name: 'Funded & Early-Stage Startups', desc: 'Together contribute ~6% of postings. SaaS, HR tech, and fintech dominate. Backend and fullstack lead, with notable AI presence in early-stage (~21%).', tags: ['Backend', 'Fullstack', 'AI'] },
+      { numeral: 'VII', share: '~3%', name: 'Indian Product Companies', desc: 'Travel, fintech, and e-commerce firms. Backend development dominates (~49%). Modest but real presence.', tags: ['Backend', 'Travel Tech', 'Fintech'] }
+    ];
+
+    const roles = [
+      { name: 'Backend Development', pct: 25, detail: 'The dominant profile — highest share among major cities, above national average (~19%). Strong across every employer class.' },
+      { name: 'Fullstack Development', pct: 19, detail: 'Second-largest profile, above national average (~14%). Particularly concentrated in soonicorns (~27%), unicorns (~46%), and funded startups (~35%).' },
+      { name: 'Enterprise Platforms', pct: 10, detail: 'Close to national average, driven almost entirely by MNC Non-Tech (~25%) and IT consulting (~32%).' },
+      { name: 'QA & Testing', pct: 10, detail: 'Above national average (~9%). Concentrated in staffing/outsourcing (~23%), digital agencies (~41%), and LALAs (~21%). Entry-level QA demand is notably high (~31% of entry roles).' },
+      { name: 'AI & LLM Applications', pct: 7, detail: 'Slightly exceeds national average (~6%). Driven by early-stage startups (~21%), staffing firms (~16%), and HR tech (~13%). More diffuse and application-oriented than Bangalore.' },
+      { name: 'Systems & Embedded', pct: 7, detail: 'Present but below Pune (~11%) and Bangalore (~11%). Concentrated in MNC Tech (~24%), hardware/semiconductors (~58%), and developer tools (~57%).' },
+      { name: 'DevOps & Platform', pct: 5, detail: 'Below national average (~8%) and well below Bangalore (~9%). Delhi NCR\'s most notable gap — the city lacks cloud infrastructure density.' },
+      { name: 'Data Engineering', pct: 5, detail: 'In line with national average. Notable concentration in banking (~11%), healthtech (~14%), and T1 Global firms (~54%).' },
+      { name: 'Mobile Development', pct: 3, detail: 'Thin but not negligible. Sports/fitness and nonprofit/government sectors lean mobile-heavy from small bases.' }
+    ];
+
+    const strengths = [
+      { name: 'HR Tech', value: '~14%', note: 'Nearly 3x the national average (~5%), reflecting Delhi NCR\'s role as India\'s recruitment hub' },
+      { name: 'Data Analytics Platforms', value: '~15%', note: 'Highest share among all cities, well above national average (~5%)' },
+      { name: 'Staffing & Outsourcing', value: '~13%', note: 'Together with HR tech, accounts for ~27% of all postings' },
+      { name: 'Travel & Hospitality Tech', value: '~6%', note: 'Notably above national average (~2%), driven by Indian product companies' }
+    ];
+
+    const industries = [
+      { share: '~31%', name: 'SaaS', desc: 'Largest industry — highest SaaS concentration among all cities except Hyderabad. Fullstack (~28%), backend (~26%), and DevOps (~7%) lead.' },
+      { share: '~22%', name: 'IT Consulting & Services', desc: 'Well below national average (~39%). Enterprise platforms (~32%), backend (~19%), and fullstack (~17%) dominate.' },
+      { share: '~15%', name: 'Data & Analytics Platforms', desc: 'Well above national average (~5%), highest share among all cities. Fullstack (~31%), backend (~22%), and data engineering (~11%) lead.' },
+      { share: '~14%', name: 'HR Tech', desc: 'Nearly 3x the national average (~5%). Backend (~22%), fullstack (~22%), and QA (~19%) lead, with strong AI demand (~13%).' },
+      { share: '~13%', name: 'Staffing & Outsourcing', desc: 'Backend (~26%), QA (~23%), and AI (~16%) are top profiles. Together with HR tech, accounts for ~27% of all postings.' },
+      { share: '~6%', name: 'Travel & Hospitality Tech', desc: 'Above national average (~2%), driven by Indian product companies. Backend dominates at ~49%.' },
+      { share: '~7%', name: 'Banking & Traditional Finance', desc: 'Present but below Hyderabad. Backend and fullstack lead both segments.' },
+      { share: '~7%', name: 'Wealth Management', desc: 'Notable presence. Backend and fullstack are primary profiles.' },
+      { share: '~10%', name: 'Cloud Infrastructure', desc: 'Roughly half of Hyderabad\'s share and below Bangalore. A structural gap in the market.' }
+    ];
+
+    const salaries = [
+      { level: 'Entry', median: '₹7L', range: '₹4L – ₹31L', barPct: 11, note: 'Lowest entry-level median among major cities' },
+      { level: 'Junior', median: '₹12L', range: '₹7L – ₹40L', barPct: 19, note: 'Notably below national (~₹18L) and Bangalore (~₹20L)' },
+      { level: 'Mid', median: '₹31L', range: '₹12L – ₹62L', barPct: 50, note: 'Slightly above national (~₹29L), recovering from junior gap' },
+      { level: 'Senior', median: '₹48L', range: '₹19L – ₹100L', barPct: 77, note: 'Slightly below national (~₹50L) and Bangalore (~₹50L)' },
+      { level: 'Staff', median: '₹64L', range: '₹28L – ₹185L', barPct: 100, note: 'Below Bangalore (~₹75L) and Pune (~₹68L), high ceiling from MAANG' }
+    ];
+
+    const strategies = [
+      { title: 'HR tech and staffing are Delhi NCR\'s unique advantage', desc: 'If you can build domain expertise in recruitment tech, workforce management, or HR SaaS platforms, you\'re tapping into demand that barely exists in other cities.' },
+      { title: 'QA is the most accessible entry role, but plan your exit', desc: 'At ~31% of entry-level and ~21% of junior roles, QA testing is the easiest path in. Use it to get your foot in the door, then transition toward backend or fullstack within 1-2 years.' },
+      { title: 'Backend + fullstack covers the widest ground', desc: 'Together these profiles account for ~44% of all postings — the highest combined share of any city. Delhi NCR employers, especially soonicorns and funded startups, strongly prefer fullstack engineers.' },
+      { title: 'Don\'t come to Delhi NCR for DevOps or cloud infrastructure work', desc: 'At ~5% of postings, DevOps demand is structurally thin. Bangalore and Pune are far stronger for this track.' },
+      { title: 'The salary disadvantage at junior level is real', desc: 'At ~₹12L median vs ~₹20L in Bangalore, the gap is significant. If maximizing early-career income matters, consider Bangalore — but if you\'re targeting a specific soonicorn or product company in Delhi NCR, the trajectory may compensate.' },
+      { title: 'Data analytics platforms are unusually strong here', desc: 'At ~15% of postings, this is the highest share among all cities. If you\'re interested in data engineering or analytics roles, Delhi NCR has disproportionate demand.' },
+      { title: 'Delhi NCR\'s product company layer is growing', desc: 'Indian product companies, soonicorns, and funded startups together account for ~17% of postings. Unlike Hyderabad, Delhi NCR offers a more gradual ladder from SME → funded startup → soonicorn → product company.' }
+    ];
+
+    /* RENDERERS */
+    function renderEmployers() {
+      const grid = document.getElementById('blrEmployerGrid');
+      grid.innerHTML = employers.map(e => `
+        <div class="blr-employer-card reveal">
+          <div class="blr-employer-numeral">${e.numeral}</div>
+          <div class="blr-employer-share">${e.share}</div>
+          <div class="blr-employer-name">${e.name}</div>
+          <p class="blr-employer-desc">${e.desc}</p>
+          <div class="blr-employer-tags">
+            ${e.tags.map(t => `<span class="blr-skill-tag">${t}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderRoles() {
+      const list = document.getElementById('blrRoleList');
+      list.innerHTML = roles.map(r => `
+        <div class="blr-role-item reveal">
+          <div class="blr-role-pct">~${r.pct}%</div>
+          <div class="blr-role-info">
+            <div class="blr-role-name">${r.name}</div>
+            <div class="blr-role-detail">${r.detail}</div>
+          </div>
+          <div class="blr-role-bar-track">
+            <div class="blr-role-bar-fill" style="width: ${(r.pct / 25) * 100}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderStrengths() {
+      const grid = document.getElementById('blrStrengthsGrid');
+      grid.innerHTML = strengths.map(s => `
+        <div class="blr-strength-item reveal">
+          <div class="blr-strength-value">${s.value}</div>
+          <div class="blr-strength-name">${s.name}</div>
+          <div class="blr-strength-note">${s.note}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderIndustries() {
+      const grid = document.getElementById('blrIndustryGrid');
+      grid.innerHTML = industries.map(i => `
+        <div class="blr-industry-card reveal">
+          <div class="blr-industry-share">${i.share}</div>
+          <div class="blr-industry-name">${i.name}</div>
+          <p class="blr-industry-desc">${i.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderSalaries() {
+      const grid = document.getElementById('blrSalaryGrid');
+      grid.innerHTML = salaries.map(s => `
+        <div class="blr-salary-card reveal">
+          <div class="blr-salary-level">${s.level}</div>
+          <div class="blr-salary-median">${s.median}</div>
+          <div class="blr-salary-unit">median LPA</div>
+          <div class="blr-salary-range">Range: ${s.range}</div>
+          ${s.note ? `<div class="blr-salary-note">${s.note}</div>` : ''}
+          <div class="blr-salary-bar-track">
+            <div class="blr-salary-bar-fill" style="width: ${s.barPct}%"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderStrategies() {
+      const list = document.getElementById('blrStrategyList');
+      list.innerHTML = strategies.map((s, i) => `
+        <div class="blr-strategy-card reveal">
+          <div class="blr-strategy-numeral">${i + 1}</div>
+          <div class="blr-strategy-content">
+            <div class="blr-strategy-title">${s.title}</div>
+            <p class="blr-strategy-desc">${s.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* SCROLL REVEAL */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+          const idx = Array.from(siblings).indexOf(entry.target);
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, idx * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    function observeAll() {
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    /* HEADER SHRINK */
+    window.addEventListener('scroll', () => {
+      document.getElementById('siteHeader').classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    /* INITIAL RENDER */
+    renderEmployers();
+    renderRoles();
+    renderStrengths();
+    renderIndustries();
+    renderSalaries();
+    renderStrategies();
+    observeAll();
+  </script>
+
+</body>
+</html>

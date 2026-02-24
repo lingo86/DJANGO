@@ -1,0 +1,48 @@
+/* === TABLE OF CONTENTS === */
+
+.toc-section {
+  padding: var(--space-lg) 0 var(--space-md);
+}
+
+.toc-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.toc-item {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--sepia);
+  background: var(--white);
+  cursor: pointer;
+  transition: all var(--ease-default);
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.toc-item:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+  background: var(--signal-light);
+  transform: translateY(-1px);
+}
+
+.toc-item:active {
+  transform: scale(0.97);
+}
+
+.toc-numeral {
+  font-family: var(--font-prose);
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--signal);
+  margin-right: 0.5rem;
+}

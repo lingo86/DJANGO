@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "mcp__figma__generate_figma_design",
+      "Bash(start:*)"
+    ]
+  }
+}

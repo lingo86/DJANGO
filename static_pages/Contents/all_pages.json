@@ -1,0 +1,423 @@
+[
+  {
+    "id": "ai-llm",
+    "title": "AI & LLM Applications Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "AI & LLM Applications",
+    "label": "Profiles / AI & LLM Applications",
+    "url": "/explore/profiles/ai-llm/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "AI & LLM Applications"
+    ],
+    "file": "all_static_pages/profiles/ai-llm.html"
+  },
+  {
+    "id": "ai-llm-skills",
+    "title": "AI & LLM Applications Skills Demand in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "AI & LLM Applications Skills",
+    "label": "Profiles / AI & LLM Applications / Skills",
+    "url": "/explore/profiles/ai-llm/ai-llm-skills",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "AI & LLM Applications",
+      "AI & LLM Applications Skills"
+    ],
+    "file": "all_static_pages/profiles/ai-llm/ai-llm-skills.html"
+  },
+  {
+    "id": "backend",
+    "title": "Backend Development Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "Backend Development",
+    "label": "Profiles / Backend Development",
+    "url": "/explore/profiles/backend/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "Backend Development"
+    ],
+    "file": "all_static_pages/profiles/backend.html"
+  },
+  {
+    "id": "data-analytics-bi",
+    "title": "Data Analytics & BI Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "Data Analytics & BI",
+    "label": "Profiles / Data Analytics & BI",
+    "url": "/explore/profiles/data-analytics-bi/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "Data Analytics & BI"
+    ],
+    "file": "all_static_pages/profiles/data-analytics-bi.html"
+  },
+  {
+    "id": "data-engineering",
+    "title": "Data Engineering Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "Data Engineering",
+    "label": "Profiles / Data Engineering",
+    "url": "/explore/profiles/data-engineering/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "Data Engineering"
+    ],
+    "file": "all_static_pages/profiles/data-engineering.html"
+  },
+  {
+    "id": "data-science-ml",
+    "title": "Data Science & ML Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "Data Science & ML",
+    "label": "Profiles / Data Science & ML",
+    "url": "/explore/profiles/data-science-ml/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "Data Science & ML"
+    ],
+    "file": "all_static_pages/profiles/data-science-ml.html"
+  },
+  {
+    "id": "devops-platform",
+    "title": "DevOps & Platform Engineering Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "DevOps & Platform Engineering",
+    "label": "Profiles / DevOps & Platform Engineering",
+    "url": "/explore/profiles/devops-platform/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "DevOps & Platform Engineering"
+    ],
+    "file": "all_static_pages/profiles/devops-platform.html"
+  },
+  {
+    "id": "domain-specific",
+    "title": "Domain-Specific Development Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "Domain-Specific Development",
+    "label": "Profiles / Domain-Specific Development",
+    "url": "/explore/profiles/domain-specific/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "Domain-Specific Development"
+    ],
+    "file": "all_static_pages/profiles/domain-specific.html"
+  },
+  {
+    "id": "enterprise-platforms",
+    "title": "Enterprise Platforms Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "Enterprise Platforms",
+    "label": "Profiles / Enterprise Platforms",
+    "url": "/explore/profiles/enterprise-platforms/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "Enterprise Platforms"
+    ],
+    "file": "all_static_pages/profiles/enterprise-platforms.html"
+  },
+  {
+    "id": "frontend",
+    "title": "Frontend Development Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "Frontend Development",
+    "label": "Profiles / Frontend Development",
+    "url": "/explore/profiles/frontend/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "Frontend Development"
+    ],
+    "file": "all_static_pages/profiles/frontend.html"
+  },
+  {
+    "id": "fullstack",
+    "title": "Fullstack Development Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "Fullstack Development",
+    "label": "Profiles / Fullstack Development",
+    "url": "/explore/profiles/fullstack/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "Fullstack Development"
+    ],
+    "file": "all_static_pages/profiles/fullstack.html"
+  },
+  {
+    "id": "generalist",
+    "title": "Generalist Software Engineer Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "Generalist Software Engineer",
+    "label": "Profiles / Generalist Software Engineer",
+    "url": "/explore/profiles/generalist/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "Generalist Software Engineer"
+    ],
+    "file": "all_static_pages/profiles/generalist.html"
+  },
+  {
+    "id": "mobile",
+    "title": "Mobile Development Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "Mobile Development",
+    "label": "Profiles / Mobile Development",
+    "url": "/explore/profiles/mobile/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "Mobile Development"
+    ],
+    "file": "all_static_pages/profiles/mobile.html"
+  },
+  {
+    "id": "qa-testing",
+    "title": "QA & Testing Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "QA & Testing",
+    "label": "Profiles / QA & Testing",
+    "url": "/explore/profiles/qa-testing/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "QA & Testing"
+    ],
+    "file": "all_static_pages/profiles/qa-testing.html"
+  },
+  {
+    "id": "security",
+    "title": "Security Engineering Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "Security Engineering",
+    "label": "Profiles / Security Engineering",
+    "url": "/explore/profiles/security/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "Security Engineering"
+    ],
+    "file": "all_static_pages/profiles/security.html"
+  },
+  {
+    "id": "systems-embedded",
+    "title": "Systems & Embedded Engineering Jobs in India - Salaries, Skills & Career Paths | INGRID",
+    "name": "Systems & Embedded Engineering",
+    "label": "Profiles / Systems & Embedded Engineering",
+    "url": "/explore/profiles/systems-embedded/",
+    "nav": [
+      "Explore",
+      "Profiles",
+      "Systems & Embedded Engineering"
+    ],
+    "file": "all_static_pages/profiles/systems-embedded.html"
+  },
+  {
+    "id": "entry",
+    "title": "Entry Level Software Engineering Jobs in India - Salaries & Roles | INGRID",
+    "name": "Entry Level",
+    "label": "Levels / Entry Level",
+    "url": "/explore/levels/entry/",
+    "nav": [
+      "Explore",
+      "Levels",
+      "Entry Level"
+    ],
+    "file": "all_static_pages/levels/entry.html"
+  },
+  {
+    "id": "junior",
+    "title": "Junior Level Software Engineering Jobs in India - Salaries & Roles | INGRID",
+    "name": "Junior Level",
+    "label": "Levels / Junior Level",
+    "url": "/explore/levels/junior/",
+    "nav": [
+      "Explore",
+      "Levels",
+      "Junior Level"
+    ],
+    "file": "all_static_pages/levels/junior.html"
+  },
+  {
+    "id": "mid",
+    "title": "Mid Level Software Engineering Jobs in India - Salaries & Roles | INGRID",
+    "name": "Mid Level",
+    "label": "Levels / Mid Level",
+    "url": "/explore/levels/mid/",
+    "nav": [
+      "Explore",
+      "Levels",
+      "Mid Level"
+    ],
+    "file": "all_static_pages/levels/mid.html"
+  },
+  {
+    "id": "senior",
+    "title": "Senior Level Software Engineering Jobs in India - Salaries & Roles | INGRID",
+    "name": "Senior Level",
+    "label": "Levels / Senior Level",
+    "url": "/explore/levels/senior/",
+    "nav": [
+      "Explore",
+      "Levels",
+      "Senior Level"
+    ],
+    "file": "all_static_pages/levels/senior.html"
+  },
+  {
+    "id": "staff",
+    "title": "Staff Level Software Engineering Jobs in India - Salaries & Roles | INGRID",
+    "name": "Staff Level",
+    "label": "Levels / Staff Level",
+    "url": "/explore/levels/staff/",
+    "nav": [
+      "Explore",
+      "Levels",
+      "Staff Level"
+    ],
+    "file": "all_static_pages/levels/staff.html"
+  },
+  {
+    "id": "fintech",
+    "title": "Fintech Software Engineering Jobs in India - Companies & Salaries | INGRID",
+    "name": "Fintech",
+    "label": "Industries / Fintech",
+    "url": "/explore/companies/industries/fintech/",
+    "nav": [
+      "Explore",
+      "Companies",
+      "Industries",
+      "Fintech"
+    ],
+    "file": "all_static_pages/companies/industries/fintech.html"
+  },
+  {
+    "id": "cybersecurity",
+    "title": "Cybersecurity Software Engineering Jobs in India - Companies & Salaries | INGRID",
+    "name": "Cybersecurity",
+    "label": "Industries / Cybersecurity",
+    "url": "/explore/companies/industries/cybersecurity/",
+    "nav": [
+      "Explore",
+      "Companies",
+      "Industries",
+      "Cybersecurity"
+    ],
+    "file": "all_static_pages/companies/industries/cybersecurity.html"
+  },
+  {
+    "id": "maang",
+    "title": "MAANG Companies in India - Software Engineering Jobs & Salaries | INGRID",
+    "name": "MAANG",
+    "label": "Org Type / MAANG",
+    "url": "/explore/companies/org-type/maang/",
+    "nav": [
+      "Explore",
+      "Companies",
+      "Org-type",
+      "MAANG"
+    ],
+    "file": "all_static_pages/companies/org-type/maang.html"
+  },
+  {
+    "id": "witch",
+    "title": "WITCH Companies in India - Software Engineering Jobs & Salaries | INGRID",
+    "name": "WITCH",
+    "label": "Org Type / WITCH",
+    "url": "/explore/companies/org-type/witch/",
+    "nav": [
+      "Explore",
+      "Companies",
+      "Org-type",
+      "WITCH"
+    ],
+    "file": "all_static_pages/companies/org-type/witch.html"
+  },
+  {
+    "id": "bangalore",
+    "title": "Software Engineering Jobs in Bangalore - Salaries, Companies & Roles | INGRID",
+    "name": "Bangalore",
+    "label": "Cities / Bangalore",
+    "url": "/explore/cities/bangalore/",
+    "nav": [
+      "Explore",
+      "Cities",
+      "Bangalore"
+    ],
+    "file": "all_static_pages/cities/bangalore.html"
+  },
+  {
+    "id": "chennai",
+    "title": "Software Engineering Jobs in Chennai - Salaries, Companies & Roles | INGRID",
+    "name": "Chennai",
+    "label": "Cities / Chennai",
+    "url": "/explore/cities/chennai/",
+    "nav": [
+      "Explore",
+      "Cities",
+      "Chennai"
+    ],
+    "file": "all_static_pages/cities/chennai.html"
+  },
+  {
+    "id": "delhi-ncr",
+    "title": "Software Engineering Jobs in Delhi NCR - Salaries, Companies & Roles | INGRID",
+    "name": "Delhi NCR",
+    "label": "Cities / Delhi NCR",
+    "url": "/explore/cities/delhi-ncr/",
+    "nav": [
+      "Explore",
+      "Cities",
+      "Delhi NCR"
+    ],
+    "file": "all_static_pages/cities/delhi-ncr.html"
+  },
+  {
+    "id": "hyderabad",
+    "title": "Software Engineering Jobs in Hyderabad - Salaries, Companies & Roles | INGRID",
+    "name": "Hyderabad",
+    "label": "Cities / Hyderabad",
+    "url": "/explore/cities/hyderabad/",
+    "nav": [
+      "Explore",
+      "Cities",
+      "Hyderabad"
+    ],
+    "file": "all_static_pages/cities/hyderabad.html"
+  },
+  {
+    "id": "kolkata",
+    "title": "Software Engineering Jobs in Kolkata - Salaries, Companies & Roles | INGRID",
+    "name": "Kolkata",
+    "label": "Cities / Kolkata",
+    "url": "/explore/cities/kolkata/",
+    "nav": [
+      "Explore",
+      "Cities",
+      "Kolkata"
+    ],
+    "file": "all_static_pages/cities/kolkata.html"
+  },
+  {
+    "id": "mumbai",
+    "title": "Software Engineering Jobs in Mumbai Region - Salaries, Companies & Roles | INGRID",
+    "name": "Mumbai Region",
+    "label": "Cities / Mumbai Region",
+    "url": "/explore/cities/mumbai/",
+    "nav": [
+      "Explore",
+      "Cities",
+      "Mumbai Region"
+    ],
+    "file": "all_static_pages/cities/mumbai.html"
+  },
+  {
+    "id": "pune",
+    "title": "Software Engineering Jobs in Pune - Salaries, Companies & Roles | INGRID",
+    "name": "Pune",
+    "label": "Cities / Pune",
+    "url": "/explore/cities/pune/",
+    "nav": [
+      "Explore",
+      "Cities",
+      "Pune"
+    ],
+    "file": "all_static_pages/cities/pune.html"
+  }
+]

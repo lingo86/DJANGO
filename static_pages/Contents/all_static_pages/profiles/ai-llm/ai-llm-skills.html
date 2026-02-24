@@ -1,0 +1,835 @@
+<style>
+    /* --- SHARED --- */
+    .section-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 3px;
+      color: var(--signal);
+      margin-bottom: 0.75rem;
+    }
+    .deco-line {
+      width: 100px; height: 2px; margin: 0 auto;
+      background: linear-gradient(to right, transparent, var(--signal), transparent);
+    }
+
+    /* --- PRIMARY PROFILE INTRO --- */
+    .profile-intro {
+      max-width: 1400px; margin: 0 auto;
+      padding: 2.5rem 3rem;
+    }
+    .profile-intro h1 {
+      font-size: clamp(1.75rem, 5vw + 0.5rem, 3rem);
+      font-weight: 700; line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+    .profile-intro p {
+      color: var(--ink-light); font-weight: 300;
+      max-width: 860px; margin-bottom: 0.75rem;
+      font-size: 1.05rem;
+    }
+
+    /* --- TWO-PANEL LAYOUT --- */
+    .panel-section {
+      max-width: 1400px; margin: 0 auto;
+      padding: 1rem 3rem 3rem;
+    }
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* --- LEFT PANEL --- */
+    .left-panel {
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .left-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      border-radius: 4px;
+      padding: 2rem;
+    }
+    .left-card + .left-card {
+      border-top: none;
+      border-radius: 0 0 4px 4px;
+    }
+    .left-card:first-child {
+      border-radius: 4px 4px 0 0;
+    }
+    .left-card-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 2px;
+      color: var(--signal); margin-bottom: 0.5rem;
+    }
+    .left-card-desc {
+      color: var(--ink-light); font-weight: 300;
+      font-size: 0.92rem; margin-bottom: 1.25rem;
+      line-height: 1.7;
+    }
+
+    /* --- SECONDARY PROFILE PILLS --- */
+    .sec-pills {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+    }
+    .sec-pill {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem; font-weight: 400;
+      padding: 0.55rem 1rem;
+      background: var(--signal-light);
+      border: 1px solid rgba(26, 107, 107, 0.15);
+      color: var(--signal);
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+    .sec-pill:hover {
+      background: var(--signal);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .sec-pill:active { transform: scale(0.97); }
+    .sec-pill.active {
+      background: var(--signal);
+      color: var(--white);
+      box-shadow: 0 4px 12px var(--signal-glow);
+    }
+    .sec-pill .pill-pct {
+      margin-left: 0.4rem;
+      opacity: 0.75;
+    }
+
+    /* --- AUXILIARY BARS --- */
+    .aux-list {
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .aux-row {
+      display: flex; align-items: center; gap: 0.6rem;
+      cursor: pointer;
+      padding: 0.3rem 0;
+      border-radius: 3px;
+      transition: background 0.15s ease;
+    }
+    .aux-row:hover { background: var(--signal-light); }
+    .aux-row.active { background: var(--signal-light); }
+    .aux-row-label {
+      flex: 0 0 150px;
+      font-size: 0.88rem; font-weight: 400;
+      text-align: right;
+      transition: color 0.2s ease;
+    }
+    .aux-row.active .aux-row-label { color: var(--signal); font-weight: 600; }
+    .aux-row-track {
+      flex: 1; height: 18px;
+      background: rgba(26, 107, 107, 0.05);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .aux-row-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--rust);
+      transition: width 0.5s ease;
+    }
+    .aux-row-pct {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem; font-weight: 500;
+      color: var(--ink-light);
+      flex: 0 0 42px;
+    }
+
+    /* --- RIGHT PANEL --- */
+    .right-panel {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      border-radius: 4px;
+      padding: 2rem;
+      min-height: 400px;
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+    }
+    .right-panel::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(to right, var(--signal), var(--moss));
+      transform: scaleX(0.3); transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .right-panel:hover::before { transform: scaleX(1); }
+    .right-panel:hover {
+      box-shadow: 0 12px 30px rgba(42, 36, 25, 0.08);
+    }
+
+    .right-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 0.5rem;
+    }
+    .right-header-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 2px;
+      color: var(--signal);
+    }
+    .right-header-pct {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem; font-weight: 600;
+      color: var(--signal);
+      padding: 0.2rem 0.6rem;
+      background: var(--signal-light);
+      border-radius: 3px;
+    }
+    .right-title {
+      font-size: 1.5rem; font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .right-desc {
+      color: var(--ink-light); font-weight: 300;
+      font-size: 0.95rem; margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+    .close-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem; font-weight: 500;
+      color: var(--ink-light);
+      background: none; border: 1px solid var(--sepia);
+      padding: 0.3rem 0.7rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+      margin-left: 0.75rem;
+    }
+    .close-btn:hover {
+      border-color: var(--signal); color: var(--signal);
+    }
+
+    /* --- FOUNDATION CATEGORY GROUPS --- */
+    .found-category {
+      margin-bottom: 1.25rem;
+    }
+    .found-category-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 2px;
+      color: var(--ink-light);
+      margin-bottom: 0.5rem;
+    }
+    .found-tags {
+      display: flex; flex-wrap: wrap; gap: 0.45rem;
+    }
+
+    /* --- SKILL TAGS --- */
+    .skill-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem; font-weight: 400;
+      padding: 0.4rem 0.8rem;
+      background: var(--signal-light);
+      border: 1px solid rgba(26, 107, 107, 0.15);
+      color: var(--signal);
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .skill-tag:hover {
+      background: var(--signal);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    .skill-tag:active { transform: scale(0.97); }
+    .skill-tag.moss-tag {
+      background: rgba(74, 103, 65, 0.08);
+      border-color: rgba(74, 103, 65, 0.2);
+      color: var(--moss);
+    }
+    .skill-tag.moss-tag:hover { background: var(--moss); color: var(--white); }
+    .skill-tag.rust-tag {
+      background: rgba(181, 101, 74, 0.08);
+      border-color: rgba(181, 101, 74, 0.2);
+      color: var(--rust);
+    }
+    .skill-tag.rust-tag:hover { background: var(--rust); color: var(--white); }
+    .skill-tag.sage-tag {
+      background: rgba(138, 154, 126, 0.1);
+      border-color: rgba(138, 154, 126, 0.2);
+      color: var(--sage);
+    }
+    .skill-tag.sage-tag:hover { background: var(--sage); color: var(--white); }
+    .skill-tag.gold-tag {
+      background: rgba(201, 169, 97, 0.08);
+      border-color: rgba(201, 169, 97, 0.2);
+      color: var(--gold);
+    }
+    .skill-tag.gold-tag:hover { background: var(--gold); color: var(--white); }
+
+    /* --- SUBCATEGORY IN DETAIL VIEW --- */
+    .detail-subcategory {
+      margin-bottom: 1rem;
+    }
+    .detail-sub-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem; font-weight: 500;
+      text-transform: uppercase; letter-spacing: 2px;
+      color: var(--ink-light);
+      margin-bottom: 0.45rem;
+    }
+
+    /* --- RIGHT PANEL TRANSITION --- */
+    .right-content {
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- SECTION 2: PROFESSIONAL KNOWLEDGE --- */
+    .prof-section {
+      max-width: 1400px; margin: 0 auto;
+      padding: 3rem 3rem 4rem;
+    }
+    .prof-section h2 {
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .prof-section-desc {
+      color: var(--ink-light); font-weight: 300;
+      max-width: 800px; margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+    .prof-list {
+      display: flex; flex-direction: column; gap: 0;
+      max-width: 920px;
+    }
+    .prof-row {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.45rem 0.5rem;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: background 0.15s ease;
+    }
+    .prof-row:hover { background: var(--signal-light); }
+    .prof-row.active { background: var(--signal-light); }
+    .prof-row-name {
+      flex: 0 0 180px;
+      font-size: 0.9rem; font-weight: 400;
+      text-align: right;
+      transition: color 0.2s ease;
+    }
+    .prof-row.active .prof-row-name { color: var(--signal); font-weight: 600; }
+    .prof-row-track {
+      flex: 1; height: 20px;
+      background: rgba(26, 107, 107, 0.04);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .prof-row-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+    .prof-row-pct {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem; font-weight: 500;
+      color: var(--ink-light);
+      flex: 0 0 42px;
+    }
+    /* Accordion detail */
+    .prof-row-detail {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.2s ease-out, padding 0.2s ease-out;
+      padding: 0 0.5rem;
+    }
+    .prof-row-detail.expanded {
+      max-height: 200px;
+      padding: 0.6rem 0.5rem 0.75rem;
+    }
+    .prof-detail-tags {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin-left: 190px;
+    }
+
+    /* --- REVEAL --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* --- MOBILE DETAIL STICKY LABEL --- */
+    .mobile-detail-label {
+      display: none;
+    }
+
+    /* --- RESPONSIVE --- */
+    @media (max-width: 899px) {
+      .profile-intro { padding: 2rem 1.5rem; }
+      .panel-section { padding: 1rem 1.5rem 2rem; }
+      .panel-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .right-panel { min-height: auto; }
+      .aux-row-label { flex: 0 0 120px; font-size: 0.82rem; }
+      .prof-section { padding: 2rem 1.5rem 3rem; }
+      .prof-row-name { flex: 0 0 130px; font-size: 0.82rem; }
+      .prof-detail-tags { margin-left: 140px; }
+      .mobile-detail-label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--signal-light);
+        border: 1px solid rgba(26, 107, 107, 0.15);
+        border-radius: 4px 4px 0 0;
+        padding: 0.6rem 1rem;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem; font-weight: 500;
+        color: var(--signal);
+        position: sticky; top: 3.5rem; z-index: 10;
+      }
+      .mobile-detail-label.hidden { display: none; }
+      .mobile-detail-label .mobile-close {
+        cursor: pointer; font-size: 1rem;
+        color: var(--ink-light);
+        background: none; border: none;
+        padding: 0 0.3rem;
+      }
+    }
+    @media (max-width: 599px) {
+      .profile-intro { padding: 1.5rem 1rem; }
+      .panel-section { padding: 0.5rem 1rem 1.5rem; }
+      .left-card { padding: 1.25rem; }
+      .right-panel { padding: 1.25rem; }
+      .aux-row { flex-wrap: wrap; }
+      .aux-row-label { flex: 0 0 100px; font-size: 0.8rem; }
+      .prof-section { padding: 1.5rem 1rem 2.5rem; }
+      .prof-row { flex-wrap: wrap; }
+      .prof-row-name { flex: none; width: 100%; text-align: left; margin-bottom: 0.2rem; }
+      .prof-row-track { width: 100%; }
+      .prof-detail-tags { margin-left: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .right-content { animation: none; }
+    }
+</style>
+
+  <!-- PRIMARY PROFILE INTRO -->
+  <section class="profile-intro reveal">
+    <div class="section-label">Primary Profile</div>
+    <h1>AI &amp; LLM Applications</h1>
+    <p>AI and LLM application developers build intelligent systems powered by large language models and machine learning. You integrate cutting-edge AI capabilities into production applications, design retrieval-augmented generation pipelines, build autonomous agents, and deploy models at scale.</p>
+    <p>Success requires combining AI expertise with software engineering discipline — building systems that are not just intelligent, but reliable, scalable, and maintainable in production. Python dominates at 72%, cloud platforms appear in 56% of postings, and Docker (44%) and Kubernetes (39%) containerize AI workloads across the board.</p>
+  </section>
+
+  <!-- TWO-PANEL SECTION -->
+  <section class="panel-section">
+    <div class="panel-grid">
+
+      <!-- LEFT PANEL -->
+      <div class="left-panel" id="leftPanel">
+        <!-- Secondary Profiles -->
+        <div class="left-card">
+          <div class="left-card-label">Secondary Profiles</div>
+          <div class="left-card-desc">The AI/LLM market splits into four specialization tracks. These sum to 100% — every posting maps to exactly one track.</div>
+          <div class="sec-pills" id="secPills"></div>
+        </div>
+        <!-- Auxiliary Roles -->
+        <div class="left-card">
+          <div class="left-card-label">Auxiliary Roles</div>
+          <div class="left-card-desc">Related capability areas that overlap with AI roles. Percentages don't sum to 100% — postings often mention multiple.</div>
+          <div class="aux-list" id="auxList"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div>
+        <div class="mobile-detail-label hidden" id="mobileLabel">
+          <span id="mobileLabelText">Showing: Foundation Technologies</span>
+          <button class="mobile-close" id="mobileClose">✕</button>
+        </div>
+        <div class="right-panel" id="rightPanel"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROFESSIONAL KNOWLEDGE SECTION -->
+  <section class="prof-section reveal">
+    <div class="section-label">Practices &amp; Principles</div>
+    <h2>Professional Knowledge</h2>
+    <p class="prof-section-desc">The conceptual foundations and methodological practices that distinguish senior practitioners from tool operators.</p>
+    <div class="prof-list" id="profList"></div>
+  </section>
+
+  <div class="deco-line" style="margin:2rem auto"></div>
+  <div style="text-align:center;padding:1rem 3rem 2rem;color:var(--ink-light);font-size:0.9rem;">
+    <p>Data derived from 224 postings · Last updated February 2026</p>
+    <p style="margin-top:0.5rem">ingrid.fyi — Career intelligence through rigorous classification</p>
+  </div>
+
+  <script>
+    /* ================================================================
+       DATA
+       ================================================================ */
+    const SECONDARY_PROFILES = [
+      {
+        id: 'llm-app',
+        title: 'LLM Application Developer',
+        pct: '42.9%',
+        desc: 'Your primary technology identity. Most roles expect depth in one specialization, though senior positions increasingly value multi-track fluency.',
+        tagClass: '',
+        categories: [
+          { name: 'Frameworks', tags: ['LangChain', 'LangGraph', 'LlamaIndex', 'Haystack', 'CrewAI', 'AutoGen', 'DSPy'] },
+          { name: 'LLM Providers', tags: ['OpenAI GPT-4', 'Anthropic Claude', 'Google Gemini', 'Azure OpenAI', 'Amazon Bedrock', 'Cohere', 'Mistral AI'] },
+          { name: 'Vector Databases', tags: ['Pinecone', 'ChromaDB', 'Weaviate', 'Milvus', 'Qdrant', 'Faiss'] },
+          { name: 'Serving & Inference', tags: ['vLLM', 'Ollama', 'TGI', 'LiteLLM'] },
+          { name: 'Observability', tags: ['LangSmith', 'Langfuse', 'Arize Phoenix'] }
+        ]
+      },
+      {
+        id: 'ml-dl',
+        title: 'ML/DL Engineer',
+        pct: '30.4%',
+        desc: 'Deep model builders focused on training, fine-tuning, and optimizing neural networks. Heavy on PyTorch, GPU computing, and MLOps infrastructure.',
+        tagClass: 'moss-tag',
+        categories: [
+          { name: 'Deep Learning', tags: ['PyTorch', 'TensorFlow', 'Keras', 'JAX'] },
+          { name: 'GPU Computing', tags: ['NVIDIA CUDA', 'TensorRT', 'DeepSpeed', 'Horovod'] },
+          { name: 'MLOps', tags: ['MLflow', 'W&B', 'Kubeflow', 'SageMaker', 'Vertex AI'] }
+        ]
+      },
+      {
+        id: 'conversational',
+        title: 'Conversational / Voice AI',
+        pct: '14.7%',
+        desc: 'Specialists in natural language understanding, speech processing, and chatbot platforms. Bridge between NLP research and conversational products.',
+        tagClass: 'rust-tag',
+        categories: [
+          { name: 'NLP Libraries', tags: ['HuggingFace Transformers', 'spaCy', 'NLTK'] },
+          { name: 'Speech Processing', tags: ['Whisper', 'Kaldi'] },
+          { name: 'Chatbot Platforms', tags: ['Dialogflow', 'Rasa'] }
+        ]
+      },
+      {
+        id: 'ai-swe',
+        title: 'AI-Integrated SWE',
+        pct: '12.1%',
+        desc: 'Software engineers on AI-product teams. Focus on backend engineering with AI as a feature — standard software stacks with ML integration points.',
+        tagClass: 'sage-tag',
+        categories: [
+          { name: 'Backend Frameworks', tags: ['Spring Boot', 'Express.js', 'FastAPI', 'Django'] },
+          { name: 'Focus', tags: ['Software engineering with AI as a feature'] }
+        ]
+      }
+    ];
+
+    const AUXILIARY_ROLES = [
+      {
+        id: 'cloud-infra',
+        title: 'Cloud & Infrastructure',
+        pct: 56.3,
+        desc: 'Infrastructure engineering capabilities that support AI deployment at scale.',
+        tagClass: 'rust-tag',
+        categories: [
+          { name: 'Cloud Providers', tags: ['AWS', 'Azure', 'GCP'] },
+          { name: 'Containers', tags: ['Docker', 'Kubernetes'] },
+          { name: 'IaC', tags: ['Terraform'] }
+        ]
+      },
+      {
+        id: 'backend-data',
+        title: 'Backend & Data Layer',
+        pct: 42.0,
+        desc: 'Server-side and data infrastructure that powers AI applications.',
+        tagClass: '',
+        categories: [
+          { name: 'Python Frameworks', tags: ['FastAPI', 'Django', 'Flask'] },
+          { name: 'Frontend', tags: ['React', 'Node.js'] },
+          { name: 'Databases', tags: ['PostgreSQL', 'MongoDB', 'Redis'] }
+        ]
+      },
+      {
+        id: 'devops',
+        title: 'DevOps / CI/CD',
+        pct: 23.2,
+        desc: 'Continuous integration and deployment practices for AI systems.',
+        tagClass: 'gold-tag',
+        categories: [
+          { name: 'Git Platforms', tags: ['GitHub', 'GitLab'] },
+          { name: 'CI/CD', tags: ['Jenkins', 'GitHub Actions', 'CircleCI'] },
+          { name: 'Monitoring', tags: ['Prometheus', 'Grafana', 'Datadog'] }
+        ]
+      },
+      {
+        id: 'frontend',
+        title: 'Frontend / UI',
+        pct: 20.5,
+        desc: 'User-facing interfaces for AI-powered applications.',
+        tagClass: 'sage-tag',
+        categories: [
+          { name: 'Frameworks', tags: ['React', 'Next.js', 'Streamlit', 'Gradio'] },
+          { name: 'Web Fundamentals', tags: ['HTML', 'CSS', 'JavaScript', 'TypeScript'] }
+        ]
+      },
+      {
+        id: 'ai-governance',
+        title: 'AI Governance & Ethics',
+        pct: 7.1,
+        desc: 'Responsible AI frameworks and compliance requirements.',
+        tagClass: 'sage-tag',
+        categories: [
+          { name: 'Practices', tags: ['Responsible AI', 'Safety Frameworks', 'Compliance', 'Bias Auditing'] }
+        ]
+      },
+      {
+        id: 'enterprise-ai',
+        title: 'Enterprise AI Platforms',
+        pct: 6.3,
+        desc: 'Managed AI services for enterprise deployment.',
+        tagClass: 'sage-tag',
+        categories: [
+          { name: 'Platforms', tags: ['Amazon Bedrock', 'Azure AI Foundry'] }
+        ]
+      }
+    ];
+
+    const FOUNDATION = [
+      { name: 'Languages', tags: ['Python 72%', 'JavaScript/TS 19%', 'Java 19%', 'C/C++ 14%', 'Go 10%', 'C# 6%'], tagClass: '' },
+      { name: 'Cloud Platforms', tags: ['AWS', 'Azure', 'GCP'], tagClass: '' },
+      { name: 'Containers & Orchestration', tags: ['Docker 44%', 'Kubernetes 39%'], tagClass: 'moss-tag' },
+      { name: 'Databases', tags: ['SQL 39%', 'NoSQL 11%', 'Search Engines 8%', 'Redis 7%', 'Vector DBs'], tagClass: 'moss-tag' },
+      { name: 'Core ML Libraries', tags: ['NumPy', 'Pandas', 'Scikit-learn', 'SciPy'], tagClass: 'sage-tag' },
+      { name: 'Version Control & APIs', tags: ['Git 15%', 'REST APIs', 'GraphQL'], tagClass: 'sage-tag' }
+    ];
+
+    const PROFESSIONAL = [
+      { name: 'AI & ML Concepts', pct: 72.3, details: ['Neural Networks', 'Optimization', 'Loss Functions', 'Evaluation Metrics'] },
+      { name: 'MLOps Practices', pct: 56.7, details: ['Model Versioning', 'Experiment Tracking', 'A/B Testing', 'Model Monitoring'] },
+      { name: 'CS Fundamentals', pct: 39.3, details: ['Algorithms', 'Data Structures', 'Complexity Analysis'] },
+      { name: 'NLP Techniques', pct: 34.0, details: ['Tokenization', 'Embeddings', 'NER', 'Semantic Search', 'Language Modeling'] },
+      { name: 'ML Techniques', pct: 26.7, details: ['Classification', 'Regression', 'Clustering', 'Feature Engineering'] },
+      { name: 'Programming', pct: 25.4, details: ['Design Patterns', 'Debugging', 'Performance Optimization'] },
+      { name: 'ML Paradigms', pct: 24.2, details: ['Supervised', 'Unsupervised', 'Reinforcement', 'Transfer Learning'] },
+      { name: 'Data Pipelines', pct: 22.4, details: ['ETL', 'Data Transformation', 'Feature Stores'] },
+      { name: 'DL Architectures', pct: 19.9, details: ['Transformers', 'CNNs', 'RNNs', 'GANs', 'Attention Mechanisms'] },
+      { name: 'Stats & Math', pct: 19.6, details: ['Probability', 'Statistics', 'Linear Algebra', 'Calculus'] },
+      { name: 'Computer Vision', pct: 18.1, details: ['Object Detection', 'Segmentation', 'Image Classification'] },
+      { name: 'System Design', pct: 17.9, details: ['Distributed Systems', 'Scalability', 'Cloud Architecture'] },
+      { name: 'CI/CD', pct: 16.4, details: ['Automated Testing', 'Continuous Training', 'Deployment Pipelines'] },
+      { name: 'Data Analysis', pct: 15.1, details: ['Exploratory Analysis', 'Visualization', 'Statistical Testing'] },
+      { name: 'Dev Practices', pct: 14.1, details: ['Code Reviews', 'Documentation', 'Collaboration'] },
+      { name: 'DevOps', pct: 11.8, details: ['Infrastructure Automation', 'Monitoring', 'Operations'] },
+      { name: 'Architecture', pct: 11.8, details: ['Software Architecture', 'Component Integration'] },
+      { name: 'Agile', pct: 10.3, details: ['Scrum', 'Kanban', 'Iterative Development'] },
+      { name: 'Observability', pct: 8.8, details: ['Monitoring', 'Logging', 'Alerting', 'Performance Analysis'] },
+      { name: 'Speech & Audio', pct: 7.6, details: ['Speech Recognition', 'Audio Features', 'Signal Processing'] }
+    ];
+
+    /* ================================================================
+       STATE
+       ================================================================ */
+    let activeSelection = null;
+
+    /* ================================================================
+       RENDERERS
+       ================================================================ */
+
+    function renderLeftPanel() {
+      const pillsEl = document.getElementById('secPills');
+      pillsEl.innerHTML = SECONDARY_PROFILES.map(s =>
+        `<span class="sec-pill${activeSelection?.type === 'sec' && activeSelection.id === s.id ? ' active' : ''}" data-type="sec" data-id="${s.id}">${s.title}<span class="pill-pct">${s.pct}</span></span>`
+      ).join('');
+
+      const auxEl = document.getElementById('auxList');
+      const maxAux = AUXILIARY_ROLES[0].pct;
+      auxEl.innerHTML = AUXILIARY_ROLES.map(a =>
+        `<div class="aux-row${activeSelection?.type === 'aux' && activeSelection.id === a.id ? ' active' : ''}" data-type="aux" data-id="${a.id}">
+          <div class="aux-row-label">${a.title}</div>
+          <div class="aux-row-track"><div class="aux-row-fill" style="width:${(a.pct / maxAux) * 100}%"></div></div>
+          <div class="aux-row-pct">${a.pct}%</div>
+        </div>`
+      ).join('');
+    }
+
+    function renderRightPanel() {
+      const el = document.getElementById('rightPanel');
+      const mobileLabel = document.getElementById('mobileLabel');
+      const mobileLabelText = document.getElementById('mobileLabelText');
+
+      if (!activeSelection) {
+        mobileLabel.classList.add('hidden');
+        el.innerHTML = `<div class="right-content">
+          <div class="right-header">
+            <div class="right-header-label">Foundation Technologies</div>
+            <div class="right-header-pct">77%</div>
+          </div>
+          <div class="right-title">Universal Skills</div>
+          <div class="right-desc">The shared bedrock across all AI specializations — languages, cloud platforms, databases, and containers that underpin every AI application.</div>
+          ${FOUNDATION.map(f => `
+            <div class="found-category">
+              <div class="found-category-label">${f.name}</div>
+              <div class="found-tags">${f.tags.map(t => `<span class="skill-tag ${f.tagClass}">${t}</span>`).join('')}</div>
+            </div>
+          `).join('')}
+        </div>`;
+        return;
+      }
+
+      if (activeSelection.type === 'sec') {
+        const prof = SECONDARY_PROFILES.find(s => s.id === activeSelection.id);
+        mobileLabelText.textContent = `Showing: ${prof.title}`;
+        mobileLabel.classList.remove('hidden');
+        el.innerHTML = `<div class="right-content">
+          <div class="right-header">
+            <div class="right-header-label">${prof.title}</div>
+            <div style="display:flex;align-items:center">
+              <div class="right-header-pct">${prof.pct}</div>
+              <button class="close-btn" id="closeDetail">✕</button>
+            </div>
+          </div>
+          <div class="right-title">${prof.title}</div>
+          <div class="right-desc">${prof.desc}</div>
+          ${prof.categories.map(c => `
+            <div class="detail-subcategory">
+              <div class="detail-sub-label">${c.name}</div>
+              <div class="found-tags">${c.tags.map(t => `<span class="skill-tag ${prof.tagClass}">${t}</span>`).join('')}</div>
+            </div>
+          `).join('')}
+        </div>`;
+      }
+
+      if (activeSelection.type === 'aux') {
+        const role = AUXILIARY_ROLES.find(a => a.id === activeSelection.id);
+        mobileLabelText.textContent = `Showing: ${role.title}`;
+        mobileLabel.classList.remove('hidden');
+        el.innerHTML = `<div class="right-content">
+          <div class="right-header">
+            <div class="right-header-label">${role.title}</div>
+            <div style="display:flex;align-items:center">
+              <div class="right-header-pct">${role.pct}%</div>
+              <button class="close-btn" id="closeDetail">✕</button>
+            </div>
+          </div>
+          <div class="right-title">${role.title}</div>
+          <div class="right-desc">${role.desc}</div>
+          ${role.categories.map(c => `
+            <div class="detail-subcategory">
+              <div class="detail-sub-label">${c.name}</div>
+              <div class="found-tags">${c.tags.map(t => `<span class="skill-tag ${role.tagClass}">${t}</span>`).join('')}</div>
+            </div>
+          `).join('')}
+        </div>`;
+      }
+
+      const closeBtn = document.getElementById('closeDetail');
+      if (closeBtn) {
+        closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          activeSelection = null;
+          renderLeftPanel();
+          renderRightPanel();
+        });
+      }
+    }
+
+    function renderProfessional() {
+      const el = document.getElementById('profList');
+      const maxPct = PROFESSIONAL[0].pct;
+      const colors = ['var(--signal)', 'var(--moss)', 'var(--sage)', 'var(--rust)', 'var(--gold)'];
+
+      el.innerHTML = PROFESSIONAL.map((p, i) => {
+        const color = colors[Math.min(Math.floor(i / 4), colors.length - 1)];
+        return `
+          <div class="prof-row" data-prof-idx="${i}">
+            <div class="prof-row-name">${p.name}</div>
+            <div class="prof-row-track"><div class="prof-row-fill" style="width:${(p.pct / maxPct) * 100}%;background:${color}"></div></div>
+            <div class="prof-row-pct">${p.pct}%</div>
+          </div>
+          <div class="prof-row-detail" data-prof-detail="${i}">
+            <div class="prof-detail-tags">
+              ${p.details.map(d => `<span class="skill-tag">${d}</span>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    /* ================================================================
+       EVENT HANDLERS
+       ================================================================ */
+
+    document.getElementById('leftPanel').addEventListener('click', (e) => {
+      const pill = e.target.closest('.sec-pill');
+      const row = e.target.closest('.aux-row');
+      const target = pill || row;
+      if (!target) return;
+
+      const type = target.dataset.type;
+      const id = target.dataset.id;
+
+      if (activeSelection && activeSelection.type === type && activeSelection.id === id) {
+        activeSelection = null;
+      } else {
+        activeSelection = { type, id };
+      }
+
+      renderLeftPanel();
+      renderRightPanel();
+
+      if (window.innerWidth <= 899) {
+        const rightEl = document.getElementById('rightPanel');
+        rightEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    document.getElementById('mobileClose').addEventListener('click', () => {
+      activeSelection = null;
+      renderLeftPanel();
+      renderRightPanel();
+    });
+
+    document.getElementById('profList').addEventListener('click', (e) => {
+      const row = e.target.closest('.prof-row');
+      if (!row) return;
+      const idx = row.dataset.profIdx;
+
+      document.querySelectorAll('.prof-row-detail.expanded').forEach(el => {
+        if (el.dataset.profDetail !== idx) el.classList.remove('expanded');
+      });
+      document.querySelectorAll('.prof-row.active').forEach(el => {
+        if (el.dataset.profIdx !== idx) el.classList.remove('active');
+      });
+
+      const detail = document.querySelector(`[data-prof-detail="${idx}"]`);
+      detail.classList.toggle('expanded');
+      row.classList.toggle('active');
+    });
+
+    /* ================================================================
+       SCROLL REVEAL
+       ================================================================ */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ================================================================
+       INITIAL RENDER
+       ================================================================ */
+    renderLeftPanel();
+    renderRightPanel();
+    renderProfessional();
+  </script>

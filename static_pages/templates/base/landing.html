@@ -1,0 +1,28 @@
+{% extends "base/base.html" %}
+
+{% block title %}Home{% endblock %}
+{% block meta_description %}Explore India's software engineering job market with data-driven insights.{% endblock %}
+
+{% block content %}
+<div class="landing-container">
+    <h1>Astrid</h1>
+    <p class="landing-subtitle">India's Software Engineering Job Market Intelligence</p>
+
+    {% for cat in categories %}
+    <section class="category-card">
+        <h2><a href="/{{ cat.slug }}/">{{ cat.name }}</a></h2>
+        <p>{{ cat.description }}</p>
+        <ul class="page-list">
+            {% for page in cat.pages %}
+            <li>
+                <a href="/{{ cat.slug }}/{{ page.slug }}/">{{ page.title }}</a>
+                <span class="page-desc">{{ page.description }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% empty %}
+    <p>No pages yet. Add entries to the registry to get started.</p>
+    {% endfor %}
+</div>
+{% endblock %}

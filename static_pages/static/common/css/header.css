@@ -1,0 +1,585 @@
+/* ═══════════════════════════════════════════════════════════
+   HEADER — Matches standalone page look & feel exactly
+   Logo: ingrid.fyi  |  Padding: 1.5rem 3rem  |  Parchment bg
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Sticky container ── */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--parchment);
+}
+
+/* ═══════════════════════════════════════
+   ROW 1 — Main nav bar
+   Mirrors: .site-header from standalone
+   ═══════════════════════════════════════ */
+.header-row1 {
+    border-bottom: 1px solid var(--sepia);
+    transition: padding 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header-row1 .header-inner {
+    display: flex;
+    align-items: center;
+    padding: 1.5rem 3rem;
+    transition: padding 0.3s ease;
+}
+
+/* Scroll-shrink — same as standalone .site-header.scrolled */
+.site-header.scrolled .header-row1 {
+    box-shadow: 0 2px 12px rgba(42, 36, 25, 0.08);
+}
+
+.site-header.scrolled .header-row1 .header-inner {
+    padding: 0.8rem 3rem;
+}
+
+/* ── Logo — exact match: .site-title from standalone ── */
+.site-title {
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.5px;
+    text-decoration: none;
+    flex-shrink: 0;
+    margin-right: 2.5rem;
+}
+
+.site-title:hover {
+    color: var(--ink);
+}
+
+.site-title .dot {
+    color: var(--signal);
+}
+
+/* ── Desktop nav ── */
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+.nav-item {
+    position: relative;
+}
+
+.nav-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s ease;
+}
+
+.nav-label:hover {
+    color: var(--ink);
+}
+
+/* Active nav underline */
+.nav-label.nav-active {
+    color: var(--signal);
+    font-weight: 500;
+}
+
+.nav-label.nav-active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0.8rem;
+    right: 0.8rem;
+    height: 2px;
+    background: var(--signal);
+}
+
+.caret-down {
+    font-size: 0.55rem;
+    opacity: 0.5;
+}
+
+/* ── Dropdown container ── */
+.nav-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: 0.5rem;
+    z-index: 101;
+}
+
+.nav-item.dropdown-open > .nav-dropdown {
+    display: block;
+}
+
+/* ── Dropdown panel (each level) ── */
+.dropdown-panel {
+    background: var(--white);
+    border: 1px solid var(--sepia);
+    border-radius: 4px;
+    box-shadow: 0 8px 30px rgba(42, 36, 25, 0.1);
+    min-width: 230px;
+    padding: 0.4rem 0;
+}
+
+/* ── Leaf link ── */
+.dropdown-link {
+    display: block;
+    padding: 0.5rem 1.3rem;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.dropdown-link:hover {
+    background: var(--signal-light);
+    color: var(--signal);
+}
+
+.dropdown-link.active {
+    font-weight: 700;
+    color: var(--signal);
+    background: var(--signal-light);
+}
+
+/* ── Parent item (category header, not a link) ── */
+.dropdown-parent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1.3rem;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--ink);
+    white-space: nowrap;
+    cursor: default;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.dropdown-parent--link {
+    cursor: pointer;
+}
+
+.dropdown-parent--link:hover {
+    background: var(--signal-light);
+    color: var(--signal);
+}
+
+.dropdown-parent.active {
+    font-weight: 700;
+    color: var(--signal);
+}
+
+.caret-right {
+    font-size: 0.5rem;
+    opacity: 0.4;
+    margin-left: 1.2rem;
+}
+
+/* ── Flyout group ── */
+.dropdown-group {
+    position: relative;
+}
+
+.dropdown-group:hover > .dropdown-parent {
+    background: var(--signal-light);
+    color: var(--signal);
+}
+
+.dropdown-flyout {
+    display: none;
+    position: absolute;
+    top: -0.4rem;
+    left: 100%;
+    padding-left: 0.25rem;
+    z-index: 102;
+}
+
+.dropdown-group:hover > .dropdown-flyout {
+    display: block;
+}
+
+/* ── Hamburger (hidden on desktop) ── */
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 0.25rem;
+    line-height: 1;
+}
+
+/* ── Auth section ── */
+.header-auth {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.sign-in-btn {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--white);
+    background: var(--signal);
+    border: 1px solid var(--signal);
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sign-in-btn:hover {
+    box-shadow: 0 2px 12px var(--signal-glow);
+}
+
+/* ── Avatar ── */
+.avatar-wrapper {
+    position: relative;
+}
+
+.avatar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+}
+
+.avatar-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--signal);
+    color: var(--white);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.avatar-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding-top: 0.5rem;
+    z-index: 101;
+    background: var(--white);
+    border: 1px solid var(--sepia);
+    border-radius: 4px;
+    box-shadow: 0 8px 30px rgba(42, 36, 25, 0.1);
+    min-width: 160px;
+    padding: 0.4rem 0;
+}
+
+.avatar-wrapper.dropdown-open > .avatar-dropdown {
+    display: block;
+}
+
+.avatar-link {
+    display: block;
+    padding: 0.5rem 1.3rem;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.avatar-link:hover {
+    background: var(--signal-light);
+    color: var(--signal);
+}
+
+
+/* ═══════════════════════════════════════
+   ROW 2 — Breadcrumb strip
+   Mirrors: .breadcrumb from standalone
+   ═══════════════════════════════════════ */
+.header-row2 {
+    background: var(--parchment);
+    border-bottom: 1px solid var(--sepia);
+}
+
+.header-row2 .header-inner {
+    padding: 0.35rem 3rem;
+}
+
+.breadcrumb-strip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--ink-light);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.breadcrumb-sep {
+    margin: 0 0.4rem;
+    color: var(--sepia);
+}
+
+.breadcrumb-current {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.breadcrumb-promo {
+    color: var(--ink-light);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0.5px;
+}
+
+
+/* ═══════════════════════════════════════
+   MOBILE NAV OVERLAY
+   ═══════════════════════════════════════ */
+.mobile-nav-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(42, 36, 25, 0.3);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.mobile-nav-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-nav-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--parchment);
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 30px rgba(42, 36, 25, 0.15);
+}
+
+.mobile-nav-header {
+    display: flex;
+    align-items: center;
+    padding: 1rem 1.2rem;
+    border-bottom: 1px solid var(--sepia);
+    gap: 0.75rem;
+}
+
+.mobile-nav-header .site-title {
+    flex: 1;
+    margin-right: 0;
+}
+
+.mobile-nav-close {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 0.25rem;
+    line-height: 1;
+}
+
+.mobile-nav-content {
+    padding: 0.5rem 0;
+}
+
+/* ── Mobile nav sections ── */
+.mobile-nav-section-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.75rem 1.3rem;
+    background: none;
+    border: none;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease;
+}
+
+.mobile-nav-section-label:hover {
+    background: var(--signal-light);
+}
+
+.mobile-caret {
+    font-size: 0.55rem;
+    opacity: 0.4;
+    transition: transform 0.2s ease;
+}
+
+.mobile-nav-section.expanded > .mobile-nav-section-label .mobile-caret {
+    transform: rotate(90deg);
+}
+
+.mobile-nav-children {
+    display: none;
+    padding-left: 1rem;
+}
+
+.mobile-nav-section.expanded > .mobile-nav-children {
+    display: block;
+}
+
+.mobile-nav-link {
+    display: block;
+    padding: 0.55rem 1.3rem;
+    font-family: 'Crimson Pro', serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--ink);
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mobile-nav-link:hover {
+    background: var(--signal-light);
+    color: var(--signal);
+}
+
+/* ── Mobile drill-down back button ── */
+.mobile-nav-back {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem 1.3rem;
+    background: none;
+    border: none;
+    border-bottom: 1px dashed var(--sepia);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--signal);
+    cursor: pointer;
+    text-align: left;
+    margin-bottom: 0.25rem;
+    transition: background 0.15s ease;
+}
+
+.mobile-nav-back:hover {
+    background: var(--signal-light);
+}
+
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — Tablet (< 900px)
+   Mirrors standalone: padding 1rem 1.5rem
+   ═══════════════════════════════════════ */
+@media (max-width: 899px) {
+    .header-row1 .header-inner {
+        padding: 1rem 1.5rem;
+    }
+
+    .site-header.scrolled .header-row1 .header-inner {
+        padding: 0.6rem 1.5rem;
+    }
+
+    .header-row2 .header-inner {
+        padding: 0.35rem 1.5rem;
+    }
+}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE — Mobile (< 600px)
+   Mirrors standalone: padding 1rem
+   ═══════════════════════════════════════ */
+@media (max-width: 599px) {
+    .header-row1 .header-inner {
+        padding: 1rem;
+    }
+
+    .site-header.scrolled .header-row1 .header-inner {
+        padding: 0.6rem 1rem;
+    }
+
+    .header-row2 .header-inner {
+        padding: 0.3rem 1rem;
+    }
+
+    /* Hide desktop nav, show hamburger */
+    .header-nav {
+        display: none;
+    }
+
+    .hamburger {
+        display: block;
+        margin-left: auto;
+        margin-right: 0.5rem;
+    }
+
+    .header-auth {
+        margin-left: 0;
+    }
+
+    /* Breadcrumb: show only last 2 segments */
+    .breadcrumb-strip .breadcrumb-segment {
+        display: none;
+    }
+
+    .breadcrumb-strip .breadcrumb-sep {
+        display: none;
+    }
+
+    .breadcrumb-strip .breadcrumb-segment:nth-last-child(1),
+    .breadcrumb-strip .breadcrumb-segment:nth-last-child(3) {
+        display: inline;
+    }
+
+    .breadcrumb-strip .breadcrumb-sep:nth-last-child(2) {
+        display: inline;
+    }
+
+    .breadcrumb-promo {
+        display: inline;
+    }
+}
+
+/* ═══════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+    * { transition-duration: 0s !important; animation-duration: 0s !important; }
+}

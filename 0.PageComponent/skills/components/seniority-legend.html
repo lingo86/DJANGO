@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills Frontend — Seniority Legend</title>
+<link rel="stylesheet" href="../../profiles/components/design-tokens.css">
+<style>
+  .seniority-legend {
+    background: var(--color-bg-white);
+    border: 0.8px solid var(--color-border);
+    display: flex;
+    padding: 24px 40px;
+  }
+  .seniority-legend__col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3.2px;
+  }
+  .seniority-legend__level {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: var(--text-label);
+    color: var(--color-accent-teal);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 18.72px;
+  }
+  .seniority-legend__desc {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    font-size: 14.08px;
+    line-height: 21.12px;
+    color: var(--color-text-secondary);
+  }
+</style>
+</head>
+<body>
+  <div class="seniority-legend" data-node-id="0:37">
+    <div class="seniority-legend__col" data-node-id="0:38">
+      <div class="seniority-legend__level" data-node-id="0:40">Entry</div>
+      <div class="seniority-legend__desc" data-node-id="0:43">0 years. Fresh graduates.</div>
+    </div>
+    <div class="seniority-legend__col" data-node-id="0:45">
+      <div class="seniority-legend__level" data-node-id="0:47">Junior</div>
+      <div class="seniority-legend__desc" data-node-id="0:50">0&ndash;2 years. Guided work.</div>
+    </div>
+    <div class="seniority-legend__col" data-node-id="0:52">
+      <div class="seniority-legend__level" data-node-id="0:54">Mid</div>
+      <div class="seniority-legend__desc" data-node-id="0:57">2&ndash;5 years. Independent.</div>
+    </div>
+    <div class="seniority-legend__col" data-node-id="0:59">
+      <div class="seniority-legend__level" data-node-id="0:61">Senior</div>
+      <div class="seniority-legend__desc" data-node-id="0:64">5&ndash;8 years. Tech leadership.</div>
+    </div>
+    <div class="seniority-legend__col" data-node-id="0:66">
+      <div class="seniority-legend__level" data-node-id="0:68">Staff</div>
+      <div class="seniority-legend__desc" data-node-id="0:71">8+ years. Architecture.</div>
+    </div>
+  </div>
+</body>
+</html>

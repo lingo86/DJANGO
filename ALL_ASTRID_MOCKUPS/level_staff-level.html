@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff-Level Software Engineer — Career Intelligence | Ingrid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* BASE STYLES */
+    :root {
+      --parchment: #f8f6f0;
+      --ink: #2a2419;
+      --ink-light: #5a524a;
+      --sepia: #d4c4a8;
+      --signal: #1a6b6b;
+      --signal-light: rgba(26, 107, 107, 0.08);
+      --signal-glow: rgba(26, 107, 107, 0.25);
+      --moss: #4a6741;
+      --sage: #8a9a7e;
+      --rust: #b5654a;
+      --gold: #c9a961;
+      --white: #fff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Crimson Pro', serif;
+      background: var(--parchment);
+      color: var(--ink);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* --- HEADER --- */
+    .staff-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 3rem;
+      background: var(--parchment);
+      border-bottom: 1px solid transparent;
+      transition: padding 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .staff-header.scrolled {
+      padding: 0.8rem 3rem;
+      border-bottom: 1px solid var(--sepia);
+      box-shadow: 0 2px 12px rgba(42, 36, 25, 0.06);
+    }
+    .staff-brand {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+    .staff-brand .accent-dot {
+      color: var(--signal);
+    }
+    .staff-breadcrumb {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* --- PAGE-SPECIFIC STYLES --- */
+
+    /* Hero */
+    .staff-hero {
+      padding: 10rem 3rem 4rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .staff-hero-label {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--signal);
+      margin-bottom: 1.2rem;
+    }
+    .staff-hero-title {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 700;
+      font-size: clamp(1.75rem, 5vw + 0.5rem, 3.5rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 0.6rem;
+    }
+    .staff-hero-subtitle {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 600;
+      font-size: clamp(1.1rem, 2vw, 1.4rem);
+      line-height: 1.5;
+      color: var(--ink-light);
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+    }
+    .staff-hero-description {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 300;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--ink);
+      max-width: 900px;
+    }
+
+    /* Main Content */
+    .staff-main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 3rem 6rem;
+    }
+
+    .staff-section {
+      margin-bottom: 5rem;
+      scroll-margin-top: 6rem;
+    }
+
+    .staff-section-header {
+      border-top: 2px solid var(--sepia);
+      padding-top: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .staff-section-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--signal);
+      margin-bottom: 0.8rem;
+    }
+
+    .staff-section-intro {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 400;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      color: var(--ink);
+      margin-bottom: 2.5rem;
+      max-width: 900px;
+    }
+
+    .staff-prose {
+      font-family: 'Crimson Pro', serif;
+      font-weight: 300;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+
+    .staff-prose strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Company Cards */
+    .staff-company-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .staff-company-card {
+      background: var(--white);
+      border: 1px solid var(--sepia);
+      border-radius: 4px;
+      padding: 2rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .staff-company-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(42, 36, 25, 0.08);
+    }
+
+    .staff-company-card-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .staff-company-name {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--signal);
+    }
+
+    .staff-company-share {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 0.5px;
+    }
+
+    .staff-company-meta {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      margin-bottom: 1rem;
+    }
+
+    .staff-company-indicator {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.3rem 0.7rem;
+      border-radius: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .staff-company-indicator.peak {
+      background: var(--signal-light);
+      color: var(--signal);
+      border: 1px solid var(--signal);
+    }
+
+    .staff-company-indicator.over-indexed {
+      background: rgba(181, 101, 74, 0.08);
+      border: 1px solid var(--rust);
+      color: var(--rust);
+    }
+
+    .staff-company-indicator.in-line {
+      background: rgba(138, 154, 126, 0.08);
+      border: 1px solid var(--sage);
+      color: var(--moss);
+    }
+
+    .staff-company-indicator.collapses {
+      background: rgba(90, 82, 74, 0.08);
+      border: 1px solid var(--ink-light);
+      color: var(--ink-light);
+    }
+
+    .staff-role-distribution {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--ink);
+      margin-bottom: 1.2rem;
+    }
+
+    .staff-company-insight {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--ink);
+    }
+
+    /* Role Matchmaking Section */
+    .staff-role-match-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .staff-role-match-item {
+      background: var(--white);
+      border-left: 3px solid var(--signal);
+      padding: 1.5rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .staff-role-match-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--signal);
+      margin-bottom: 0.8rem;
+    }
+
+    .staff-role-match-targets {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .staff-role-match-note {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ink-light);
+      font-style: italic;
+    }
+
+    /* Archetypes Section */
+    .staff-archetype-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .staff-archetype-card {
+      background: linear-gradient(135deg, var(--white) 0%, var(--parchment) 100%);
+      border: 1px solid var(--sepia);
+      border-radius: 4px;
+      padding: 2rem;
+    }
+
+    .staff-archetype-name {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--signal);
+      margin-bottom: 1rem;
+    }
+
+    .staff-archetype-description {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--ink);
+    }
+
+    /* Beyond Postings Section */
+    .staff-insight-box {
+      background: var(--signal-light);
+      border-left: 4px solid var(--signal);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .staff-insight-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--signal);
+      margin-bottom: 1.2rem;
+    }
+
+    .staff-insight-content {
+      font-family: 'Crimson Pro', serif;
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--ink);
+    }
+
+    .staff-insight-content p {
+      margin-bottom: 1rem;
+    }
+
+    .staff-insight-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    .staff-footer {
+      border-top: 1px solid var(--sepia);
+      padding: 3rem;
+      text-align: center;
+    }
+
+    .staff-footer-text {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--ink-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .staff-header {
+        padding: 1.2rem 1.5rem;
+      }
+      .staff-header.scrolled {
+        padding: 0.8rem 1.5rem;
+      }
+      .staff-hero {
+        padding: 8rem 1.5rem 3rem;
+      }
+      .staff-main {
+        padding: 0 1.5rem 4rem;
+      }
+      .staff-company-card,
+      .staff-archetype-card,
+      .staff-role-match-item,
+      .staff-insight-box {
+        padding: 1.5rem;
+      }
+    }
+
+    /* Utility classes */
+    .staff-text-center {
+      text-align: center;
+    }
+
+    .staff-mb-small {
+      margin-bottom: 1rem;
+    }
+
+    .staff-mb-medium {
+      margin-bottom: 2rem;
+    }
+
+    .staff-mb-large {
+      margin-bottom: 3rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="staff-header" id="staffHeader">
+    <div class="staff-brand">Ingrid<span class="accent-dot">.</span></div>
+    <div class="staff-breadcrumb">/levels/staff</div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="staff-hero">
+    <div class="staff-hero-label">Level Classification · 10+ Years Experience</div>
+    <h1 class="staff-hero-title">Staff-Level Software Engineer</h1>
+    <p class="staff-hero-subtitle">
+      Rare air. The market is small, the bar is high, and most paths here don't run through job boards.
+    </p>
+    <p class="staff-hero-description">
+      Staff-level accounts for roughly 6% of all software engineering postings. That number understates how scarce the opportunity is — most staff positions are filled through internal promotions, referral networks, and executive recruiting. What you see in the open market is the fraction that couldn't be filled internally. The roles that do appear are deeply specialized: infrastructure, architecture, and AI systems work. If you're here, you already know your domain. The question is where the market values it most.
+    </p>
+  </section>
+
+  <!-- Main Content -->
+  <main class="staff-main">
+
+    <!-- Section 2: Role Landscape -->
+    <section class="staff-section" id="roles">
+      <div class="staff-section-header">
+        <h2 class="staff-section-title">Role Landscape at Staff Level</h2>
+      </div>
+      <p class="staff-section-intro">
+        The role distribution at staff level is the most infrastructure-heavy of any level. Feature-building roles recede; platform, systems, and architecture roles dominate.
+      </p>
+
+      <div class="staff-prose">
+        <p><strong>Backend Development (~20%)</strong> remains the volume leader but is actually at its lowest relative share. Backend at staff is system architecture and technical strategy — not feature development.</p>
+        
+        <p><strong>Systems & Embedded (~13%)</strong> is dramatically over-indexed vs overall (~10%). Staff is where this role peaks. Hardware/semiconductor companies dedicate ~68% of their staff hiring to Systems & Embedded — the most concentrated role×industry pairing in the entire dataset.</p>
+        
+        <p><strong>DevOps & Platform Engineering (~11%)</strong> hits its highest share at any level (vs ~8% overall). At staff, this is infrastructure strategy: designing deployment architectures, reliability frameworks, and platform tooling for the entire organization. MAANG dedicates ~28% of its staff hiring to DevOps. T1 Global (Uber, Stripe) matches at ~27%.</p>
+        
+        <p><strong>AI & LLM Applications (~9%)</strong> peaks at staff level (vs ~6% overall). This is the most over-indexed role at staff. Companies hiring staff AI engineers want architects who can design production LLM systems, inference infrastructure, and ML pipelines at organizational scale. MNC Non-Tech dedicates ~16% and GCCs ~16% of their staff hiring to AI — banks and global capability centers are the surprise employers.</p>
+        
+        <p><strong>Data Engineering (~7%)</strong> is at its highest share. Staff data engineers own data platform strategy. Data analytics platforms dedicate ~22% of their staff hiring here.</p>
+        
+        <p><strong>Enterprise Platforms (~7%)</strong> drops from mid-level's ~13%. The implementer layer is gone; what remains are principal architects setting platform strategy.</p>
+        
+        <p><strong>QA & Testing (~3%)</strong> has nearly vanished. Down from ~15% at junior to ~3% at staff. The few staff QA roles that exist are test architecture and quality platform leadership.</p>
+        
+        <p><strong>Security Engineering (~3%)</strong> doubles its share from senior (~1.5%). Staff is where security expertise commands real organizational authority. Unicorns dedicate ~17% of their staff hiring to security.</p>
+        
+        <p><strong>Frontend Development (~1%)</strong> and <strong>Mobile Development (~1%)</strong> are effectively gone. At staff level, these have fully merged into fullstack or platform-specific architectural roles.</p>
+        
+        <p><strong>Generalist Software Engineer (~3%)</strong> persists — these are principal engineers at Indian Product (Large) companies (~50% of their staff hiring) and consulting architects.</p>
+      </div>
+    </section>
+
+    <!-- Section 3: Employer Landscape -->
+    <section class="staff-section" id="employers">
+      <div class="staff-section-header">
+        <h2 class="staff-section-title">Employer Landscape</h2>
+      </div>
+      <p class="staff-section-intro">
+        The employer mix at staff is the most concentrated of any level. Three company classes account for 70% of all staff postings. Startups and small shops have nearly disappeared.
+      </p>
+
+      <div class="staff-company-grid">
+        
+        <!-- MNC Tech -->
+        <div class="staff-company-card">
+          <div class="staff-company-card-header">
+            <h3 class="staff-company-name">MNC Tech (Legacy)</h3>
+            <span class="staff-company-share">~30% of staff market</span>
+          </div>
+          <p class="staff-company-meta">IBM, Cisco, Oracle, Qualcomm, VMware etc.</p>
+          <div class="staff-company-indicator peak">▲ Peaks at Staff</div>
+          <div class="staff-role-distribution">
+            Systems & Embedded ~29% | Backend ~15% | DevOps ~9%<br>
+            Enterprise Platforms ~9% | AI/LLM ~9%
+          </div>
+          <p class="staff-company-insight">
+            The single largest employer at this level. Nearly 1 in 3 staff hires are Systems & Embedded. This is the structural home for principal embedded engineers — chip architects, firmware leads, kernel-level experts. AI/LLM at ~9% reflects legacy MNCs investing in AI infrastructure leadership.
+          </p>
+        </div>
+
+        <!-- Established SME -->
+        <div class="staff-company-card">
+          <div class="staff-company-card-header">
+            <h3 class="staff-company-name">Established SME</h3>
+            <span class="staff-company-share">~20% of staff market</span>
+          </div>
+          <div class="staff-role-distribution">
+            Backend ~33% | Fullstack ~14% | DevOps ~10%<br>
+            Systems & Embedded ~10% | Data Engineering ~10%
+          </div>
+          <p class="staff-company-insight">
+            Backend at ~33% is the highest of any class at staff. SMEs hiring staff engineers want someone who can own the entire backend architecture. Data Engineering at ~10% is also the highest of any class — SMEs with complex data needs hire staff-level data platform architects.
+          </p>
+        </div>
+
+        <!-- MNC Non-Tech -->
+        <div class="staff-company-card">
+          <div class="staff-company-card-header">
+            <h3 class="staff-company-name">MNC Non-Tech</h3>
+            <span class="staff-company-share">~20% of staff market</span>
+          </div>
+          <p class="staff-company-meta">Goldman Sachs, JP Morgan, Deloitte etc.</p>
+          <div class="staff-company-indicator in-line">In line</div>
+          <div class="staff-role-distribution">
+            Fullstack ~28% | AI/LLM ~16% | Backend ~14%<br>
+            DevOps ~10% | Enterprise Platforms ~9%
+          </div>
+          <p class="staff-company-insight">
+            AI/LLM at ~16% is the headline. Banks and financial institutions are hiring staff-level AI architects — this is not experimental work. These are leaders designing production AI systems for trading, risk, and compliance. EP drops from ~28% at mid to ~9% — the implementer army is gone, replaced by architects.
+          </p>
+        </div>
+
+        <!-- GCC -->
+        <div class="staff-company-card">
+          <div class="staff-company-card-header">
+            <h3 class="staff-company-name">GCC</h3>
+            <span class="staff-company-share">~7% of staff market</span>
+          </div>
+          <div class="staff-company-indicator over-indexed">▲ Over-indexed</div>
+          <div class="staff-role-distribution">
+            Backend ~28% | AI/LLM ~16% | Data Engineering ~14%<br>
+            DevOps ~14%
+          </div>
+          <p class="staff-company-insight">
+            GCCs invest heavily in staff-level talent. GCC staff hiring is infrastructure-first: Data Engineering + DevOps = ~28% combined. AI/LLM at ~16% mirrors MNC Non-Tech — global companies are building AI leadership in their India centers. GCC share nearly doubles from senior (~4%) to staff (~7%). This is one of the most realistic paths to a staff-level role with global scope.
+          </p>
+        </div>
+
+        <!-- Soonicorn -->
+        <div class="staff-company-card">
+          <div class="staff-company-card-header">
+            <h3 class="staff-company-name">Soonicorn</h3>
+            <span class="staff-company-share">~6% of staff market</span>
+          </div>
+          <div class="staff-role-distribution">
+            Backend ~26% | Fullstack ~15% | DevOps ~15%<br>
+            Enterprise Platforms ~8% | QA ~7%
+          </div>
+          <p class="staff-company-insight">
+            DevOps at ~15% is strong. At staff, soonicorns need platform leaders to scale their infrastructure. AI/LLM drops to ~4% from ~14% at senior — soonicorns hire AI at mid/senior but want infrastructure architects at staff.
+          </p>
+        </div>
+
+        <!-- Unicorn -->
+        <div class="staff-company-card">
+          <div class="staff-company-card-header">
+            <h3 class="staff-company-name">Unicorn</h3>
+            <span class="staff-company-share">~4% of staff market</span>
+          </div>
+          <div class="staff-company-indicator over-indexed">▲ Over-indexed</div>
+          <div class="staff-role-distribution">
+            Backend ~19% | Security ~17% | Data Engineering ~11%<br>
+            Systems & Embedded ~11% | Fullstack ~11% | DevOps ~11%
+          </div>
+          <p class="staff-company-insight">
+            Unicorns value defined IC ladders. Security at ~17% is the highest of ANY company class at staff. Unicorns at scale invest in security leadership. The broadest role distribution at staff — no single role above ~19%.
+          </p>
+        </div>
+
+        <!-- MAANG -->
+        <div class="staff-company-card">
+          <div class="staff-company-card-header">
+            <h3 class="staff-company-name">MAANG</h3>
+            <span class="staff-company-share">~4% of staff market</span>
+          </div>
+          <p class="staff-company-meta">Google, Meta, Apple, Amazon, Microsoft, Netflix</p>
+          <div class="staff-company-indicator in-line">In line</div>
+          <div class="staff-role-distribution">
+            DevOps ~28% | AI/LLM ~21% | Fullstack ~9%<br>
+            Systems & Embedded ~7% | Backend ~7%
+          </div>
+          <p class="staff-company-insight">
+            DevOps + AI/LLM = nearly 50% of MAANG staff hiring. Backend is only ~7% — MAANG promotes backend engineers internally to staff. What they post externally is infrastructure and AI leadership they can't fill from within. MAANG's staff share (~4%) is higher than its senior share (~2%). The window reopens slightly — but only for infrastructure and AI specialists.
+          </p>
+        </div>
+
+        <!-- T1 Global -->
+        <div class="staff-company-card">
+          <div class="staff-company-card-header">
+            <h3 class="staff-company-name">T1 Global</h3>
+            <span class="staff-company-share">~3% of staff market</span>
+          </div>
+          <p class="staff-company-meta">Uber, Stripe, Databricks etc.</p>
+          <div class="staff-company-indicator over-indexed">▲ Massively Over-indexed</div>
+          <div class="staff-role-distribution">
+            DevOps ~27% | Backend ~27% | Data Engineering ~16%
+          </div>
+          <p class="staff-company-insight">
+            T1 Global barely hires at lower levels but opens up significantly at staff. Infrastructure-focused. DevOps + Backend + Data Engineering = 70% of their staff hiring. If T1 Global is your target, the path runs through infrastructure and data platform expertise.
+          </p>
+        </div>
+
+        <!-- WITCH -->
+        <div class="staff-company-card">
+          <div class="staff-company-card-header">
+            <h3 class="staff-company-name">WITCH</h3>
+            <span class="staff-company-share">~2% of staff market</span>
+          </div>
+          <div class="staff-company-indicator collapses">▼ Collapses</div>
+          <div class="staff-role-distribution">
+            Fullstack ~25% | Systems & Embedded ~21% | Backend ~18%
+          </div>
+          <p class="staff-company-insight">
+            Collapses from senior's ~13%. WITCH's rebound at senior does not continue to staff. The few staff WITCH roles are delivery architects and principal engineers on flagship client accounts. Not a volume path.
+          </p>
+        </div>
+
+        <!-- Indian Product (Large) -->
+        <div class="staff-company-card">
+          <div class="staff-company-card-header">
+            <h3 class="staff-company-name">Indian Product (Large)</h3>
+            <span class="staff-company-share">&lt;1%</span>
+          </div>
+          <p class="staff-company-meta">Flipkart, Razorpay, Swiggy, PhonePe, Zerodha etc.</p>
+          <div class="staff-role-distribution">
+            Generalist ~50% | Backend ~30%
+          </div>
+          <p class="staff-company-insight">
+            Minimal staff-level posting volume. The Generalist ~50% reflects principal/distinguished engineer roles that span the org. Most staff roles at these companies are filled internally.
+          </p>
+        </div>
+
+        <!-- Small Shops & Startups -->
+        <div class="staff-company-card">
+          <div class="staff-company-card-header">
+            <h3 class="staff-company-name">Small Shops & Startups</h3>
+            <span class="staff-company-share">~3% combined</span>
+          </div>
+          <p class="staff-company-meta">Small Shops (LALA) ~2% | Funded Startups ~1% | Early Startups &lt;1%</p>
+          <p class="staff-company-insight">
+            Nearly invisible at staff. Small shops hire staff for EP (~28%) and Systems & Embedded (~17%) — niche specialist firms. Funded startups hiring staff want Backend, Security, Data Engineering, and DevOps in equal measure — they need a senior technical leader who can do everything infrastructure-related.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 4: Industry × Role Matchmaking -->
+    <section class="staff-section" id="matchmaking">
+      <div class="staff-section-header">
+        <h2 class="staff-section-title">Industry × Role Matchmaking</h2>
+      </div>
+      <p class="staff-section-intro">
+        Staff-level volumes are small across all industries. These concentrations are directional and reflect structural demand patterns, not week-to-week fluctuations.
+      </p>
+
+      <div class="staff-role-match-grid">
+        
+        <div class="staff-role-match-item">
+          <h3 class="staff-role-match-title">If You're a Backend Developer</h3>
+          <p class="staff-role-match-targets">
+            → Travel/hospitality (~63%) — the most extreme backend concentration in the entire dataset at any level. Staff backend engineers at travel companies own the booking/pricing/inventory backbone.<br>
+            → Social media (~40%), SaaS (~27%), e-commerce (~27%), fintech (~27%), retail (~27%).
+          </p>
+          <p class="staff-role-match-note">
+            Backend at staff is system architecture. Every major industry needs it; the differentiation is in domain depth.
+          </p>
+        </div>
+
+        <div class="staff-role-match-item">
+          <h3 class="staff-role-match-title">If You're in Systems & Embedded</h3>
+          <p class="staff-role-match-targets">
+            → Hardware/semiconductors (~68%). No other industry comes close. This is the most concentrated role×industry pairing in the entire dataset.<br>
+            → Also: cloud infrastructure (~25%), network security (~27%), logistics (~29%), industrial manufacturing (~34%).
+          </p>
+          <p class="staff-role-match-note">
+            If you're staff-level Systems & Embedded, you are almost certainly in one of these industries already.
+          </p>
+        </div>
+
+        <div class="staff-role-match-item">
+          <h3 class="staff-role-match-title">If You're in DevOps & Platform Engineering</h3>
+          <p class="staff-role-match-targets">
+            → Social media (~28%), MAANG (~28%), T1 Global (~27%), SaaS (~16%), ERP software (~19%).<br>
+            → Insurance (~40%) and legaltech (~40%) are unexpected pockets — small volume but high concentration.
+          </p>
+          <p class="staff-role-match-note">
+            DevOps at staff is infrastructure strategy at organizational scale.
+          </p>
+        </div>
+
+        <div class="staff-role-match-item">
+          <h3 class="staff-role-match-title">If You're in AI & LLM Applications</h3>
+          <p class="staff-role-match-targets">
+            → Banking/traditional finance (~15%), industrial manufacturing (~26%), MNC Non-Tech (~16%), GCC (~16%).<br>
+            → MAANG (~21%) and e-commerce (~14%) are the expected buyers.
+          </p>
+          <p class="staff-role-match-note">
+            The surprise: industrial manufacturing at ~26% is the most AI-concentrated industry at staff. Factories and industrial firms are hiring staff AI architects for automation and computer vision at scale.
+          </p>
+        </div>
+
+        <div class="staff-role-match-item">
+          <h3 class="staff-role-match-title">If You're in Data Engineering</h3>
+          <p class="staff-role-match-targets">
+            → Data analytics platforms (~22%), sales/marketing tech (~25%), T1 Global (~16%), GCC (~14%), retail (~14%).
+          </p>
+          <p class="staff-role-match-note">
+            Staff data engineering is data platform architecture. The companies hiring want someone who can design the entire data infrastructure strategy.
+          </p>
+        </div>
+
+        <div class="staff-role-match-item">
+          <h3 class="staff-role-match-title">If You're in Fullstack Development</h3>
+          <p class="staff-role-match-targets">
+            → Media/publishing (~50%), ERP software (~38%), wealth management (~29%), banking (~24%), SaaS (~18%).
+          </p>
+          <p class="staff-role-match-note">
+            Travel/hospitality drops to ~5% (backend takes over at staff). Staff fullstack is "owns the entire product surface" — tech lead and principal engineer territory.
+          </p>
+        </div>
+
+        <div class="staff-role-match-item">
+          <h3 class="staff-role-match-title">If You're in Enterprise Platforms</h3>
+          <p class="staff-role-match-targets">
+            → IT consulting (~18%), small shops/LALA (~28%).
+          </p>
+          <p class="staff-role-match-note">
+            EP at staff is platform strategy — choosing and designing the enterprise architecture. Thin but specialized.
+          </p>
+        </div>
+
+        <div class="staff-role-match-item">
+          <h3 class="staff-role-match-title">If You're in Security Engineering</h3>
+          <p class="staff-role-match-targets">
+            → Network security infrastructure (~25%), cybersecurity (~17%), unicorns (~17%).
+          </p>
+          <p class="staff-role-match-note">
+            Staff security is CISO-adjacent: organizational security architecture and strategy. The rarest and among the most well-compensated staff specializations.
+          </p>
+        </div>
+
+        <div class="staff-role-match-item">
+          <h3 class="staff-role-match-title">If You're in Domain-Specific Development</h3>
+          <p class="staff-role-match-targets">
+            → Wealth management (~21%), digital agencies (~50%), food delivery (~33%), fintech (~13%).
+          </p>
+          <p class="staff-role-match-note">
+            Staff domain engineers are the deepest subject matter experts in industries with irreducible business complexity.
+          </p>
+        </div>
+
+        <div class="staff-role-match-item">
+          <h3 class="staff-role-match-title">If You're in QA & Testing</h3>
+          <p class="staff-role-match-targets">
+            → Automotive (~16%), cybersecurity (~11%). ~3% of staff market.
+          </p>
+          <p class="staff-role-match-note">
+            At staff, QA is test platform architecture and quality strategy. Extremely thin.
+          </p>
+        </div>
+
+        <div class="staff-role-match-item">
+          <h3 class="staff-role-match-title">If You're in Data Science & ML</h3>
+          <p class="staff-role-match-targets">
+            → Gaming (~20%), unicorns (~6%), MAANG (~5%). ~1.4% of staff market.
+          </p>
+          <p class="staff-role-match-note">
+            The rarest of all staff roles. The few that exist are research-adjacent or principal scientist positions.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 5: Staff Archetypes -->
+    <section class="staff-section" id="archetypes">
+      <div class="staff-section-header">
+        <h2 class="staff-section-title">Staff Archetypes</h2>
+      </div>
+      <p class="staff-section-intro">
+        Staff-level means different things at different companies. The data reveals distinct archetypes:
+      </p>
+
+      <div class="staff-archetype-grid">
+        
+        <div class="staff-archetype-card">
+          <h3 class="staff-archetype-name">The Infrastructure Architect</h3>
+          <p class="staff-archetype-description">
+            DevOps + Systems & Embedded + Data Engineering = ~31% of staff postings combined. This is the largest cluster. MAANG, T1 Global, and GCCs concentrate their staff hiring here. If you own infrastructure strategy at organizational scale, this is the highest-volume staff path.
+          </p>
+        </div>
+
+        <div class="staff-archetype-card">
+          <h3 class="staff-archetype-name">The AI Systems Leader</h3>
+          <p class="staff-archetype-description">
+            AI/LLM at ~9% of staff — its highest share at any level. But the work is radically different from mid-level AI. Staff AI is production architecture: designing inference infrastructure, ML pipelines, and AI platform strategy. Banks, MNC Non-Tech, and GCCs are hiring here — not just AI-native companies.
+          </p>
+        </div>
+
+        <div class="staff-archetype-card">
+          <h3 class="staff-archetype-name">The Domain Authority</h3>
+          <p class="staff-archetype-description">
+            Backend + Domain-Specific + Fullstack at companies with deep business logic (fintech, banking, insurance, wealth management). These staff engineers are valued because they understand both the system and the business at expert level. Replacement cost is enormous.
+          </p>
+        </div>
+
+        <div class="staff-archetype-card">
+          <h3 class="staff-archetype-name">The Platform Strategist</h3>
+          <p class="staff-archetype-description">
+            Enterprise Platforms at staff (~7%) in IT consulting and MNC Tech. These are principal architects designing Salesforce/SAP/ServiceNow implementations across entire organizations. Thin but extremely well-compensated.
+          </p>
+        </div>
+
+        <div class="staff-archetype-card">
+          <h3 class="staff-archetype-name">The Security Authority</h3>
+          <p class="staff-archetype-description">
+            Security at ~3% of staff, concentrated in unicorns (~17%) and network security firms (~25%). CISO-adjacent roles with organizational authority over security architecture. The rarest archetype but among the most leveraged.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 6: Beyond Job Postings -->
+    <section class="staff-section" id="beyond">
+      <div class="staff-section-header">
+        <h2 class="staff-section-title">Beyond Job Postings</h2>
+      </div>
+
+      <div class="staff-insight-box">
+        <h3 class="staff-insight-title">The Reality of Staff Hiring</h3>
+        <div class="staff-insight-content">
+          <p>
+            What you see in job postings is the tip of the iceberg. Most staff roles are filled through:
+          </p>
+          <p>
+            → Internal promotion (the dominant path at MAANG and Indian Product companies — their near-absence in open postings confirms this)<br>
+            → Referral networks (especially at T1 Global and GCCs)<br>
+            → Executive recruiting firms<br>
+            → Direct outreach from hiring managers who know your work
+          </p>
+          <p>
+            The open-market postings that do appear tend to be roles companies couldn't fill internally — which is why they skew toward niche specializations (Systems & Embedded, AI architecture, Security) rather than general backend or fullstack.
+          </p>
+        </div>
+      </div>
+
+      <div class="staff-insight-box">
+        <h3 class="staff-insight-title">The Company Class Shift</h3>
+        <div class="staff-insight-content">
+          <p>
+            The path to staff runs through different companies than the path to senior:
+          </p>
+          <p>
+            → GCCs nearly double their share (from ~4% at senior to ~7%)<br>
+            → T1 Global goes from &lt;1% overall to ~3% — the open-market door opens at staff<br>
+            → Unicorns grow from ~2% to ~4%<br>
+            → WITCH collapses from ~13% at senior to ~2%<br>
+            → Startups and small shops effectively disappear
+          </p>
+          <p>
+            The structural message: companies with defined IC ladders and global scope are where staff roles live. If your goal is staff, position yourself at organizations that have the ladder.
+          </p>
+        </div>
+      </div>
+
+      <div class="staff-insight-box">
+        <h3 class="staff-insight-title">The Salary Step Function</h3>
+        <div class="staff-insight-content">
+          <p>
+            Staff compensation is a step function, not a linear progression from senior. Bangalore median jumps from ~50L at senior to ~75L at staff. Hyderabad and Delhi NCR can exceed 1Cr+ at the top end.
+          </p>
+          <p>
+            Mumbai, interestingly, has a high floor (~45L) at staff — the BFSI concentration ensures well-paying staff roles even in a city with fewer tech companies.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="staff-footer">
+    <p class="staff-footer-text">End of Content Plan</p>
+  </footer>
+
+  <script>
+    // Header scroll effect
+    const staffHeader = document.getElementById('staffHeader');
+    
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        staffHeader.classList.add('scrolled');
+      } else {
+        staffHeader.classList.remove('scrolled');
+      }
+    });
+  </script>
+
+</body>
+</html>

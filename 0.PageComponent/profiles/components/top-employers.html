@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IV. Top Employers — Companies Hiring by City | Ingrid</title>
+  <link rel="stylesheet" href="design-tokens.css">
+  <style>
+    /* ============================================
+       TOP EMPLOYERS COMPONENT
+       Section: IV. TOP EMPLOYERS
+       ============================================ */
+
+    .employers-section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-2xl) 60px;
+    }
+
+    /* ---- Section Header ---- */
+    .employers-section__label {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--text-label);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--color-accent-teal);
+      margin-bottom: 20px;
+    }
+
+    .employers-section__heading {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h2);
+      line-height: 1.2;
+      color: var(--color-text-primary);
+      margin-bottom: 16px;
+    }
+
+    .employers-section__description {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: var(--text-body);
+      line-height: 1.85;
+      color: var(--color-text-secondary);
+      max-width: 700px;
+      margin-bottom: var(--space-2xl);
+    }
+
+    /* ---- Divider ---- */
+    .employers-divider {
+      width: 100px;
+      height: 1px;
+      background: var(--color-border);
+      margin-bottom: var(--space-2xl);
+    }
+
+    /* ---- City Block ---- */
+    .city-block {
+      margin-bottom: var(--space-2xl);
+    }
+
+    .city-block__header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: var(--space-md);
+      padding-bottom: 12px;
+      border-bottom: var(--border-thin);
+    }
+
+    .city-block__name {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: var(--text-h4);
+      line-height: 1.4;
+      color: var(--color-text-primary);
+    }
+
+    .city-block__count {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: var(--text-caption);
+      color: var(--color-text-secondary);
+      letter-spacing: 1px;
+    }
+
+    /* ---- Company Grid ---- */
+    .company-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--color-border);
+      border: 0.8px solid var(--color-border);
+    }
+
+    /* ---- Company Card ---- */
+    .company-card {
+      background: var(--color-bg-white);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    .company-card__top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .company-card__rank {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 11.2px;
+      color: var(--color-accent-teal);
+      letter-spacing: 0.5px;
+      min-width: 18px;
+      padding-top: 2px;
+    }
+
+    .company-card__info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      flex: 1;
+    }
+
+    .company-card__name {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--color-text-primary);
+    }
+
+    .company-card__postings {
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: var(--text-caption);
+      color: var(--color-text-secondary);
+      letter-spacing: 0.5px;
+    }
+
+    /* Seniority tag row */
+    .company-card__levels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding-left: 30px;
+    }
+
+    .level-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 8.8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: transparent;
+      border: 0.8px solid var(--color-border);
+      color: var(--color-text-secondary);
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 1100px) {
+      .company-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .employers-section {
+        padding: var(--space-xl) 40px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .employers-section {
+        padding: var(--space-lg) 24px;
+      }
+
+      .employers-section__heading {
+        font-size: 30px;
+      }
+
+      .company-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 440px) {
+      .company-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================
+       TOP EMPLOYERS SECTION
+       ================================================ -->
+  <section class="employers-section" aria-labelledby="employers-heading">
+
+    <p class="employers-section__label">IV. Top Employers</p>
+
+    <h2 class="employers-section__heading" id="employers-heading">
+      Companies Hiring by City
+    </h2>
+
+    <p class="employers-section__description">
+      The largest sources of demand for frontend talent, segmented by metro. Postings aggregated by company and ranked by volume.
+    </p>
+
+    <div class="employers-divider" aria-hidden="true"></div>
+
+    <!-- ---- BANGALORE ---- -->
+    <div class="city-block" aria-labelledby="bangalore-heading">
+      <div class="city-block__header">
+        <h3 class="city-block__name" id="bangalore-heading">Bangalore</h3>
+        <span class="city-block__count">Top employers by posting volume</span>
+      </div>
+      <div class="company-grid" role="list" aria-label="Bangalore top employers">
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">01</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Accenture in India</span>
+              <span class="company-card__postings">14 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">02</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Rippling</span>
+              <span class="company-card__postings">4 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Staff</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">03</span>
+            <div class="company-card__info">
+              <span class="company-card__name">UiPath</span>
+              <span class="company-card__postings">4 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+            <span class="level-tag">Staff</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">04</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Agoda</span>
+              <span class="company-card__postings">4 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Senior</span>
+            <span class="level-tag">Staff</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ---- CHENNAI ---- -->
+    <div class="city-block" aria-labelledby="chennai-heading">
+      <div class="city-block__header">
+        <h3 class="city-block__name" id="chennai-heading">Chennai</h3>
+        <span class="city-block__count">Top employers by posting volume</span>
+      </div>
+      <div class="company-grid" role="list" aria-label="Chennai top employers">
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">01</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Zoho Corporation</span>
+              <span class="company-card__postings">11 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Junior</span>
+            <span class="level-tag">Mid</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">02</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Freshworks</span>
+              <span class="company-card__postings">7 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">03</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Cognizant</span>
+              <span class="company-card__postings">5 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">04</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Infosys</span>
+              <span class="company-card__postings">4 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Junior</span>
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ---- DELHI NCR ---- -->
+    <div class="city-block" aria-labelledby="delhi-heading">
+      <div class="city-block__header">
+        <h3 class="city-block__name" id="delhi-heading">Delhi NCR</h3>
+        <span class="city-block__count">Top employers by posting volume</span>
+      </div>
+      <div class="company-grid" role="list" aria-label="Delhi NCR top employers">
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">01</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Publicis Sapient</span>
+              <span class="company-card__postings">9 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">02</span>
+            <div class="company-card__info">
+              <span class="company-card__name">HCLTech</span>
+              <span class="company-card__postings">6 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Junior</span>
+            <span class="level-tag">Mid</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">03</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Zomato</span>
+              <span class="company-card__postings">5 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">04</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Adobe India</span>
+              <span class="company-card__postings">4 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+            <span class="level-tag">Staff</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ---- HYDERABAD ---- -->
+    <div class="city-block" aria-labelledby="hyderabad-heading">
+      <div class="city-block__header">
+        <h3 class="city-block__name" id="hyderabad-heading">Hyderabad</h3>
+        <span class="city-block__count">Top employers by posting volume</span>
+      </div>
+      <div class="company-grid" role="list" aria-label="Hyderabad top employers">
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">01</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Microsoft IDC</span>
+              <span class="company-card__postings">12 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+            <span class="level-tag">Staff</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">02</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Google India</span>
+              <span class="company-card__postings">8 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Senior</span>
+            <span class="level-tag">Staff</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">03</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Amazon Dev Centre</span>
+              <span class="company-card__postings">7 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">04</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Deloitte USI</span>
+              <span class="company-card__postings">5 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ---- KOLKATA ---- -->
+    <div class="city-block" aria-labelledby="kolkata-heading">
+      <div class="city-block__header">
+        <h3 class="city-block__name" id="kolkata-heading">Kolkata</h3>
+        <span class="city-block__count">Top employers by posting volume</span>
+      </div>
+      <div class="company-grid" role="list" aria-label="Kolkata top employers">
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">01</span>
+            <div class="company-card__info">
+              <span class="company-card__name">TCS</span>
+              <span class="company-card__postings">8 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Junior</span>
+            <span class="level-tag">Mid</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">02</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Wipro</span>
+              <span class="company-card__postings">5 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Junior</span>
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">03</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Cognizant</span>
+              <span class="company-card__postings">4 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">04</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Capgemini</span>
+              <span class="company-card__postings">3 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Junior</span>
+            <span class="level-tag">Mid</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ---- MUMBAI REGION ---- -->
+    <div class="city-block" aria-labelledby="mumbai-heading">
+      <div class="city-block__header">
+        <h3 class="city-block__name" id="mumbai-heading">Mumbai Region</h3>
+        <span class="city-block__count">Top employers by posting volume</span>
+      </div>
+      <div class="company-grid" role="list" aria-label="Mumbai Region top employers">
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">01</span>
+            <div class="company-card__info">
+              <span class="company-card__name">JP Morgan India</span>
+              <span class="company-card__postings">10 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">02</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Nykaa</span>
+              <span class="company-card__postings">6 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">03</span>
+            <div class="company-card__info">
+              <span class="company-card__name">D.E. Shaw India</span>
+              <span class="company-card__postings">5 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Senior</span>
+            <span class="level-tag">Staff</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">04</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Razorpay</span>
+              <span class="company-card__postings">4 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ---- PUNE ---- -->
+    <div class="city-block" aria-labelledby="pune-heading">
+      <div class="city-block__header">
+        <h3 class="city-block__name" id="pune-heading">Pune</h3>
+        <span class="city-block__count">Top employers by posting volume</span>
+      </div>
+      <div class="company-grid" role="list" aria-label="Pune top employers">
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">01</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Persistent Systems</span>
+              <span class="company-card__postings">9 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">02</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Barclays India</span>
+              <span class="company-card__postings">6 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">03</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Cummins India</span>
+              <span class="company-card__postings">4 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Junior</span>
+            <span class="level-tag">Mid</span>
+          </div>
+        </article>
+
+        <article class="company-card" role="listitem">
+          <div class="company-card__top">
+            <span class="company-card__rank">04</span>
+            <div class="company-card__info">
+              <span class="company-card__name">Synechron</span>
+              <span class="company-card__postings">3 postings</span>
+            </div>
+          </div>
+          <div class="company-card__levels">
+            <span class="level-tag">Mid</span>
+            <span class="level-tag">Senior</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+  </section>
+
+</body>
+</html>
